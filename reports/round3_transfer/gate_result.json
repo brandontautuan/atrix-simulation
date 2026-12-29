@@ -1,0 +1,92 @@
+{
+  "alternative": "nm000456 v1.0.1, 13 paired EMU patients. Research-only. Requires blinded manual interictal peak review and clock verification before use; not an existing equivalent benchmark.",
+  "development": {
+    "full": {
+      "checks": {
+        "cross.abs_corr": {
+          "gap": 0.007007134739778348,
+          "human": 0.07422813862375653,
+          "model": 0.08123527336353488,
+          "pass": true
+        },
+        "cross.excess_over_shuffle": {
+          "gap": -0.0018347919664288143,
+          "human": 0.054721251375336614,
+          "model": 0.0528864594089078,
+          "pass": true
+        },
+        "cross.residual_excess": {
+          "gap": -0.005762587305409392,
+          "human": 0.053325612279317515,
+          "model": 0.04756302497390812,
+          "pass": true
+        },
+        "spike.scalp_contrast_db": {
+          "gap": 3.0683685104151035,
+          "human": 0.4874512624882848,
+          "model": 3.5558197729033885,
+          "pass": false
+        }
+      },
+      "joint_passes": 4,
+      "joint_ratios": {
+        "eeg.rms_uv": 1.4005314458585252,
+        "seeg.abs_corr": 5.281510882029358,
+        "seeg.abs_cov_uv2": 1.1829014054246325,
+        "seeg.theta": 2.476515831085897,
+        "spike.peak_uv": 3.1302202889451975,
+        "spike.repeatability_db": 0.5670866968798214,
+        "spike.width_ms": 0.7875
+      },
+      "pass": false,
+      "residual_lower_bound": 0.04160761340600435,
+      "weak_contrast_db": 0.4095360191364829
+    },
+    "matched": {
+      "checks": {
+        "cross.abs_corr": {
+          "gap": 0.0017700236562050858,
+          "human": 0.0794652497073298,
+          "model": 0.08123527336353488,
+          "pass": true
+        },
+        "cross.excess_over_shuffle": {
+          "gap": 0.004009146061486786,
+          "human": 0.048877313347421014,
+          "model": 0.0528864594089078,
+          "pass": true
+        },
+        "cross.residual_excess": {
+          "gap": 0.006795631230364398,
+          "human": 0.040767393743543726,
+          "model": 0.04756302497390812,
+          "pass": true
+        },
+        "spike.scalp_contrast_db": {
+          "gap": 2.9388420962455273,
+          "human": 0.6169776766578614,
+          "model": 3.5558197729033885,
+          "pass": false
+        }
+      },
+      "joint_passes": 4,
+      "joint_ratios": {
+        "eeg.rms_uv": 1.3838413382454902,
+        "seeg.abs_corr": 2.895842685298384,
+        "seeg.abs_cov_uv2": 0.8964172307943069,
+        "seeg.theta": 2.5299108461474846,
+        "spike.peak_uv": 0.6712078664061855,
+        "spike.repeatability_db": 4.988024381075104,
+        "spike.width_ms": 0.5511494252873562
+      },
+      "pass": false,
+      "residual_lower_bound": 0.04160761340600435,
+      "weak_contrast_db": 0.4095360191364829
+    }
+  },
+  "external": "deferred",
+  "external_metadata_sha256": "491fd2dce2ac1e41b7978555b9bd33dfabde54116dc9159e7270c6593b77fa66",
+  "external_patient_count": 0,
+  "paired_training": "gated",
+  "reason": "The candidate must meet both development checks. Screened files have no documented independently reviewed, Koessler-compatible peak set. No external waveforms used."
+}

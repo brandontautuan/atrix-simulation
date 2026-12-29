@@ -23,6 +23,14 @@ SETTINGS = yaml.safe_load((ROOT / "configs/round2.yaml").read_text())["experimen
 CACHE = OUT / "coupling"
 MEASURES = [
     "cross.abs_corr",
+    "cross.shifted",
+    "cross.deranged",
+    "cross.derangement_loss",
+    "cross.residual",
+    "cross.residual_shifted",
+    "cross.residual_deranged",
+    "cross.template_scalp_fraction",
+    "cross.template_depth_fraction",
     "cross.excess_over_shuffle",
     "cross.residual_excess",
     "cross.template_only",
@@ -261,6 +269,8 @@ def summarize(rows):
                     r["metrics"][key] = float(np.median(values.mean(axis=0)))
             for r in records:
                 del r["draws"]
+    for row in rows:
+        row["profiles"] = {}
     stats = {}
     intervals = {}
     for mode in ["full", "matched"]:
@@ -317,6 +327,8 @@ def summarize(rows):
             np.testing.assert_allclose(
                 stats["full"][arm][key]["synthetic"], historical[key]["synthetic"], atol=1e-7
             )
+    for row in rows:
+        del row["profiles"]
     old = json.loads((ROOT / "reports/validation/sensitivity.json").read_text())["metrics"]
     for key in ["cross.abs_corr", "cross.excess_over_shuffle", "spike.scalp_contrast_db"]:
         np.testing.assert_allclose(

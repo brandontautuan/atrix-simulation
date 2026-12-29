@@ -1,0 +1,37 @@
+{
+  "candidate": "regional",
+  "criteria": {
+    "cross.abs_corr": 0.015,
+    "cross.excess_over_shuffle": 0.01,
+    "cross.residual_excess": 0.01,
+    "spike.scalp_contrast_db": 1.0
+  },
+  "development": "nm000513:03\u201306. Earlier pilot/reference and all Round 2 subjects are ineligible for independent testing.",
+  "development_report_sha256": "0b344b02b228a401b1b19566ebcd8c53795912e364703c25da74308692003b37",
+  "independent": "nm000444/v1.0.7. Require a common clock, verified sample alignment, and blinded review of intracranial peaks with Koessler-compatible zero times.",
+  "joint_metrics": [
+    "spike.repeatability_db",
+    "spike.peak_uv",
+    "spike.width_ms",
+    "seeg.abs_corr",
+    "seeg.abs_cov_uv2",
+    "seeg.theta",
+    "eeg.rms_uv"
+  ],
+  "maximum_wasserstein_over_real_pair_median": 1.5,
+  "min_independent_people": 3,
+  "minimum_joint_metrics": 5,
+  "note": "Project thresholds, fixed after inspecting development results. Require both matched and full checks, meaningful residual pairing and an independent pass. No clinical interpretation.",
+  "sha256": {
+    "configs/baseline.yaml": "563050172a9e04b044acd33ad74f53e24cc193e0175f8a71b2e020bb661210db",
+    "configs/local.yaml": "f3d4cd7b885db5b87134180e0e4c24c1e692acb80a3b4eff6437c0904d4c32d3",
+    "configs/round2.yaml": "a5d9e2c3685de99607a84083d27a07265bbde681670ffece2b7816afe0b0bc2d",
+    "configs/validation.yaml": "b0662b3ada851c7530c82fd403600a25fc7ba9004ea382293503f79266e0fa76",
+    "experiments/synthetic_transfer/coupling.py": "a46eedab4d6eb7c3d3368a4a4f14154402b6a31540d01f7d357313f3bcb27c2a",
+    "experiments/synthetic_transfer/gate.py": "551556e0d2c05b66924e2074bab55296c98a9f51e827ab61ce7154dd38fbb2c0",
+    "experiments/synthetic_transfer/mechanisms.py": "86752744aca35fa1dfdfc9f905c3da2d04eb224a38752c5c6193b0e49fc1be5d"
+  },
+  "simulator": "41e23238cb2500853dfc04eab663ca3eea53ec7e",
+  "weak_case": "weak",
+  "weak_max_contrast_db": 1.0
+}
