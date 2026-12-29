@@ -57,10 +57,19 @@ def main():
     p.add_argument("real", type=Path)
     p.add_argument("output", type=Path)
     p.add_argument("--vep", type=Path)
+    p = commands.add_parser("study")
+    p.add_argument("stage", choices=["fetch", "simulate", "evaluate"])
+    p.add_argument("--data", type=Path, default=Path("data"))
+    p.add_argument("--config", type=Path, default=Path("configs/validation.yaml"))
+    p.add_argument("--output", type=Path, default=Path("runs/study"))
     p = commands.add_parser("inspect")
     p.add_argument("input", type=Path)
     args = parser.parse_args()
-    if args.command == "fetch":
+    if args.command == "study":
+        from .study import run
+
+        run(args.stage, args.config, args.data, args.output)
+    elif args.command == "fetch":
         if args.source == "openneuro":
             for s in args.subjects:
                 acquire.fetch_run(args.data / "ds004752", s, args.session)
