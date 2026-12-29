@@ -8,6 +8,7 @@ import numpy as np
 import yaml
 from scipy import signal
 
+from .ensemble import expand
 from .forward import gains, geometry, reference
 from .recording import Pair, Signal, identifier, split_for
 
@@ -103,14 +104,25 @@ def neural(c, rng, n, hz, depth):
     background = standardize(activity) * rms[:, None]
     if c.get("spike_width_fraction", 0.045) <= 0:
         raise ValueError("Spike width must be positive")
+    schedule = c["events"]
+    projects = []
+    if c.get("ensemble") and schedule:
+        schedule, projects = expand(c, depth)
+        # Event-only sources have no persistent background. Existing sources and
+        # sensor RNG state remain identical across paired experiments.
+        count = len(sources)
+        xyz = np.vstack([xyz[:count], [s[0] for s in projects], xyz[count:]])
+        axes = np.vstack([axes[:count], [s[1] for s in projects], axes[count:]])
+        axes /= np.linalg.norm(axes, axis=1, keepdims=True)
+        background = np.insert(background, [count] * len(projects), 0, axis=0)
     transient = np.zeros_like(background)
     events = []
-    for event in c["events"]:
+    for event in schedule:
         path = event["path"]
         if not path or event["delay_ms"] < 0 or not 0 <= event["attenuation"] <= 1:
             raise ValueError("Invalid propagation")
         for i, index in enumerate(path):
-            if not 0 <= index < len(sources):
+            if not 0 <= index < len(sources) + len(projects):
                 raise ValueError("Invalid source index")
             onset = event["onset"] + i * event["delay_ms"] / 1000
             interval = event_slice({**event, "onset": onset}, hz, n)
@@ -124,6 +136,9 @@ def neural(c, rng, n, hz, depth):
             else:
                 raise ValueError("Unknown neural event")
             pulse *= signal.windows.tukey(len(u), 0.2)
+            if i == 0 and "primary_peak_sample" in event:
+                start = event["primary_peak_sample"] - int(np.argmax(np.abs(pulse)))
+                interval = event_slice({**event, "onset": start / hz}, hz, n)
             amplitude = event["amplitude_nam"] * event["attenuation"] ** i
             transient[index, interval] += amplitude * pulse / np.max(np.abs(pulse))
             events.append(
@@ -132,6 +147,14 @@ def neural(c, rng, n, hz, depth):
                     "duration": len(u) / hz,
                     "trial_type": event["kind"],
                     "source": index,
+                    **(
+                        {
+                            "region": projects[index - len(sources)][2],
+                            "trial": projects[index - len(sources)][3],
+                        }
+                        if projects
+                        else {}
+                    ),
                     "amplitude_nam": amplitude,
                     "peak_sample": interval.start + int(np.argmax(np.abs(pulse))),
                 }
@@ -203,8 +226,17 @@ def simulate(c, backend="cpu"):
         if ref == "bipolar" and len({name.rstrip("0123456789") for name in names}) != 1:
             raise ValueError("Use a single ordered shaft for bipolar mode")
         artifact = artifacts(c, rng, scalp, n, hz, events) if key == "eeg" else 0
+        measurement = rng.normal(size=(len(names), n))
+        fraction = noise.get("color_fraction", 0)
+        if not 0 <= fraction <= 1:
+            raise ValueError("Noise color fraction must be in [0, 1]")
+        if fraction:
+            noise_rng = np.random.default_rng([c["seed"], len(names), 902])
+            measurement = np.sqrt(1 - fraction) * measurement + np.sqrt(fraction) * colored(
+                noise_rng, measurement.shape, hz, 1
+            )
         error = (
-            rng.normal(size=(len(names), n)) * noise[key + "_uv"]
+            measurement * noise[key + "_uv"]
             + rng.normal(size=(len(names), 1)) * interference
             + artifact
         )

@@ -232,7 +232,7 @@ def simulated(root, plan, mode):
             depth, names = bipolar(reshape(b.data), b.names)
             eeg = reshape(a.data)
             if mode == "spikes":
-                peaks = [e["peak_sample"] for e in pair.events if e["source"] == 0]
+                peaks = [e["peak_sample"] for e in pair.events if e.get("region", e["source"]) == 0]
                 if peaks != list(range(hz // 2, a.data.shape[1], hz)):
                     raise ValueError("Misaligned source event")
             snr = {

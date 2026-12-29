@@ -1,0 +1,32 @@
+benchmark: validation.yaml
+experiments:
+  location: &location
+    location_mm: [15, 10, 8]
+  orientation: &orientation
+    orientation_deg: 75
+  spatial: &spatial
+    <<: [*location, *orientation]
+  propagation: &propagation
+    propagation:
+      regions: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+      max_secondary: 3
+      delay_ms: [6, 35]
+      attenuation: [0.4, 0.85]
+      duration_s: [0.17, 0.35]
+  combined: &combined
+    <<: [*spatial, *propagation]
+  background:
+    physiology: &physiology
+      distributed_rms_nam: 34
+      local_rms_multiplier: 1.15
+      exponent: 1.8
+      alpha_fraction: 0.18
+      shared_fraction: 0.06
+      sensor_color_fraction: 0.3
+  combined_background:
+    <<: *combined
+    physiology: *physiology
+  gain_control:
+    gain_control: true
+  amplitude:
+    amplitude_nam: 90

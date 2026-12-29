@@ -1,0 +1,18 @@
+{
+  "commands": [
+    "atrix study simulate --output runs/round2/baseline",
+    "atrix study evaluate --output runs/round2/baseline"
+  ],
+  "identical_report_json_sha256": {
+    "ablation.json": "33b026366219ef58c88feb69fb573e07b8e2087e7416d0c1a02e4f0aa7202cf9",
+    "ds004752.json": "34a41f8b4bbf9323a1290a9e7b4d423ee9932724a8b61f1e309e595aec101e61",
+    "inventory.json": "d8ad60b062fbb60f40918fe9124eb7b1cbc00a8c85a9d0a80be29dbab0200222",
+    "nm000438.json": "d7f23b20cdee62013f65559548a9107116ade6a74cb384e6065f4bb111af939d",
+    "nm000454.json": "7974d06a19529c97035e0afccdbac01bfadf715b86151f5b8643bf9b9c562668",
+    "nm000513.json": "cb0b34bc1808792ad63ab864d5752c2a6666bbd4ed6feef8ebc1ebd8a0b7cf7f",
+    "sensitivity.json": "f8f48a214eea807f3f37d88d4068903882f5c660d5d7d0cbf0d7111899b4d78d"
+  },
+  "matched_human_bundles": 35,
+  "matched_synthetic_bundles": 30,
+  "source_commit": "49926fe"
+}
