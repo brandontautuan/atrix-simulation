@@ -4,7 +4,10 @@ import numpy as np
 import pytest
 import yaml
 
+from atrix.round2 import configured, scale
 from atrix.simulate import configs, simulate
+from atrix.study_data import from_pair
+from atrix.study_metrics import analyze
 
 ROOT = Path(__file__).resolve().parents[1]
 ARMS = yaml.safe_load((ROOT / "configs/round2.yaml").read_text())["experiments"]
@@ -57,6 +60,32 @@ def test_spatial_streams_are_independent(base):
         pairs["orientation"].truth["directions"], pairs["spatial"].truth["directions"]
     )
     assert not np.array_equal(pairs["location"].eeg.data, pairs["orientation"].eeg.data)
+
+
+def test_scalar_gain_cannot_change_correlation_or_event_contrast(base):
+    record = from_pair(simulate(base), "spikes", 1)
+    scaled = scale(record, {"eeg": 2.0, "seeg": 1.4})
+    a = analyze(record, True)[0]
+    b = analyze(scaled, True)[0]
+    for key in (
+        "cross.abs_corr",
+        "spike.scalp_contrast_db",
+        "spike.width_ms",
+        "spike.repeatability_db",
+    ):
+        assert a[key] == pytest.approx(b[key])
+    assert b["eeg.rms_uv"] == pytest.approx(2 * a["eeg.rms_uv"])
+
+
+def test_background_variant_preserves_event_projection(base):
+    a = simulate(base)
+    b = simulate(configured(base, ARMS["background"]))
+    for key in ("eeg", "seeg"):
+        np.testing.assert_array_equal(a.truth[key + "_event_uv"], b.truth[key + "_event_uv"])
+        assert not np.array_equal(a.truth[key + "_noise_uv"], b.truth[key + "_noise_uv"])
+        assert np.std(b.truth[key + "_noise_uv"]) == pytest.approx(
+            np.std(a.truth[key + "_noise_uv"]), rel=0.08
+        )
 
 
 def test_invalid_placement(base):

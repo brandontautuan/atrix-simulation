@@ -222,44 +222,53 @@ def openneuro(root, subjects):
 def simulated(root, plan, mode):
     for seed in plan["seeds"]:
         for path, pair in bundles(root / mode / str(seed)):
-            a, b = pair.eeg, pair.seeg
-            hz = a.hz
-            length = hz if mode == "spikes" else 4 * hz
-
-            def reshape(x, length=length):
-                return x.reshape(len(x), -1, length).transpose(1, 0, 2)
-
-            depth, names = bipolar(reshape(b.data), b.names)
-            eeg = reshape(a.data)
-            if mode == "spikes":
-                peaks = [e["peak_sample"] for e in pair.events if e.get("region", e["source"]) == 0]
-                if peaks != list(range(hz // 2, a.data.shape[1], hz)):
-                    raise ValueError("Misaligned source event")
-            snr = {
-                k: float(
-                    10
-                    * np.log10(
-                        np.sum(pair.truth[k + "_clean_uv"] ** 2)
-                        / np.sum(pair.truth[k + "_noise_uv"] ** 2)
-                    )
-                )
-                for k in ("eeg", "seeg")
-            }
-            yield Epochs(
-                pair.meta["patient"],
-                str(seed),
-                hz,
-                eeg,
-                depth,
-                a.names,
-                names,
-                {
-                    "seed": pair.meta["seed"],
-                    "native_snr_db": snr,
-                    "epochs": len(eeg),
-                    "config": pair.meta["config"],
-                    "events": pair.events,
-                    "bundle": str(path.relative_to(root)),
-                    "source_sha256": json.loads((path / "metadata.json").read_text())["sha256"],
-                },
+            yield from_pair(
+                pair,
+                mode,
+                seed,
+                str(path.relative_to(root)),
+                json.loads((path / "metadata.json").read_text())["sha256"],
             )
+
+
+def from_pair(pair, mode, seed, bundle=None, sha=None):
+    a, b = pair.eeg, pair.seeg
+    hz = a.hz
+    length = hz if mode == "spikes" else 4 * hz
+
+    def reshape(x, length=length):
+        return x.reshape(len(x), -1, length).transpose(1, 0, 2)
+
+    depth, names = bipolar(reshape(b.data), b.names)
+    eeg = reshape(a.data)
+    if mode == "spikes":
+        peaks = [e["peak_sample"] for e in pair.events if e.get("region", e["source"]) == 0]
+        if peaks != list(range(hz // 2, a.data.shape[1], hz)):
+            raise ValueError("Misaligned source event")
+    snr = {
+        k: float(
+            10
+            * np.log10(
+                np.sum(pair.truth[k + "_clean_uv"] ** 2) / np.sum(pair.truth[k + "_noise_uv"] ** 2)
+            )
+        )
+        for k in ("eeg", "seeg")
+    }
+    return Epochs(
+        pair.meta["patient"],
+        str(seed),
+        hz,
+        eeg,
+        depth,
+        a.names,
+        names,
+        {
+            "seed": pair.meta["seed"],
+            "native_snr_db": snr,
+            "epochs": len(eeg),
+            "config": pair.meta["config"],
+            "events": pair.events,
+            "bundle": bundle,
+            "source_sha256": sha,
+        },
+    )

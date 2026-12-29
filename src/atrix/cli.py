@@ -62,10 +62,19 @@ def main():
     p.add_argument("--data", type=Path, default=Path("data"))
     p.add_argument("--config", type=Path, default=Path("configs/validation.yaml"))
     p.add_argument("--output", type=Path, default=Path("runs/study"))
+    p = commands.add_parser("round2")
+    p.add_argument("--config", type=Path, default=Path("configs/round2.yaml"))
+    p.add_argument("--baseline", type=Path, default=Path("runs/round2/baseline"))
+    p.add_argument("--output", type=Path, default=Path("runs/round2/experiments"))
+    p.add_argument("--arm", action="append")
     p = commands.add_parser("inspect")
     p.add_argument("input", type=Path)
     args = parser.parse_args()
-    if args.command == "study":
+    if args.command == "round2":
+        from .round2 import run
+
+        run(args.config, args.baseline, args.output, args.arm)
+    elif args.command == "study":
         from .study import run
 
         run(args.stage, args.config, args.data, args.output)

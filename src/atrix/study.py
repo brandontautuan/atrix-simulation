@@ -25,7 +25,7 @@ def protocol(path):
     return plan
 
 
-def synthetic(plan, path, seed, spikes):
+def study_configs(plan, path, seed, spikes):
     for i, base in enumerate(configs(path.parent / plan["base"])):
         c = deepcopy(base)
         c.update(
@@ -44,6 +44,11 @@ def synthetic(plan, path, seed, spikes):
                 dict(event, kind="spike", onset=t + 0.5 - 0.2 * event["duration"])
                 for t in range(c["seconds"])
             ]
+        yield c
+
+
+def synthetic(plan, path, seed, spikes):
+    for c in study_configs(plan, path, seed, spikes):
         yield simulate(c)
 
 
