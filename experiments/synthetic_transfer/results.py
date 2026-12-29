@@ -154,13 +154,11 @@ def collect(stages):
     assert not df.duplicated(KEYS + ["subject", "trial"]).any()
     p = df[PROBS].fillna(0).to_numpy()
     assert np.all(np.isfinite(p)) and (p >= 0).all() and np.allclose(p.sum(1), 1)
-    row_counts = {}
     for key, frame in df.groupby(KEYS):
         mask, _ = expected(TRIALS, key[0])
         assert len(frame) == mask.sum()
         assert frame.subject.nunique() == 14
         assert frame.fold.nunique() >= 1
-        row_counts[str(key)] = len(frame)
     print("Checked", len(df), "predictions", len(curves), "curves", flush=True)
     return df, curves, times
 
@@ -261,6 +259,43 @@ def export(stages, dest):
     df, curves, times = collect(stages)
     people, overall, paired = metrics(df)
     dest.mkdir(exist_ok=True, parents=True)
+    if "session" in stages:
+        session = df[df.task == "session"]
+        ens = session.groupby(
+            ["subject", "session", "trial", "truth", "arm", "task", "fraction"], as_index=False
+        )[PROBS].mean()
+        ens["seed"] = 0
+        keys = ["subject", "session", "arm", "seed"]
+        per_session = [
+            dict(zip(keys, k, strict=True), **score(g))
+            for k, g in pd.concat([session, ens]).groupby(keys)
+        ]
+        assert len(per_session) == 66 * 4 * 4
+        pd.DataFrame(per_session).to_csv(dest / "per_session.csv", index=False)
+    if "primary" in stages and "sensitivity" in stages and "session" in stages:
+        adoption = {}
+        for arm in ["S1", "S2"]:
+            tests = {}
+            for control in ["H0", "H1"]:
+                for task in ["primary", "session", "posterror"]:
+                    q = paired.query(
+                        "seed==0 and fraction==1 and arm==@arm and control==@control and task==@task"
+                    )
+                    assert len(q) == 1
+                    r = q.iloc[0]
+                    ok = r.gain >= 0.02 and r.lo > 0 if task == "primary" else r.gain > 0
+                    tests[f"{task}_{control}"] = bool(ok)
+            adoption[arm] = {"tests": tests, "replication": all(tests.values())}
+        write(dest / "adoption.json", adoption)
+    if "primary" in stages:
+        training = [i for i in curves if i["stage"] == "primary" and "loss" in i]
+        series = []
+        for arm in ALL:
+            runs = [c["loss"] for c in training if c["arm"] == arm and c["fraction"] == 1]
+            assert len(runs) == 216
+            mean = np.mean(runs, axis=0)
+            series.append({"arm": arm, **{f"epoch{i + 1}": y for i, y in enumerate(mean)}})
+        pd.DataFrame(series).to_csv(dest / "mean_loss.csv", index=False)
     for name, table in [("per_participant", people), ("scores", overall), ("paired", paired)]:
         table.to_csv(dest / (name + ".csv"), index=False)
     df.to_csv(dest / "predictions.csv.gz", compression={"method": "gzip", "mtime": 0}, index=False)
@@ -278,6 +313,10 @@ def export(stages, dest):
                 for key, vals in times.items()
             },
             "n_predictions": len(df),
+            "n_supervised_fits": sum("loss" in c for c in curves),
+            "n_ssl_fits": 9 + sum(len(c.get("ssl", {})) for c in curves) + 216 * 3 * 2
+            if "sensitivity" in stages
+            else 9 + sum(len(c.get("ssl", {})) for c in curves),
             "n_curves": len(curves),
             "seed_0": "Ensemble mean probability",
             "summary_seconds": time.perf_counter() - start,

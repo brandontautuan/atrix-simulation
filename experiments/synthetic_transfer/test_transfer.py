@@ -125,8 +125,12 @@ def test_derangement_and_template_controls():
     assert abs(r["cross.residual_excess"]) < 1e-10
 
 
-def test_prediction_manifest_rejects_overlap():
-    path = min((run.CACHE / "primary").glob("*.json"))
+def test_prediction_manifest_rejects_overlap(tmp_path, monkeypatch):
+    path = min((run.CACHE / "primary").glob("*.json"), default=None)
+    if path is None:
+        monkeypatch.setattr(run, "CACHE", tmp_path)
+        job = next(run.jobs("primary"))
+        path = tmp_path / "primary" / run.run_job(job)
     data = json.loads(path.read_text())
     folds = {(f["subject"], f["split"], f["fold"]): f for f in run.FOLDS}
     check_job("primary", path, data, folds)
