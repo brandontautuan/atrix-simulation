@@ -94,6 +94,12 @@ def expand(config, contacts):
             event["path"].append(region_count + len(projects))
             projects.append((xyz, direction, region, trial))
             if "patch" in settings:
+                probability = settings["patch"].get("probability", 1.0)
+                if not 0 <= probability <= 1:
+                    raise ValueError("Invalid patch probability")
+                activation = np.random.default_rng([config["seed"], trial, region, 110])
+                if activation.random() >= probability:
+                    continue
                 rng = np.random.default_rng([config["seed"], trial, region, 109])
                 other, normal = patch_partner(
                     xyz, direction, contacts, config["head"]["radius_mm"], settings["patch"], rng

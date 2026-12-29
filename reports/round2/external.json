@@ -1,0 +1,59 @@
+{
+  "authors": [
+    "William Stacey",
+    "Stephen Gliske"
+  ],
+  "doi": "10.82901/nemar.nm000444",
+  "license": "CC-BY-NC-SA-4.0",
+  "manifest_sha256": "f4093aace6a862bb98100ee0d23e4f2626ea8a7501ce77871a02357207faa904",
+  "release": "nm000444/v1.0.7",
+  "scope": "Metadata only. No signal data used in Round 2.",
+  "source": "https://nemar.org/dataset/nm000444?v=v1.0.7",
+  "subjects": {
+    "sub-UMHS0018": {
+      "channel_counts": {
+        "ECOG": 0,
+        "EEG": 19,
+        "SEEG": 40
+      },
+      "git_blob": "f7695e4b1d169f14e3adddb49f37c448b27071ac",
+      "path": "sub-UMHS0018/ses-0001/ieeg/sub-UMHS0018_ses-0001_task-ltm_acq-day01_channels.tsv"
+    },
+    "sub-UMHS0019": {
+      "channel_counts": {
+        "ECOG": 106,
+        "EEG": 0,
+        "SEEG": 0
+      },
+      "git_blob": "1018a82a72380c1ce8364006c9677a62fbc41eca",
+      "path": "sub-UMHS0019/ses-0001/ieeg/sub-UMHS0019_ses-0001_task-ltm_acq-day01_channels.tsv"
+    },
+    "sub-UMHS0022": {
+      "channel_counts": {
+        "ECOG": 0,
+        "EEG": 19,
+        "SEEG": 44
+      },
+      "git_blob": "a7b913570a7370f253a000c9cf3a00c714c88447",
+      "path": "sub-UMHS0022/ses-0001/ieeg/sub-UMHS0022_ses-0001_task-ltm_acq-day01_channels.tsv"
+    },
+    "sub-UMHS0023": {
+      "channel_counts": {
+        "ECOG": 41,
+        "EEG": 19,
+        "SEEG": 28
+      },
+      "git_blob": "c51e15caff91d08057de5fb51620fc5e40a84a03",
+      "path": "sub-UMHS0023/ses-0001/ieeg/sub-UMHS0023_ses-0001_task-ltm_acq-day01_channels.tsv"
+    },
+    "sub-UMHS0028": {
+      "channel_counts": {
+        "ECOG": 58,
+        "EEG": 19,
+        "SEEG": 6
+      },
+      "git_blob": "a3a060f2b52dd71088ae02dfc4292408147338d7",
+      "path": "sub-UMHS0028/ses-0002/ieeg/sub-UMHS0028_ses-0002_task-ltm_acq-day05_channels.tsv"
+    }
+  }
+}

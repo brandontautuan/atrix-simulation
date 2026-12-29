@@ -34,6 +34,10 @@ experiments:
     <<: *combined
     physiology: *physiology
     patch: {spacing_mm: 8, normal_jitter_deg: 20, normals: opposed}
+  mixed_patch:
+    <<: *combined
+    physiology: *physiology
+    patch: {spacing_mm: 8, normal_jitter_deg: 20, normals: opposed, probability: 0.5}
   gain_control:
     gain_control: true
   amplitude:

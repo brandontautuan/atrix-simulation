@@ -105,6 +105,19 @@ def test_paired_patch_controls(base):
     assert not np.array_equal(a.eeg.data, b.eeg.data)
 
 
+def test_mixed_patch_preserves_lead_events(base):
+    mixed = simulate(configured(base, ARMS["mixed_patch"]))
+    original = simulate(configured(base, ARMS["combined_background"]))
+    assert 0 < sum("partner" in e for e in mixed.events) < len(mixed.events)
+    for a, b in zip(mixed.events, original.events, strict=True):
+        assert a["peak_sample"] == b["peak_sample"]
+        assert a["region"] == b["region"]
+        for k in ["source_xyz_mm", "directions", "event_nam"]:
+            np.testing.assert_array_equal(
+                mixed.truth[k][a["source"]], original.truth[k][b["source"]]
+            )
+
+
 def test_invalid_placement(base):
     with pytest.raises(ValueError, match="radii"):
         simulate({**base, "ensemble": {"location_mm": [-1, 0, 0]}})
