@@ -1,0 +1,1260 @@
+{
+  "ds004752": {
+    "analyzed_epochs": 35,
+    "analyzed_runs": 5,
+    "doi": "10.18112/openneuro.ds004752.v1.0.1",
+    "evaluation_patients": 5,
+    "license": "CC0",
+    "paired_evaluation_patients": 5,
+    "source_files": {
+      "ds004752:04": {
+        "dataset_description.json": "c676a05397df5ae595a3166b697ff119b3abe2e9d5d8549ca55e06e83da2aed3",
+        "sub-04/ses-01/eeg/sub-04_ses-01_task-verbalWM_run-01_channels.tsv": "efae952d3c84e920cb3b48af1945994d5760905066c296705f0750a52e08b5c3",
+        "sub-04/ses-01/eeg/sub-04_ses-01_task-verbalWM_run-01_eeg.edf": "4d4255ca4879c88a3e9f2294399a9d37a7088d12d1ac03eff8152780856436f5",
+        "sub-04/ses-01/eeg/sub-04_ses-01_task-verbalWM_run-01_eeg.json": "40c065d8777fe1daf2b84df05f8b44998d7cb6ce43359327bb8a2eafa581d8a7",
+        "sub-04/ses-01/eeg/sub-04_ses-01_task-verbalWM_run-01_events.json": "51d89dec211364085b88fc3f52ec4e180d1ddd0b11c262f41beb3bce6cab3595",
+        "sub-04/ses-01/eeg/sub-04_ses-01_task-verbalWM_run-01_events.tsv": "ea7b6013f5c191f86d9a470e2f0869bed6ebc628db25dea28968ef19243ad2bd",
+        "sub-04/ses-01/ieeg/sub-04_ses-01_task-verbalWM_run-01_channels.tsv": "72fa628ce1c349f827d11b08d0b82cf40ab5d32d53e5e16e929ba2e5d3d42199",
+        "sub-04/ses-01/ieeg/sub-04_ses-01_task-verbalWM_run-01_electrodes.json": "d1408905944bd20d2b66c494a0d16ba97f6993814bfcf86cc3e0c9d6827443a5",
+        "sub-04/ses-01/ieeg/sub-04_ses-01_task-verbalWM_run-01_electrodes.tsv": "87a7947cea0f1f217b9f6ed7c3c6c80d95769e8585be8b785b1e78e892b12075",
+        "sub-04/ses-01/ieeg/sub-04_ses-01_task-verbalWM_run-01_events.json": "51d89dec211364085b88fc3f52ec4e180d1ddd0b11c262f41beb3bce6cab3595",
+        "sub-04/ses-01/ieeg/sub-04_ses-01_task-verbalWM_run-01_events.tsv": "ee441070dc9b65c9f57c7a0b58d761ecd6b60d8f474b84fef6753c8966d952f8",
+        "sub-04/ses-01/ieeg/sub-04_ses-01_task-verbalWM_run-01_ieeg.edf": "6433b1c890d06bddc900d2296313baa81e8e31595dbdfc3371618926dcb5b396",
+        "sub-04/ses-01/ieeg/sub-04_ses-01_task-verbalWM_run-01_ieeg.json": "7dc9cdb6c3c9ff1636b48b8b58cf1cf16a3f4200fa819773ca4940fc9663f2de"
+      },
+      "ds004752:05": {
+        "dataset_description.json": "c676a05397df5ae595a3166b697ff119b3abe2e9d5d8549ca55e06e83da2aed3",
+        "sub-05/ses-01/eeg/sub-05_ses-01_task-verbalWM_run-01_channels.tsv": "f5be2e611dfb7248880e439a8be14d1d7e6e2295cb362ad620167e7f62af15d3",
+        "sub-05/ses-01/eeg/sub-05_ses-01_task-verbalWM_run-01_eeg.edf": "54aa908a679a9968180c6b864fd45a1f88d5d90d9d1af1d5be13154af4d37b4b",
+        "sub-05/ses-01/eeg/sub-05_ses-01_task-verbalWM_run-01_eeg.json": "5968a1df72c3b27b67880f1de4df9159f5379b8053c0b7fbcb4747430dc10af1",
+        "sub-05/ses-01/eeg/sub-05_ses-01_task-verbalWM_run-01_events.json": "51d89dec211364085b88fc3f52ec4e180d1ddd0b11c262f41beb3bce6cab3595",
+        "sub-05/ses-01/eeg/sub-05_ses-01_task-verbalWM_run-01_events.tsv": "770637d28a42bee762e7f9e2062c7d1378686d8ccb97e2db72aecb0573e0a043",
+        "sub-05/ses-01/ieeg/sub-05_ses-01_task-verbalWM_run-01_channels.tsv": "2a32c1bba3022016d5fef3e97087de0d969f3498ba8e6d9326b2179c37b5f6ff",
+        "sub-05/ses-01/ieeg/sub-05_ses-01_task-verbalWM_run-01_electrodes.json": "d1408905944bd20d2b66c494a0d16ba97f6993814bfcf86cc3e0c9d6827443a5",
+        "sub-05/ses-01/ieeg/sub-05_ses-01_task-verbalWM_run-01_electrodes.tsv": "2187205aff6aa0fa0e277865807e9f17bc80658e8e6454d7eab6be46bc09f1f0",
+        "sub-05/ses-01/ieeg/sub-05_ses-01_task-verbalWM_run-01_events.json": "51d89dec211364085b88fc3f52ec4e180d1ddd0b11c262f41beb3bce6cab3595",
+        "sub-05/ses-01/ieeg/sub-05_ses-01_task-verbalWM_run-01_events.tsv": "76b3b43cd4827bcf45cfb8dd4fc7e732ae719e83e5cc2d81a907020295f0dad1",
+        "sub-05/ses-01/ieeg/sub-05_ses-01_task-verbalWM_run-01_ieeg.edf": "c9e05ec7b3568c296159ee5a8e9b471b4734fb1629deffb3c8170b60f9d54bbe",
+        "sub-05/ses-01/ieeg/sub-05_ses-01_task-verbalWM_run-01_ieeg.json": "91d2a42eea12759cc44b02070322e3eb129b30269d05cd0deaf45587627fa00f"
+      },
+      "ds004752:06": {
+        "dataset_description.json": "c676a05397df5ae595a3166b697ff119b3abe2e9d5d8549ca55e06e83da2aed3",
+        "sub-06/ses-01/eeg/sub-06_ses-01_task-verbalWM_run-01_channels.tsv": "4bb3c9cb283131b498ae5018747e4364c7548fc6facbfe40df9422c105ac776b",
+        "sub-06/ses-01/eeg/sub-06_ses-01_task-verbalWM_run-01_eeg.edf": "26c99c773d7ec46cadffe32f9582ce002551ba867a1b5d5ab3e6611c1ac52f6e",
+        "sub-06/ses-01/eeg/sub-06_ses-01_task-verbalWM_run-01_eeg.json": "77a36d6082e7653607d8c559637aa5cf0195f34285dca6895506b075a3533bb9",
+        "sub-06/ses-01/eeg/sub-06_ses-01_task-verbalWM_run-01_events.json": "51d89dec211364085b88fc3f52ec4e180d1ddd0b11c262f41beb3bce6cab3595",
+        "sub-06/ses-01/eeg/sub-06_ses-01_task-verbalWM_run-01_events.tsv": "a4d96a7da91028526559ea22bf00ddb23f1cde0188ca09015f9194bf26e03e17",
+        "sub-06/ses-01/ieeg/sub-06_ses-01_task-verbalWM_run-01_channels.tsv": "72fa628ce1c349f827d11b08d0b82cf40ab5d32d53e5e16e929ba2e5d3d42199",
+        "sub-06/ses-01/ieeg/sub-06_ses-01_task-verbalWM_run-01_electrodes.json": "d1408905944bd20d2b66c494a0d16ba97f6993814bfcf86cc3e0c9d6827443a5",
+        "sub-06/ses-01/ieeg/sub-06_ses-01_task-verbalWM_run-01_electrodes.tsv": "d139ffc73905c9aeb86cbd5ffed1f61de63ed4fb20bb9d8b44f4c23f78a1ee85",
+        "sub-06/ses-01/ieeg/sub-06_ses-01_task-verbalWM_run-01_events.json": "51d89dec211364085b88fc3f52ec4e180d1ddd0b11c262f41beb3bce6cab3595",
+        "sub-06/ses-01/ieeg/sub-06_ses-01_task-verbalWM_run-01_events.tsv": "b64f75f1191bfa8b8eceab3f7dd1961d43e583601af3ffb244e8d3247103728a",
+        "sub-06/ses-01/ieeg/sub-06_ses-01_task-verbalWM_run-01_ieeg.edf": "3f9066c7a25c9a6a910ea9dd1893d15676d859267a38a6140ece9327283445c5",
+        "sub-06/ses-01/ieeg/sub-06_ses-01_task-verbalWM_run-01_ieeg.json": "7dc9cdb6c3c9ff1636b48b8b58cf1cf16a3f4200fa819773ca4940fc9663f2de"
+      },
+      "ds004752:08": {
+        "dataset_description.json": "c676a05397df5ae595a3166b697ff119b3abe2e9d5d8549ca55e06e83da2aed3",
+        "sub-08/ses-01/eeg/sub-08_ses-01_task-verbalWM_run-01_channels.tsv": "efae952d3c84e920cb3b48af1945994d5760905066c296705f0750a52e08b5c3",
+        "sub-08/ses-01/eeg/sub-08_ses-01_task-verbalWM_run-01_eeg.edf": "c7bb4b8a9302460d7009a7644fbc45f264c5509b66ab481f2c916482ed2878f2",
+        "sub-08/ses-01/eeg/sub-08_ses-01_task-verbalWM_run-01_eeg.json": "40c065d8777fe1daf2b84df05f8b44998d7cb6ce43359327bb8a2eafa581d8a7",
+        "sub-08/ses-01/eeg/sub-08_ses-01_task-verbalWM_run-01_events.json": "51d89dec211364085b88fc3f52ec4e180d1ddd0b11c262f41beb3bce6cab3595",
+        "sub-08/ses-01/eeg/sub-08_ses-01_task-verbalWM_run-01_events.tsv": "3550d1600b3d2bdf30a6678ec04fe33eeb287438cb3a990f814040c8ac13caeb",
+        "sub-08/ses-01/ieeg/sub-08_ses-01_task-verbalWM_run-01_channels.tsv": "367e823d03fb2411eeb33148e82d19b780e52519b29529d9d145cffd0040f87f",
+        "sub-08/ses-01/ieeg/sub-08_ses-01_task-verbalWM_run-01_electrodes.json": "d1408905944bd20d2b66c494a0d16ba97f6993814bfcf86cc3e0c9d6827443a5",
+        "sub-08/ses-01/ieeg/sub-08_ses-01_task-verbalWM_run-01_electrodes.tsv": "3f00e1526d35fef02a0776d5469b0f97d3e94e0ffc467d12b0763c1610c08e52",
+        "sub-08/ses-01/ieeg/sub-08_ses-01_task-verbalWM_run-01_events.json": "51d89dec211364085b88fc3f52ec4e180d1ddd0b11c262f41beb3bce6cab3595",
+        "sub-08/ses-01/ieeg/sub-08_ses-01_task-verbalWM_run-01_events.tsv": "314ff4e3b9e9eac8b0ca40ee4ab4ca1dc0a54b4309f7d11c160b442233e7a065",
+        "sub-08/ses-01/ieeg/sub-08_ses-01_task-verbalWM_run-01_ieeg.edf": "46c6ba18c0a712b07e9b26db296e7ed195419e15e70d9160c9c6e94ec2a5c2d0",
+        "sub-08/ses-01/ieeg/sub-08_ses-01_task-verbalWM_run-01_ieeg.json": "602578178f64cf96845350e304309f67a51256323bfb770dd86162cd37969705"
+      },
+      "ds004752:09": {
+        "dataset_description.json": "c676a05397df5ae595a3166b697ff119b3abe2e9d5d8549ca55e06e83da2aed3",
+        "sub-09/ses-01/eeg/sub-09_ses-01_task-verbalWM_run-01_channels.tsv": "93144eee02da14260cd98afb1fa295b77497dc559337e47e62d92b57260e9999",
+        "sub-09/ses-01/eeg/sub-09_ses-01_task-verbalWM_run-01_eeg.edf": "e632025a45dcaa4ed65aa34db37e4b535621e2b735adc9a0af236a58c0f4eb9a",
+        "sub-09/ses-01/eeg/sub-09_ses-01_task-verbalWM_run-01_eeg.json": "ea63de7e0b8ceffffc0303eedbdb431bab26386459c33fbd83e1003074a33d9c",
+        "sub-09/ses-01/eeg/sub-09_ses-01_task-verbalWM_run-01_events.json": "51d89dec211364085b88fc3f52ec4e180d1ddd0b11c262f41beb3bce6cab3595",
+        "sub-09/ses-01/eeg/sub-09_ses-01_task-verbalWM_run-01_events.tsv": "5829a111c4c2c90e1d0d231c73c1bb38526690f359fdc192f9e6708f1de32186",
+        "sub-09/ses-01/ieeg/sub-09_ses-01_task-verbalWM_run-01_channels.tsv": "72fa628ce1c349f827d11b08d0b82cf40ab5d32d53e5e16e929ba2e5d3d42199",
+        "sub-09/ses-01/ieeg/sub-09_ses-01_task-verbalWM_run-01_electrodes.json": "d1408905944bd20d2b66c494a0d16ba97f6993814bfcf86cc3e0c9d6827443a5",
+        "sub-09/ses-01/ieeg/sub-09_ses-01_task-verbalWM_run-01_electrodes.tsv": "1ee0646a795fbfd6531e4abf57a40aa5987f322bfbf34a5b96a072e13c26a381",
+        "sub-09/ses-01/ieeg/sub-09_ses-01_task-verbalWM_run-01_events.json": "51d89dec211364085b88fc3f52ec4e180d1ddd0b11c262f41beb3bce6cab3595",
+        "sub-09/ses-01/ieeg/sub-09_ses-01_task-verbalWM_run-01_events.tsv": "c7738c9bb93d7428d5a5687888104cab561e1de5d0f35fdc834ef045f21c1e49",
+        "sub-09/ses-01/ieeg/sub-09_ses-01_task-verbalWM_run-01_ieeg.edf": "ebf5025bf0095303539c79a8bbe8251457e1025fb81c6e4de4fe9477ff11859a",
+        "sub-09/ses-01/ieeg/sub-09_ses-01_task-verbalWM_run-01_ieeg.json": "7dc9cdb6c3c9ff1636b48b8b58cf1cf16a3f4200fa819773ca4940fc9663f2de"
+      }
+    },
+    "subjects": [
+      "04",
+      "05",
+      "06",
+      "08",
+      "09"
+    ],
+    "version": "1.0.1"
+  },
+  "nm000438": {
+    "analyzed_epochs": 271,
+    "analyzed_runs": 7,
+    "authors": [
+      "Nishant Sinha",
+      "Erin C. Conrad",
+      "Kathryn A. Davis",
+      "Joost B. Wagenaar",
+      "Brian Litt"
+    ],
+    "available_bytes": 36779338178655,
+    "available_files": 16004,
+    "doi": "10.82901/nemar.nm000438",
+    "evaluation_patients": 7,
+    "exclusions": {
+      "PennEPI00138": "Insufficient adjacent usable contacts"
+    },
+    "license": "CC-BY-4.0",
+    "paired_evaluation_patients": 3,
+    "title": "PennEPI: Penn Epilepsy Center multimodal intracranial EEG (IEEG.org migration)",
+    "verified_files": {
+      "README.md": {
+        "checksum": "ec257c4a36783c5dc4f67662890d93a516b470f9",
+        "checksum_algorithm": "git",
+        "size": 75679
+      },
+      "dataset_description.json": {
+        "checksum": "23442bc20b817d5946baeb95945e6c0dea43fb19",
+        "checksum_algorithm": "git",
+        "size": 3382
+      },
+      "sub-PennEPI00008/ses-postimplant/ieeg/sub-PennEPI00008_ses-postimplant_space-MNI152NLin6Asym_coordsystem.json": {
+        "checksum": "26c71e0b408e1c5031a9273f810eca501bef8c65",
+        "checksum_algorithm": "git",
+        "size": 754
+      },
+      "sub-PennEPI00008/ses-postimplant/ieeg/sub-PennEPI00008_ses-postimplant_space-MNI152NLin6Asym_electrodes.tsv": {
+        "checksum": "82008a17be155407d26e6bd9d040ab886147d2b9",
+        "checksum_algorithm": "git",
+        "size": 6520
+      },
+      "sub-PennEPI00008/ses-postimplant/ieeg/sub-PennEPI00008_ses-postimplant_task-clinical_run-48_channels.tsv": {
+        "checksum": "9acda7d8d7fc235188e55a9e42bf96c10db24fa7",
+        "checksum_algorithm": "git",
+        "size": 2603
+      },
+      "sub-PennEPI00008/ses-postimplant/ieeg/sub-PennEPI00008_ses-postimplant_task-clinical_run-48_ieeg.eeg": {
+        "checksum": "bbdc3e5d668fb25087c959b029d1c881681f6cf1aae6b3af0477575764624b16",
+        "checksum_algorithm": "sha256",
+        "size": 62820728
+      },
+      "sub-PennEPI00008/ses-postimplant/ieeg/sub-PennEPI00008_ses-postimplant_task-clinical_run-48_ieeg.json": {
+        "checksum": "f435691b44c56103d1c5def0ac41ce4f7db7ab23",
+        "checksum_algorithm": "git",
+        "size": 846
+      },
+      "sub-PennEPI00008/ses-postimplant/ieeg/sub-PennEPI00008_ses-postimplant_task-clinical_run-48_ieeg.vhdr": {
+        "checksum": "d258d997849a6c39a4b84bba25e684c61ba576976e6512c70ebcb1620ad7d299",
+        "checksum_algorithm": "sha256",
+        "size": 2265
+      },
+      "sub-PennEPI00008/ses-postimplant/ieeg/sub-PennEPI00008_ses-postimplant_task-clinical_run-48_ieeg.vmrk": {
+        "checksum": "529229e73d9dc77a90b044c38a7ed44cdbbd6dc3",
+        "checksum_algorithm": "git",
+        "size": 193
+      },
+      "sub-PennEPI00035/ses-postimplant/ieeg/sub-PennEPI00035_ses-postimplant_space-MNI152NLin6Asym_coordsystem.json": {
+        "checksum": "26c71e0b408e1c5031a9273f810eca501bef8c65",
+        "checksum_algorithm": "git",
+        "size": 754
+      },
+      "sub-PennEPI00035/ses-postimplant/ieeg/sub-PennEPI00035_ses-postimplant_space-MNI152NLin6Asym_electrodes.tsv": {
+        "checksum": "84e815454e6b7c9a5b399744c4fb56fdbb106bbe",
+        "checksum_algorithm": "git",
+        "size": 21102
+      },
+      "sub-PennEPI00035/ses-postimplant/ieeg/sub-PennEPI00035_ses-postimplant_task-clinical_run-09_channels.tsv": {
+        "checksum": "67d5b77aa982c92c65efd1b46def0190078409e3",
+        "checksum_algorithm": "git",
+        "size": 8122
+      },
+      "sub-PennEPI00035/ses-postimplant/ieeg/sub-PennEPI00035_ses-postimplant_task-clinical_run-09_events.tsv": {
+        "checksum": "2a8d6b0407bbf99f4c1938bd2bd8eb6025bbeb2b",
+        "checksum_algorithm": "git",
+        "size": 99
+      },
+      "sub-PennEPI00035/ses-postimplant/ieeg/sub-PennEPI00035_ses-postimplant_task-clinical_run-09_ieeg.eeg": {
+        "checksum": "6b79ba96ab8cedacfa4a5f394a2984f3713ced5b2c46c89be8330bc78eb40fdd",
+        "checksum_algorithm": "sha256",
+        "size": 57441600
+      },
+      "sub-PennEPI00035/ses-postimplant/ieeg/sub-PennEPI00035_ses-postimplant_task-clinical_run-09_ieeg.json": {
+        "checksum": "e3961a7653434cac93e6ec018c00e4f1d8062972",
+        "checksum_algorithm": "git",
+        "size": 850
+      },
+      "sub-PennEPI00035/ses-postimplant/ieeg/sub-PennEPI00035_ses-postimplant_task-clinical_run-09_ieeg.vhdr": {
+        "checksum": "df1ffd45529c061c8db9b5af8b148a14a93fb9a9da6eba0dc673b63ec49ee57f",
+        "checksum_algorithm": "sha256",
+        "size": 6593
+      },
+      "sub-PennEPI00035/ses-postimplant/ieeg/sub-PennEPI00035_ses-postimplant_task-clinical_run-09_ieeg.vmrk": {
+        "checksum": "9c31e056c67c6088ef6d3875c65f13ad8ce81ee6",
+        "checksum_algorithm": "git",
+        "size": 193
+      },
+      "sub-PennEPI00041/ses-postimplant/ieeg/sub-PennEPI00041_ses-postimplant_coordsystem.json": {
+        "checksum": "528b2fdced506b58fb9cefd4644acb09b1678778",
+        "checksum_algorithm": "git",
+        "size": 858
+      },
+      "sub-PennEPI00041/ses-postimplant/ieeg/sub-PennEPI00041_ses-postimplant_electrodes.tsv": {
+        "checksum": "fc6094ed368194b6b998df4c328a3c9b9f2220cb",
+        "checksum_algorithm": "git",
+        "size": 5592
+      },
+      "sub-PennEPI00041/ses-postimplant/ieeg/sub-PennEPI00041_ses-postimplant_task-clinical_run-06_channels.tsv": {
+        "checksum": "5e66797ce658b1778eabc1d065e94e795da59dc4",
+        "checksum_algorithm": "git",
+        "size": 7020
+      },
+      "sub-PennEPI00041/ses-postimplant/ieeg/sub-PennEPI00041_ses-postimplant_task-clinical_run-06_ieeg.eeg": {
+        "checksum": "36dd934a752c74ba893872d60c41b0bb2ffc6fbc84125b27ef9c786c1a0874d4",
+        "checksum_algorithm": "sha256",
+        "size": 55366400
+      },
+      "sub-PennEPI00041/ses-postimplant/ieeg/sub-PennEPI00041_ses-postimplant_task-clinical_run-06_ieeg.json": {
+        "checksum": "2fbfab3934dca71a282c7334058281add5cb88e8",
+        "checksum_algorithm": "git",
+        "size": 851
+      },
+      "sub-PennEPI00041/ses-postimplant/ieeg/sub-PennEPI00041_ses-postimplant_task-clinical_run-06_ieeg.vhdr": {
+        "checksum": "7fb6b546861f1f2148c46d23e1054e2ababa8774b22a914561dd2b1c9bc56cd3",
+        "checksum_algorithm": "sha256",
+        "size": 5489
+      },
+      "sub-PennEPI00041/ses-postimplant/ieeg/sub-PennEPI00041_ses-postimplant_task-clinical_run-06_ieeg.vmrk": {
+        "checksum": "77aaffef21b0de7cfd3476ab9d8dc9521e641192",
+        "checksum_algorithm": "git",
+        "size": 193
+      },
+      "sub-PennEPI00043/ses-postimplant/ieeg/sub-PennEPI00043_ses-postimplant_space-MNI152NLin6Asym_coordsystem.json": {
+        "checksum": "26c71e0b408e1c5031a9273f810eca501bef8c65",
+        "checksum_algorithm": "git",
+        "size": 754
+      },
+      "sub-PennEPI00043/ses-postimplant/ieeg/sub-PennEPI00043_ses-postimplant_space-MNI152NLin6Asym_electrodes.tsv": {
+        "checksum": "072b514b2b122254761c79843295551cbca84c38",
+        "checksum_algorithm": "git",
+        "size": 20292
+      },
+      "sub-PennEPI00043/ses-postimplant/ieeg/sub-PennEPI00043_ses-postimplant_task-clinical_run-38_channels.tsv": {
+        "checksum": "695f2e28bac893262eba74e667ba48cfa8f0da5d",
+        "checksum_algorithm": "git",
+        "size": 8200
+      },
+      "sub-PennEPI00043/ses-postimplant/ieeg/sub-PennEPI00043_ses-postimplant_task-clinical_run-38_ieeg.eeg": {
+        "checksum": "6020c46b0957e52664bc9b4f7d10f842e0e42e6518fc678e5374c9678c49f9f4",
+        "checksum_algorithm": "sha256",
+        "size": 57446400
+      },
+      "sub-PennEPI00043/ses-postimplant/ieeg/sub-PennEPI00043_ses-postimplant_task-clinical_run-38_ieeg.json": {
+        "checksum": "9acf78082f6a629a5d64eb41560dd2ff389fa835",
+        "checksum_algorithm": "git",
+        "size": 850
+      },
+      "sub-PennEPI00043/ses-postimplant/ieeg/sub-PennEPI00043_ses-postimplant_task-clinical_run-38_ieeg.vhdr": {
+        "checksum": "4100bf072d3c6e89ed05f4e2ff5239e586566855be716c902c964b9b8ce697cb",
+        "checksum_algorithm": "sha256",
+        "size": 6361
+      },
+      "sub-PennEPI00043/ses-postimplant/ieeg/sub-PennEPI00043_ses-postimplant_task-clinical_run-38_ieeg.vmrk": {
+        "checksum": "3da9c7ccede1c863ccf55605954b641a40d7a653",
+        "checksum_algorithm": "git",
+        "size": 193
+      },
+      "sub-PennEPI00056/ses-postimplant/ieeg/sub-PennEPI00056_ses-postimplant_space-MNI152NLin6Asym_coordsystem.json": {
+        "checksum": "26c71e0b408e1c5031a9273f810eca501bef8c65",
+        "checksum_algorithm": "git",
+        "size": 754
+      },
+      "sub-PennEPI00056/ses-postimplant/ieeg/sub-PennEPI00056_ses-postimplant_space-MNI152NLin6Asym_electrodes.tsv": {
+        "checksum": "7290b62c174aa3ee5309124913fc091e951359fa",
+        "checksum_algorithm": "git",
+        "size": 14668
+      },
+      "sub-PennEPI00056/ses-postimplant/ieeg/sub-PennEPI00056_ses-postimplant_task-clinical_run-12_channels.tsv": {
+        "checksum": "8ae005a091077841216df6ae646e83e63d088063",
+        "checksum_algorithm": "git",
+        "size": 8050
+      },
+      "sub-PennEPI00056/ses-postimplant/ieeg/sub-PennEPI00056_ses-postimplant_task-clinical_run-12_events.tsv": {
+        "checksum": "b241e0d7e92c38aaa66a01d7ac0a9b35fc8005f8",
+        "checksum_algorithm": "git",
+        "size": 236
+      },
+      "sub-PennEPI00056/ses-postimplant/ieeg/sub-PennEPI00056_ses-postimplant_task-clinical_run-12_ieeg.eeg": {
+        "checksum": "2161fd2580c27abf940a4592d54403d33b7a448ca26827bd18c9945c97ce8460",
+        "checksum_algorithm": "sha256",
+        "size": 53554584
+      },
+      "sub-PennEPI00056/ses-postimplant/ieeg/sub-PennEPI00056_ses-postimplant_task-clinical_run-12_ieeg.json": {
+        "checksum": "cb4333156f8c256770dee3f10e6b4ea62b62d7da",
+        "checksum_algorithm": "git",
+        "size": 868
+      },
+      "sub-PennEPI00056/ses-postimplant/ieeg/sub-PennEPI00056_ses-postimplant_task-clinical_run-12_ieeg.vhdr": {
+        "checksum": "b44888b5a8255c410ba13c512dbc339e6c02ebc2c084fe0346253657e13f7a84",
+        "checksum_algorithm": "sha256",
+        "size": 5367
+      },
+      "sub-PennEPI00056/ses-postimplant/ieeg/sub-PennEPI00056_ses-postimplant_task-clinical_run-12_ieeg.vmrk": {
+        "checksum": "46095414e3ac1e09ebd97f1cba45166d0e07a84d",
+        "checksum_algorithm": "git",
+        "size": 193
+      },
+      "sub-PennEPI00070/ses-postimplant/ieeg/sub-PennEPI00070_ses-postimplant_space-MNI152NLin6Asym_coordsystem.json": {
+        "checksum": "26c71e0b408e1c5031a9273f810eca501bef8c65",
+        "checksum_algorithm": "git",
+        "size": 754
+      },
+      "sub-PennEPI00070/ses-postimplant/ieeg/sub-PennEPI00070_ses-postimplant_space-MNI152NLin6Asym_electrodes.tsv": {
+        "checksum": "dcd8cb4094047ef5ef98dcd0fec921553843e589",
+        "checksum_algorithm": "git",
+        "size": 15485
+      },
+      "sub-PennEPI00070/ses-postimplant/ieeg/sub-PennEPI00070_ses-postimplant_task-clinical_run-03_channels.tsv": {
+        "checksum": "0321a09e7bf156feff045c5d8e4872262c585a12",
+        "checksum_algorithm": "git",
+        "size": 6547
+      },
+      "sub-PennEPI00070/ses-postimplant/ieeg/sub-PennEPI00070_ses-postimplant_task-clinical_run-03_events.tsv": {
+        "checksum": "dd94aa5f67b871fb746f880b5fd715af5809ee7f",
+        "checksum_algorithm": "git",
+        "size": 5975
+      },
+      "sub-PennEPI00070/ses-postimplant/ieeg/sub-PennEPI00070_ses-postimplant_task-clinical_run-03_ieeg.eeg": {
+        "checksum": "dd8ef406171ebe6bb64d8ddcacec06ea366abb582e3bef9dd5d103a14dd61eba",
+        "checksum_algorithm": "sha256",
+        "size": 59590608
+      },
+      "sub-PennEPI00070/ses-postimplant/ieeg/sub-PennEPI00070_ses-postimplant_task-clinical_run-03_ieeg.json": {
+        "checksum": "523247e8a18214d8e91e17575f0c7f5f9d109797",
+        "checksum_algorithm": "git",
+        "size": 851
+      },
+      "sub-PennEPI00070/ses-postimplant/ieeg/sub-PennEPI00070_ses-postimplant_task-clinical_run-03_ieeg.vhdr": {
+        "checksum": "610b645a0980f9a85281c8a6157e832b55864217a2af33b141438a9b1547a0b5",
+        "checksum_algorithm": "sha256",
+        "size": 5284
+      },
+      "sub-PennEPI00070/ses-postimplant/ieeg/sub-PennEPI00070_ses-postimplant_task-clinical_run-03_ieeg.vmrk": {
+        "checksum": "0959f5939eb908439311825e4764aa864b78f0e6",
+        "checksum_algorithm": "git",
+        "size": 193
+      },
+      "sub-PennEPI00082/ses-postimplant/ieeg/sub-PennEPI00082_ses-postimplant_space-MNI152NLin6Asym_coordsystem.json": {
+        "checksum": "26c71e0b408e1c5031a9273f810eca501bef8c65",
+        "checksum_algorithm": "git",
+        "size": 754
+      },
+      "sub-PennEPI00082/ses-postimplant/ieeg/sub-PennEPI00082_ses-postimplant_space-MNI152NLin6Asym_electrodes.tsv": {
+        "checksum": "2008e4d38e1528edce2875f2a7d989af87c4cb46",
+        "checksum_algorithm": "git",
+        "size": 25148
+      },
+      "sub-PennEPI00082/ses-postimplant/ieeg/sub-PennEPI00082_ses-postimplant_task-clinical_run-483_channels.tsv": {
+        "checksum": "22b558675f06d20f20b25cb45fcfea5366b81543",
+        "checksum_algorithm": "git",
+        "size": 9845
+      },
+      "sub-PennEPI00082/ses-postimplant/ieeg/sub-PennEPI00082_ses-postimplant_task-clinical_run-483_ieeg.eeg": {
+        "checksum": "8e9f6d0138fe9815dc3368f02ff0a502522cea57f3c55c28423fbeab50ead691",
+        "checksum_algorithm": "sha256",
+        "size": 51815472
+      },
+      "sub-PennEPI00082/ses-postimplant/ieeg/sub-PennEPI00082_ses-postimplant_task-clinical_run-483_ieeg.json": {
+        "checksum": "773cbcf1af6dd3619d4b3dc5a7c727d67a8021ef",
+        "checksum_algorithm": "git",
+        "size": 852
+      },
+      "sub-PennEPI00082/ses-postimplant/ieeg/sub-PennEPI00082_ses-postimplant_task-clinical_run-483_ieeg.vhdr": {
+        "checksum": "5adc5be2a391c8e9a36269b9d6f8aa1081e4ba0d4168dc17c8f2bd7e383c4ff0",
+        "checksum_algorithm": "sha256",
+        "size": 7614
+      },
+      "sub-PennEPI00082/ses-postimplant/ieeg/sub-PennEPI00082_ses-postimplant_task-clinical_run-483_ieeg.vmrk": {
+        "checksum": "dc7689f4cf3b47eb16889961ac86b4aca4efe45c",
+        "checksum_algorithm": "git",
+        "size": 194
+      },
+      "sub-PennEPI00138/ses-postimplant/ieeg/sub-PennEPI00138_ses-postimplant_space-MNI152NLin6Asym_coordsystem.json": {
+        "checksum": "26c71e0b408e1c5031a9273f810eca501bef8c65",
+        "checksum_algorithm": "git",
+        "size": 754
+      },
+      "sub-PennEPI00138/ses-postimplant/ieeg/sub-PennEPI00138_ses-postimplant_space-MNI152NLin6Asym_electrodes.tsv": {
+        "checksum": "cac534bd7e3a69be01627f1bc05755df8c707a07",
+        "checksum_algorithm": "git",
+        "size": 17631
+      },
+      "sub-PennEPI00138/ses-postimplant/ieeg/sub-PennEPI00138_ses-postimplant_task-clinical_run-04_channels.tsv": {
+        "checksum": "3e9c34cc447a244534a7e326116967bc0a440eb9",
+        "checksum_algorithm": "git",
+        "size": 16345
+      },
+      "sub-PennEPI00138/ses-postimplant/ieeg/sub-PennEPI00138_ses-postimplant_task-clinical_run-04_events.tsv": {
+        "checksum": "82352b197d922a2a45b2a8599f58fb6899b50453",
+        "checksum_algorithm": "git",
+        "size": 104494
+      },
+      "sub-PennEPI00138/ses-postimplant/ieeg/sub-PennEPI00138_ses-postimplant_task-clinical_run-04_ieeg.eeg": {
+        "checksum": "b9588f1249dd31996e8063ca36d6a5b2860b42f7793f149b77c9f3820ae3787e",
+        "checksum_algorithm": "sha256",
+        "size": 57111968
+      },
+      "sub-PennEPI00138/ses-postimplant/ieeg/sub-PennEPI00138_ses-postimplant_task-clinical_run-04_ieeg.json": {
+        "checksum": "a12a19e503ad0cf1db3fb50e10a481280f673bbd",
+        "checksum_algorithm": "git",
+        "size": 852
+      },
+      "sub-PennEPI00138/ses-postimplant/ieeg/sub-PennEPI00138_ses-postimplant_task-clinical_run-04_ieeg.vhdr": {
+        "checksum": "971d518a67c783389859ff3b28715cf0c422110c9fb4b3a3c558c8bb637f150f",
+        "checksum_algorithm": "sha256",
+        "size": 5659
+      },
+      "sub-PennEPI00138/ses-postimplant/ieeg/sub-PennEPI00138_ses-postimplant_task-clinical_run-04_ieeg.vmrk": {
+        "checksum": "2ea5da814d7b7abc17515824428a7291986d7e27",
+        "checksum_algorithm": "git",
+        "size": 193
+      }
+    },
+    "version": "1.0.8"
+  },
+  "nm000454": {
+    "analyzed_epochs": 134,
+    "analyzed_runs": 14,
+    "authors": [
+      "Alfredo Lucas",
+      "Mariam Josyula",
+      "Nina Petillo",
+      "Joost Wagenaar",
+      "Joel Stein",
+      "Sandhitsu Das",
+      "Nishant Sinha",
+      "Kathryn Davis",
+      "Tamjid Imtiaz"
+    ],
+    "available_bytes": 229572278470,
+    "available_files": 16061,
+    "doi": "10.82901/nemar.nm000454",
+    "evaluation_patients": 14,
+    "license": "CC-BY-4.0",
+    "paired_evaluation_patients": 8,
+    "title": "A multimodal epilepsy dataset of paired 3-Tesla and 7-Tesla MRI and intracranial EEG (Penn 3T-7T, Pennsieve 662)",
+    "verified_files": {
+      "README.md": {
+        "checksum": "c4b85348d7fad8b45f0c2458662a77fdad6ffa0a",
+        "checksum_algorithm": "git",
+        "size": 6522
+      },
+      "dataset_description.json": {
+        "checksum": "8ef0dfec5836c881a448bf664209c4e245d8a0b5",
+        "checksum_algorithm": "git",
+        "size": 1843
+      },
+      "sub-PID02/ses-clinical01/ieeg/sub-PID02_ses-clinical01_space-MNI152NLin2009cAsym_coordsystem.json": {
+        "checksum": "400dfd84b19095ffead2de2f80dc090f69a37e54",
+        "checksum_algorithm": "git",
+        "size": 748
+      },
+      "sub-PID02/ses-clinical01/ieeg/sub-PID02_ses-clinical01_space-MNI152NLin2009cAsym_electrodes.tsv": {
+        "checksum": "add4abee5ffc4bebf1556e31e0ed0db39516d4cb",
+        "checksum_algorithm": "git",
+        "size": 10944
+      },
+      "sub-PID02/ses-clinical01/ieeg/sub-PID02_ses-clinical01_task-interictal120812_run-01_channels.tsv": {
+        "checksum": "5b75577c657bc96b186904151cb39d55340cf71c",
+        "checksum_algorithm": "git",
+        "size": 6572
+      },
+      "sub-PID02/ses-clinical01/ieeg/sub-PID02_ses-clinical01_task-interictal120812_run-01_events.tsv": {
+        "checksum": "102bd0928a127e9d1448f52afb4f82e77155a78f",
+        "checksum_algorithm": "git",
+        "size": 63
+      },
+      "sub-PID02/ses-clinical01/ieeg/sub-PID02_ses-clinical01_task-interictal120812_run-01_ieeg.edf": {
+        "checksum": "97d3ef69798f662fb1becc3f96d2a5ff23fc3232676676f9d5dd3c455640d5a3",
+        "checksum_algorithm": "sha256",
+        "size": 3634652
+      },
+      "sub-PID02/ses-clinical01/ieeg/sub-PID02_ses-clinical01_task-interictal120812_run-01_ieeg.json": {
+        "checksum": "d0178172232ca2a95a0558644dc6f82cab563edc",
+        "checksum_algorithm": "git",
+        "size": 463
+      },
+      "sub-PID03/ses-clinical01/ieeg/sub-PID03_ses-clinical01_space-MNI152NLin2009cAsym_coordsystem.json": {
+        "checksum": "400dfd84b19095ffead2de2f80dc090f69a37e54",
+        "checksum_algorithm": "git",
+        "size": 748
+      },
+      "sub-PID03/ses-clinical01/ieeg/sub-PID03_ses-clinical01_space-MNI152NLin2009cAsym_electrodes.tsv": {
+        "checksum": "db0f69dea24721432c92635a6bea2c5bb0d32d46",
+        "checksum_algorithm": "git",
+        "size": 11848
+      },
+      "sub-PID03/ses-clinical01/ieeg/sub-PID03_ses-clinical01_task-interictal119318_run-01_channels.tsv": {
+        "checksum": "875feb995bbc41c5dcbe78eab28e611d9174ac3a",
+        "checksum_algorithm": "git",
+        "size": 4982
+      },
+      "sub-PID03/ses-clinical01/ieeg/sub-PID03_ses-clinical01_task-interictal119318_run-01_events.tsv": {
+        "checksum": "102bd0928a127e9d1448f52afb4f82e77155a78f",
+        "checksum_algorithm": "git",
+        "size": 63
+      },
+      "sub-PID03/ses-clinical01/ieeg/sub-PID03_ses-clinical01_task-interictal119318_run-01_ieeg.edf": {
+        "checksum": "0fe68dafc9ec963fc9d90a780dda133673aa84ebc51260eea6f74550252ed55c",
+        "checksum_algorithm": "sha256",
+        "size": 3090044
+      },
+      "sub-PID03/ses-clinical01/ieeg/sub-PID03_ses-clinical01_task-interictal119318_run-01_ieeg.json": {
+        "checksum": "8e632849ae191a76423bc33db294c5a7c3a017ca",
+        "checksum_algorithm": "git",
+        "size": 462
+      },
+      "sub-PID04/ses-clinical01/ieeg/sub-PID04_ses-clinical01_space-MNI152NLin2009cAsym_coordsystem.json": {
+        "checksum": "400dfd84b19095ffead2de2f80dc090f69a37e54",
+        "checksum_algorithm": "git",
+        "size": 748
+      },
+      "sub-PID04/ses-clinical01/ieeg/sub-PID04_ses-clinical01_space-MNI152NLin2009cAsym_electrodes.tsv": {
+        "checksum": "3921fee28d41eb911578ba0f798851cc1ad018d2",
+        "checksum_algorithm": "git",
+        "size": 10850
+      },
+      "sub-PID04/ses-clinical01/ieeg/sub-PID04_ses-clinical01_task-interictal1026835_run-01_channels.tsv": {
+        "checksum": "6c7b2800ee6adcd0a98d8cafe94e06a62d2d537f",
+        "checksum_algorithm": "git",
+        "size": 6504
+      },
+      "sub-PID04/ses-clinical01/ieeg/sub-PID04_ses-clinical01_task-interictal1026835_run-01_events.tsv": {
+        "checksum": "102bd0928a127e9d1448f52afb4f82e77155a78f",
+        "checksum_algorithm": "git",
+        "size": 63
+      },
+      "sub-PID04/ses-clinical01/ieeg/sub-PID04_ses-clinical01_task-interictal1026835_run-01_ieeg.edf": {
+        "checksum": "63cc02fd29e8cc76a0726d61619126f6b7883d1102ed33ebcabdc2bd830a2dd3",
+        "checksum_algorithm": "sha256",
+        "size": 3634652
+      },
+      "sub-PID04/ses-clinical01/ieeg/sub-PID04_ses-clinical01_task-interictal1026835_run-01_ieeg.json": {
+        "checksum": "48a0f44d46cb9ee39849da0bef80b93c59f44b1b",
+        "checksum_algorithm": "git",
+        "size": 463
+      },
+      "sub-PID07/ses-clinical01/ieeg/sub-PID07_ses-clinical01_space-MNI152NLin2009cAsym_coordsystem.json": {
+        "checksum": "400dfd84b19095ffead2de2f80dc090f69a37e54",
+        "checksum_algorithm": "git",
+        "size": 748
+      },
+      "sub-PID07/ses-clinical01/ieeg/sub-PID07_ses-clinical01_space-MNI152NLin2009cAsym_electrodes.tsv": {
+        "checksum": "caccab8f49f24911bbc1eaa2ef823b83c5f76e6b",
+        "checksum_algorithm": "git",
+        "size": 14936
+      },
+      "sub-PID07/ses-clinical01/ieeg/sub-PID07_ses-clinical01_task-interictal126258_run-01_channels.tsv": {
+        "checksum": "273e9d78a2ddce8b924748b283c7805f5e932627",
+        "checksum_algorithm": "git",
+        "size": 8220
+      },
+      "sub-PID07/ses-clinical01/ieeg/sub-PID07_ses-clinical01_task-interictal126258_run-01_events.tsv": {
+        "checksum": "102bd0928a127e9d1448f52afb4f82e77155a78f",
+        "checksum_algorithm": "git",
+        "size": 63
+      },
+      "sub-PID07/ses-clinical01/ieeg/sub-PID07_ses-clinical01_task-interictal126258_run-01_ieeg.edf": {
+        "checksum": "90640d22a9142c004bf75ffe822ea564bb9f22ec4df61dd43288dde8e6a33a17",
+        "checksum_algorithm": "sha256",
+        "size": 5331804
+      },
+      "sub-PID07/ses-clinical01/ieeg/sub-PID07_ses-clinical01_task-interictal126258_run-01_ieeg.json": {
+        "checksum": "f5a2c1b37be054ccf19520d92990ebc916589414",
+        "checksum_algorithm": "git",
+        "size": 462
+      },
+      "sub-PID08/ses-clinical01/ieeg/sub-PID08_ses-clinical01_space-MNI152NLin2009cAsym_coordsystem.json": {
+        "checksum": "400dfd84b19095ffead2de2f80dc090f69a37e54",
+        "checksum_algorithm": "git",
+        "size": 748
+      },
+      "sub-PID08/ses-clinical01/ieeg/sub-PID08_ses-clinical01_space-MNI152NLin2009cAsym_electrodes.tsv": {
+        "checksum": "299d36950dbf34a9c0f6621199529210a8d5a040",
+        "checksum_algorithm": "git",
+        "size": 10580
+      },
+      "sub-PID08/ses-clinical01/ieeg/sub-PID08_ses-clinical01_task-interictal123048_run-01_channels.tsv": {
+        "checksum": "580c2f783733b3113e0119db72ce2f387e5c758d",
+        "checksum_algorithm": "git",
+        "size": 6394
+      },
+      "sub-PID08/ses-clinical01/ieeg/sub-PID08_ses-clinical01_task-interictal123048_run-01_events.tsv": {
+        "checksum": "102bd0928a127e9d1448f52afb4f82e77155a78f",
+        "checksum_algorithm": "git",
+        "size": 63
+      },
+      "sub-PID08/ses-clinical01/ieeg/sub-PID08_ses-clinical01_task-interictal123048_run-01_ieeg.edf": {
+        "checksum": "fca5e2ce7cf73e9fb4e18dc2eabdf7bb0e94616c7979a2fd882152d96edf64f9",
+        "checksum_algorithm": "sha256",
+        "size": 3574140
+      },
+      "sub-PID08/ses-clinical01/ieeg/sub-PID08_ses-clinical01_task-interictal123048_run-01_ieeg.json": {
+        "checksum": "05d0600e230d91aeaaad892b93f868f8c9700688",
+        "checksum_algorithm": "git",
+        "size": 462
+      },
+      "sub-PID12/ses-clinical01/ieeg/sub-PID12_ses-clinical01_space-MNI152NLin2009cAsym_coordsystem.json": {
+        "checksum": "400dfd84b19095ffead2de2f80dc090f69a37e54",
+        "checksum_algorithm": "git",
+        "size": 748
+      },
+      "sub-PID12/ses-clinical01/ieeg/sub-PID12_ses-clinical01_space-MNI152NLin2009cAsym_electrodes.tsv": {
+        "checksum": "6c88ee53db751898ce6c96bed6337912cc70e599",
+        "checksum_algorithm": "git",
+        "size": 12184
+      },
+      "sub-PID12/ses-clinical01/ieeg/sub-PID12_ses-clinical01_task-interictal108949_run-01_channels.tsv": {
+        "checksum": "6bb3a45aff808be639df9a25e38bca714d5a04e7",
+        "checksum_algorithm": "git",
+        "size": 6504
+      },
+      "sub-PID12/ses-clinical01/ieeg/sub-PID12_ses-clinical01_task-interictal108949_run-01_events.tsv": {
+        "checksum": "102bd0928a127e9d1448f52afb4f82e77155a78f",
+        "checksum_algorithm": "git",
+        "size": 63
+      },
+      "sub-PID12/ses-clinical01/ieeg/sub-PID12_ses-clinical01_task-interictal108949_run-01_ieeg.edf": {
+        "checksum": "e855c9e3b9c1908c1dc6fc597b4f1e3f21b76fe17b4559f26dd89d9be76882a5",
+        "checksum_algorithm": "sha256",
+        "size": 4216668
+      },
+      "sub-PID12/ses-clinical01/ieeg/sub-PID12_ses-clinical01_task-interictal108949_run-01_ieeg.json": {
+        "checksum": "3b0733389a54a8cf59d7f059ed2286121cf785d7",
+        "checksum_algorithm": "git",
+        "size": 462
+      },
+      "sub-PID16/ses-clinical01/ieeg/sub-PID16_ses-clinical01_space-MNI152NLin2009cAsym_coordsystem.json": {
+        "checksum": "400dfd84b19095ffead2de2f80dc090f69a37e54",
+        "checksum_algorithm": "git",
+        "size": 748
+      },
+      "sub-PID16/ses-clinical01/ieeg/sub-PID16_ses-clinical01_space-MNI152NLin2009cAsym_electrodes.tsv": {
+        "checksum": "1deb751a33aa0dd3ca308898f6588d432f14223c",
+        "checksum_algorithm": "git",
+        "size": 12740
+      },
+      "sub-PID16/ses-clinical01/ieeg/sub-PID16_ses-clinical01_task-interictal129452_run-01_channels.tsv": {
+        "checksum": "6e89758d703a7b4051540059fbeb9236ccc9b818",
+        "checksum_algorithm": "git",
+        "size": 7139
+      },
+      "sub-PID16/ses-clinical01/ieeg/sub-PID16_ses-clinical01_task-interictal129452_run-01_events.tsv": {
+        "checksum": "102bd0928a127e9d1448f52afb4f82e77155a78f",
+        "checksum_algorithm": "git",
+        "size": 63
+      },
+      "sub-PID16/ses-clinical01/ieeg/sub-PID16_ses-clinical01_task-interictal129452_run-01_ieeg.edf": {
+        "checksum": "d07b0bfb3c4d7505cb0512fe68f8ef75f521827784016e37a999f2a9e8e6aab0",
+        "checksum_algorithm": "sha256",
+        "size": 4619356
+      },
+      "sub-PID16/ses-clinical01/ieeg/sub-PID16_ses-clinical01_task-interictal129452_run-01_ieeg.json": {
+        "checksum": "8aa0ecb3f522093f8d2668e723ae616dfb5c9741",
+        "checksum_algorithm": "git",
+        "size": 462
+      },
+      "sub-PID17/ses-clinical01/ieeg/sub-PID17_ses-clinical01_space-MNI152NLin2009cAsym_coordsystem.json": {
+        "checksum": "400dfd84b19095ffead2de2f80dc090f69a37e54",
+        "checksum_algorithm": "git",
+        "size": 748
+      },
+      "sub-PID17/ses-clinical01/ieeg/sub-PID17_ses-clinical01_space-MNI152NLin2009cAsym_electrodes.tsv": {
+        "checksum": "4727365bc04dc1c9830118ff2a848ca570fbc66e",
+        "checksum_algorithm": "git",
+        "size": 8192
+      },
+      "sub-PID17/ses-clinical01/ieeg/sub-PID17_ses-clinical01_task-interictal133667_run-01_channels.tsv": {
+        "checksum": "a80c689a944fd1d87d86a65a682d0c8184f2e0d8",
+        "checksum_algorithm": "git",
+        "size": 3872
+      },
+      "sub-PID17/ses-clinical01/ieeg/sub-PID17_ses-clinical01_task-interictal133667_run-01_events.tsv": {
+        "checksum": "102bd0928a127e9d1448f52afb4f82e77155a78f",
+        "checksum_algorithm": "git",
+        "size": 63
+      },
+      "sub-PID17/ses-clinical01/ieeg/sub-PID17_ses-clinical01_task-interictal133667_run-01_ieeg.edf": {
+        "checksum": "dbf4fa37a97d558d8055f2dee4abf6b3da718193209dcc0da326509649189e7e",
+        "checksum_algorithm": "sha256",
+        "size": 2482012
+      },
+      "sub-PID17/ses-clinical01/ieeg/sub-PID17_ses-clinical01_task-interictal133667_run-01_ieeg.json": {
+        "checksum": "b109a47d78de48eaf213dfcd3bc18a2deb4d92eb",
+        "checksum_algorithm": "git",
+        "size": 461
+      },
+      "sub-PID18/ses-clinical01/ieeg/sub-PID18_ses-clinical01_space-MNI152NLin2009cAsym_coordsystem.json": {
+        "checksum": "400dfd84b19095ffead2de2f80dc090f69a37e54",
+        "checksum_algorithm": "git",
+        "size": 748
+      },
+      "sub-PID18/ses-clinical01/ieeg/sub-PID18_ses-clinical01_space-MNI152NLin2009cAsym_electrodes.tsv": {
+        "checksum": "4062f5c4e382caf1c840237f98b52ed2288d776e",
+        "checksum_algorithm": "git",
+        "size": 11775
+      },
+      "sub-PID18/ses-clinical01/ieeg/sub-PID18_ses-clinical01_task-interictal261423_run-01_channels.tsv": {
+        "checksum": "c162f18d2cf26f0fb4fca49e5453c53bc9653dfd",
+        "checksum_algorithm": "git",
+        "size": 6614
+      },
+      "sub-PID18/ses-clinical01/ieeg/sub-PID18_ses-clinical01_task-interictal261423_run-01_events.tsv": {
+        "checksum": "102bd0928a127e9d1448f52afb4f82e77155a78f",
+        "checksum_algorithm": "git",
+        "size": 63
+      },
+      "sub-PID18/ses-clinical01/ieeg/sub-PID18_ses-clinical01_task-interictal261423_run-01_ieeg.edf": {
+        "checksum": "bb95f600b6c34db39e86b827e4316cb0d9ca02b101768ddcb6dd96d178f149d3",
+        "checksum_algorithm": "sha256",
+        "size": 3783004
+      },
+      "sub-PID18/ses-clinical01/ieeg/sub-PID18_ses-clinical01_task-interictal261423_run-01_ieeg.json": {
+        "checksum": "2212fe225c730a21ebf51477626a5b47d7d72b4f",
+        "checksum_algorithm": "git",
+        "size": 462
+      },
+      "sub-PID19/ses-clinical01/ieeg/sub-PID19_ses-clinical01_space-MNI152NLin2009cAsym_coordsystem.json": {
+        "checksum": "400dfd84b19095ffead2de2f80dc090f69a37e54",
+        "checksum_algorithm": "git",
+        "size": 748
+      },
+      "sub-PID19/ses-clinical01/ieeg/sub-PID19_ses-clinical01_space-MNI152NLin2009cAsym_electrodes.tsv": {
+        "checksum": "e0956b8f1d686260dde8c213c950059297399d2e",
+        "checksum_algorithm": "git",
+        "size": 8471
+      },
+      "sub-PID19/ses-clinical01/ieeg/sub-PID19_ses-clinical01_task-interictal137101_run-01_channels.tsv": {
+        "checksum": "94bf04d70f9c027abe2d599af1a67790541a5e6f",
+        "checksum_algorithm": "git",
+        "size": 5331
+      },
+      "sub-PID19/ses-clinical01/ieeg/sub-PID19_ses-clinical01_task-interictal137101_run-01_events.tsv": {
+        "checksum": "102bd0928a127e9d1448f52afb4f82e77155a78f",
+        "checksum_algorithm": "git",
+        "size": 63
+      },
+      "sub-PID19/ses-clinical01/ieeg/sub-PID19_ses-clinical01_task-interictal137101_run-01_ieeg.edf": {
+        "checksum": "98502c257d8840c5a591a93b82dd579a5f9b2213db9130b96eb1698a324c4846",
+        "checksum_algorithm": "sha256",
+        "size": 3380316
+      },
+      "sub-PID19/ses-clinical01/ieeg/sub-PID19_ses-clinical01_task-interictal137101_run-01_ieeg.json": {
+        "checksum": "740d070e293eac2cd8db3e65dda1f5b765261dde",
+        "checksum_algorithm": "git",
+        "size": 462
+      },
+      "sub-PID21/ses-clinical01/ieeg/sub-PID21_ses-clinical01_space-MNI152NLin2009cAsym_coordsystem.json": {
+        "checksum": "400dfd84b19095ffead2de2f80dc090f69a37e54",
+        "checksum_algorithm": "git",
+        "size": 748
+      },
+      "sub-PID21/ses-clinical01/ieeg/sub-PID21_ses-clinical01_space-MNI152NLin2009cAsym_electrodes.tsv": {
+        "checksum": "3df290cefe62d69a633fa1a6dd81e7c09752309d",
+        "checksum_algorithm": "git",
+        "size": 7844
+      },
+      "sub-PID21/ses-clinical01/ieeg/sub-PID21_ses-clinical01_task-interictal105674_run-04_channels.tsv": {
+        "checksum": "3524f6dc2ab5ef69ffeb1559154bba64ee282b6c",
+        "checksum_algorithm": "git",
+        "size": 5056
+      },
+      "sub-PID21/ses-clinical01/ieeg/sub-PID21_ses-clinical01_task-interictal105674_run-04_events.tsv": {
+        "checksum": "102bd0928a127e9d1448f52afb4f82e77155a78f",
+        "checksum_algorithm": "git",
+        "size": 63
+      },
+      "sub-PID21/ses-clinical01/ieeg/sub-PID21_ses-clinical01_task-interictal105674_run-04_ieeg.edf": {
+        "checksum": "ab13400aec15acca8d5455fed93911a197dd6a68b9b66cee758f83c45b82832e",
+        "checksum_algorithm": "sha256",
+        "size": 6235228
+      },
+      "sub-PID21/ses-clinical01/ieeg/sub-PID21_ses-clinical01_task-interictal105674_run-04_ieeg.json": {
+        "checksum": "34ab53aa8b66c20af367d58c6349a4dbd3268fa3",
+        "checksum_algorithm": "git",
+        "size": 463
+      },
+      "sub-PID22/ses-clinical01/ieeg/sub-PID22_ses-clinical01_space-MNI152NLin2009cAsym_coordsystem.json": {
+        "checksum": "400dfd84b19095ffead2de2f80dc090f69a37e54",
+        "checksum_algorithm": "git",
+        "size": 748
+      },
+      "sub-PID22/ses-clinical01/ieeg/sub-PID22_ses-clinical01_space-MNI152NLin2009cAsym_electrodes.tsv": {
+        "checksum": "0cd7956c5a6138d89af74813914911f8fe694ea4",
+        "checksum_algorithm": "git",
+        "size": 10911
+      },
+      "sub-PID22/ses-clinical01/ieeg/sub-PID22_ses-clinical01_task-interictal1001357_run-01_channels.tsv": {
+        "checksum": "057b1d6d1df2a132d0ee552767f6c9b32e736675",
+        "checksum_algorithm": "git",
+        "size": 7926
+      },
+      "sub-PID22/ses-clinical01/ieeg/sub-PID22_ses-clinical01_task-interictal1001357_run-01_events.tsv": {
+        "checksum": "70442b680021fe70dd9f03a870955d2c5c2fbf29",
+        "checksum_algorithm": "git",
+        "size": 64
+      },
+      "sub-PID22/ses-clinical01/ieeg/sub-PID22_ses-clinical01_task-interictal1001357_run-01_ieeg.edf": {
+        "checksum": "b57e47e9cb0439057c330b34366b844745cc33d55b037a8e951172bd2298da1e",
+        "checksum_algorithm": "sha256",
+        "size": 16950152
+      },
+      "sub-PID22/ses-clinical01/ieeg/sub-PID22_ses-clinical01_task-interictal1001357_run-01_ieeg.json": {
+        "checksum": "790e2c64b9972e6b677b57fa9090822a3d0e461c",
+        "checksum_algorithm": "git",
+        "size": 464
+      },
+      "sub-PID25/ses-clinical01/ieeg/sub-PID25_ses-clinical01_space-MNI152NLin2009cAsym_coordsystem.json": {
+        "checksum": "400dfd84b19095ffead2de2f80dc090f69a37e54",
+        "checksum_algorithm": "git",
+        "size": 748
+      },
+      "sub-PID25/ses-clinical01/ieeg/sub-PID25_ses-clinical01_space-MNI152NLin2009cAsym_electrodes.tsv": {
+        "checksum": "deb280524914a9a2c7ed55e748f80126a0450b60",
+        "checksum_algorithm": "git",
+        "size": 10755
+      },
+      "sub-PID25/ses-clinical01/ieeg/sub-PID25_ses-clinical01_task-interictal111254_run-01_channels.tsv": {
+        "checksum": "e66f29f35717c0c0f9ad8a69427c48df6adb09a8",
+        "checksum_algorithm": "git",
+        "size": 6160
+      },
+      "sub-PID25/ses-clinical01/ieeg/sub-PID25_ses-clinical01_task-interictal111254_run-01_events.tsv": {
+        "checksum": "102bd0928a127e9d1448f52afb4f82e77155a78f",
+        "checksum_algorithm": "git",
+        "size": 63
+      },
+      "sub-PID25/ses-clinical01/ieeg/sub-PID25_ses-clinical01_task-interictal111254_run-01_ieeg.edf": {
+        "checksum": "d698b7382f9d2c41ec94236d7cf06c6369c1ca7534f0621f40f9a19139e8183e",
+        "checksum_algorithm": "sha256",
+        "size": 3968860
+      },
+      "sub-PID25/ses-clinical01/ieeg/sub-PID25_ses-clinical01_task-interictal111254_run-01_ieeg.json": {
+        "checksum": "bd1d71f8b8b1832d38947141c72fca6bbfec4004",
+        "checksum_algorithm": "git",
+        "size": 462
+      },
+      "sub-PID27/ses-clinical01/ieeg/sub-PID27_ses-clinical01_space-MNI152NLin2009cAsym_coordsystem.json": {
+        "checksum": "400dfd84b19095ffead2de2f80dc090f69a37e54",
+        "checksum_algorithm": "git",
+        "size": 748
+      },
+      "sub-PID27/ses-clinical01/ieeg/sub-PID27_ses-clinical01_space-MNI152NLin2009cAsym_electrodes.tsv": {
+        "checksum": "36a68a5cc1883af7aaf62c2e03a9415107181b70",
+        "checksum_algorithm": "git",
+        "size": 10396
+      },
+      "sub-PID27/ses-clinical01/ieeg/sub-PID27_ses-clinical01_task-interictal1016452_run-01_channels.tsv": {
+        "checksum": "c6dbfde74d47b582617f894da746e098b78cedd4",
+        "checksum_algorithm": "git",
+        "size": 7944
+      },
+      "sub-PID27/ses-clinical01/ieeg/sub-PID27_ses-clinical01_task-interictal1016452_run-01_events.tsv": {
+        "checksum": "70442b680021fe70dd9f03a870955d2c5c2fbf29",
+        "checksum_algorithm": "git",
+        "size": 64
+      },
+      "sub-PID27/ses-clinical01/ieeg/sub-PID27_ses-clinical01_task-interictal1016452_run-01_ieeg.edf": {
+        "checksum": "f3850a47a46b34e779cb31ec02be26b773b007b7c1240204ffc1ecc6dfd0cf13",
+        "checksum_algorithm": "sha256",
+        "size": 33025928
+      },
+      "sub-PID27/ses-clinical01/ieeg/sub-PID27_ses-clinical01_task-interictal1016452_run-01_ieeg.json": {
+        "checksum": "e3bceba8464f3b363eda047029fbd02da6f4e296",
+        "checksum_algorithm": "git",
+        "size": 466
+      }
+    },
+    "version": "1.0.2"
+  },
+  "nm000513": {
+    "analyzed_epochs": 1945,
+    "analyzed_runs": 9,
+    "authors": [
+      "Laurent Koessler",
+      "Eric Ternisien",
+      "Thierry Cecchin",
+      "Sophie Colnat-Coulbois",
+      "Louis Maillard"
+    ],
+    "available_bytes": 761155034,
+    "available_files": 103,
+    "doi": "10.82901/nemar.nm000513",
+    "evaluation_patients": 4,
+    "license": "CC-BY-4.0",
+    "paired_evaluation_patients": 4,
+    "title": "Koessler-2015-catching-10.1007/s10548-014-0417-z",
+    "verified_files": {
+      "README.md": {
+        "checksum": "b960656c778464714a46856e7da1f6b4dd64e310",
+        "checksum_algorithm": "git",
+        "size": 3016
+      },
+      "dataset_description.json": {
+        "checksum": "a10376c5c8a042a5197df1a5ccfbcce6dafa4f4e",
+        "checksum_algorithm": "git",
+        "size": 1236
+      },
+      "participants.tsv": {
+        "checksum": "1aeb245fc4e5723e89bf7a58afab939da09f46ff",
+        "checksum_algorithm": "git",
+        "size": 222
+      },
+      "sub-01/ieeg/sub-01_space-Other_coordsystem.json": {
+        "checksum": "e6a7ed55fa67921568b453b7d00644fc614fe535",
+        "checksum_algorithm": "git",
+        "size": 196
+      },
+      "sub-01/ieeg/sub-01_space-Other_electrodes.tsv": {
+        "checksum": "e10f5481ccabd1bb24a34e9d682a96189b5ffd6f",
+        "checksum_algorithm": "git",
+        "size": 2089
+      },
+      "sub-01/ieeg/sub-01_task-iis_acq-net1_channels.tsv": {
+        "checksum": "45ce804ecff3f3b30671506399bf166c99b89b18",
+        "checksum_algorithm": "git",
+        "size": 7756
+      },
+      "sub-01/ieeg/sub-01_task-iis_acq-net1_events.tsv": {
+        "checksum": "fee5abed995bc777beb83273b6e6ecb4611627ff",
+        "checksum_algorithm": "git",
+        "size": 8642
+      },
+      "sub-01/ieeg/sub-01_task-iis_acq-net1_ieeg.eeg": {
+        "checksum": "3486c765f260a911fa7ab46c1a69ef0b3c52aeb27a2b00b63325060cc81832bf",
+        "checksum_algorithm": "sha256",
+        "size": 48082944
+      },
+      "sub-01/ieeg/sub-01_task-iis_acq-net1_ieeg.json": {
+        "checksum": "92629a22f882e084d9db2114ceae548bf3b0b341",
+        "checksum_algorithm": "git",
+        "size": 1041
+      },
+      "sub-01/ieeg/sub-01_task-iis_acq-net1_ieeg.vhdr": {
+        "checksum": "0ed4a8826b7e81dd179b62782e79d988e6c22e5815846b53f6c3e9e22b8b1dbc",
+        "checksum_algorithm": "sha256",
+        "size": 2043
+      },
+      "sub-01/ieeg/sub-01_task-iis_acq-net1_ieeg.vmrk": {
+        "checksum": "febad05262c6551df971e6c59a4222a9608f6d97",
+        "checksum_algorithm": "git",
+        "size": 10346
+      },
+      "sub-01/ieeg/sub-01_task-iis_acq-net2_channels.tsv": {
+        "checksum": "45ce804ecff3f3b30671506399bf166c99b89b18",
+        "checksum_algorithm": "git",
+        "size": 7756
+      },
+      "sub-01/ieeg/sub-01_task-iis_acq-net2_events.tsv": {
+        "checksum": "f56ba6e487d029794a8cb04fbe2f9c74dea0ba90",
+        "checksum_algorithm": "git",
+        "size": 4597
+      },
+      "sub-01/ieeg/sub-01_task-iis_acq-net2_ieeg.eeg": {
+        "checksum": "b385e5e3d6fd9468b7d7b928538e9f7c0b40fc8565c641897a775409c90f1031",
+        "checksum_algorithm": "sha256",
+        "size": 26243072
+      },
+      "sub-01/ieeg/sub-01_task-iis_acq-net2_ieeg.json": {
+        "checksum": "a98c0d7edcdf2fa482b79867de5724838156d9a2",
+        "checksum_algorithm": "git",
+        "size": 1041
+      },
+      "sub-01/ieeg/sub-01_task-iis_acq-net2_ieeg.vhdr": {
+        "checksum": "48cca5e36f18852b9ccb4cf07d6e34493f88b247c6a9ee5db341e04b71d3913f",
+        "checksum_algorithm": "sha256",
+        "size": 2043
+      },
+      "sub-01/ieeg/sub-01_task-iis_acq-net2_ieeg.vmrk": {
+        "checksum": "afc3ded35b2826898a5cffddf2f49629bb90cdd7",
+        "checksum_algorithm": "git",
+        "size": 5557
+      },
+      "sub-02/ieeg/sub-02_space-Other_coordsystem.json": {
+        "checksum": "e6a7ed55fa67921568b453b7d00644fc614fe535",
+        "checksum_algorithm": "git",
+        "size": 196
+      },
+      "sub-02/ieeg/sub-02_space-Other_electrodes.tsv": {
+        "checksum": "47235ef13ad4291a06491d0dac4cc247b4fb199e",
+        "checksum_algorithm": "git",
+        "size": 1769
+      },
+      "sub-02/ieeg/sub-02_task-iis_acq-net3_channels.tsv": {
+        "checksum": "51675ecc7bf543f13cb0c8a5a6cd4b0d27b839de",
+        "checksum_algorithm": "git",
+        "size": 7995
+      },
+      "sub-02/ieeg/sub-02_task-iis_acq-net3_events.tsv": {
+        "checksum": "84d78394d888ab3c1ca5a75a9c11f1cc4ca05edb",
+        "checksum_algorithm": "git",
+        "size": 14120
+      },
+      "sub-02/ieeg/sub-02_task-iis_acq-net3_ieeg.eeg": {
+        "checksum": "19cfa743facefd8cea3b8c5125bb1f25bb060c10a7a1040c31be53e95a89a3d0",
+        "checksum_algorithm": "sha256",
+        "size": 86310912
+      },
+      "sub-02/ieeg/sub-02_task-iis_acq-net3_ieeg.json": {
+        "checksum": "542ba46379052aa6ee20998e9f094bed68b99c31",
+        "checksum_algorithm": "git",
+        "size": 1042
+      },
+      "sub-02/ieeg/sub-02_task-iis_acq-net3_ieeg.vhdr": {
+        "checksum": "5c21cf137c05fd86ae8f01d4664c1d04da1ab52744af1d909c44d4cf9a719652",
+        "checksum_algorithm": "sha256",
+        "size": 2190
+      },
+      "sub-02/ieeg/sub-02_task-iis_acq-net3_ieeg.vmrk": {
+        "checksum": "21eefac4e6683c9ed7cf233349399ea63e7ece62",
+        "checksum_algorithm": "git",
+        "size": 16820
+      },
+      "sub-03/ieeg/sub-03_space-Other_coordsystem.json": {
+        "checksum": "e6a7ed55fa67921568b453b7d00644fc614fe535",
+        "checksum_algorithm": "git",
+        "size": 196
+      },
+      "sub-03/ieeg/sub-03_space-Other_electrodes.tsv": {
+        "checksum": "a34c86f3d940f7c7afafe9f69605fd9fb1add32e",
+        "checksum_algorithm": "git",
+        "size": 2459
+      },
+      "sub-03/ieeg/sub-03_task-iis_acq-net4_channels.tsv": {
+        "checksum": "6dae6cfc150dca0ed7b6c91a0d9d3ac679f5ce1d",
+        "checksum_algorithm": "git",
+        "size": 9155
+      },
+      "sub-03/ieeg/sub-03_task-iis_acq-net4_events.tsv": {
+        "checksum": "c9be0058ca5b8718ee7dd9e0dd469759ec6a9171",
+        "checksum_algorithm": "git",
+        "size": 5269
+      },
+      "sub-03/ieeg/sub-03_task-iis_acq-net4_ieeg.eeg": {
+        "checksum": "27d3dfb6867a3bd14474bce64335a030a45d347b6125315151fa75103ccc67a8",
+        "checksum_algorithm": "sha256",
+        "size": 35512320
+      },
+      "sub-03/ieeg/sub-03_task-iis_acq-net4_ieeg.json": {
+        "checksum": "8f41fee82e68c605b364f8bdf60671bd9123c38b",
+        "checksum_algorithm": "git",
+        "size": 1042
+      },
+      "sub-03/ieeg/sub-03_task-iis_acq-net4_ieeg.vhdr": {
+        "checksum": "3b3275dd9e15f918b596b3769496fc6a7d8ea6e3665d2309e7e48103b53f4b4f",
+        "checksum_algorithm": "sha256",
+        "size": 2417
+      },
+      "sub-03/ieeg/sub-03_task-iis_acq-net4_ieeg.vmrk": {
+        "checksum": "119e79ffcd0ae8e45f9308466ce5c0f45f556c0d",
+        "checksum_algorithm": "git",
+        "size": 6355
+      },
+      "sub-03/ieeg/sub-03_task-iis_acq-net5_channels.tsv": {
+        "checksum": "6dae6cfc150dca0ed7b6c91a0d9d3ac679f5ce1d",
+        "checksum_algorithm": "git",
+        "size": 9155
+      },
+      "sub-03/ieeg/sub-03_task-iis_acq-net5_events.tsv": {
+        "checksum": "ef17922874ca47d5b0e595b84a83d56b25fd1617",
+        "checksum_algorithm": "git",
+        "size": 2818
+      },
+      "sub-03/ieeg/sub-03_task-iis_acq-net5_ieeg.eeg": {
+        "checksum": "5dcaca1a4caf343879870807224759c304b9bf8ef8955126e09fef27bc2000b9",
+        "checksum_algorithm": "sha256",
+        "size": 19427328
+      },
+      "sub-03/ieeg/sub-03_task-iis_acq-net5_ieeg.json": {
+        "checksum": "8b56e3ec6adb8326a9ecf2707aa110e0a27fea39",
+        "checksum_algorithm": "git",
+        "size": 1041
+      },
+      "sub-03/ieeg/sub-03_task-iis_acq-net5_ieeg.vhdr": {
+        "checksum": "f1ca6178de1e4bd4d5e16cd49928bf375c7a2f679f7cf07a12a8857d1f8e605f",
+        "checksum_algorithm": "sha256",
+        "size": 2417
+      },
+      "sub-03/ieeg/sub-03_task-iis_acq-net5_ieeg.vmrk": {
+        "checksum": "69e09030e327383509971290266103d55d3343ac",
+        "checksum_algorithm": "git",
+        "size": 3441
+      },
+      "sub-04/ieeg/sub-04_space-Other_coordsystem.json": {
+        "checksum": "e6a7ed55fa67921568b453b7d00644fc614fe535",
+        "checksum_algorithm": "git",
+        "size": 196
+      },
+      "sub-04/ieeg/sub-04_space-Other_electrodes.tsv": {
+        "checksum": "04495e4ffb4eb74374ecf64baff6e011f8b661c5",
+        "checksum_algorithm": "git",
+        "size": 2035
+      },
+      "sub-04/ieeg/sub-04_task-iis_acq-net6_channels.tsv": {
+        "checksum": "08f86cfe4b1c4c30ec4ab869919911163a05076f",
+        "checksum_algorithm": "git",
+        "size": 7838
+      },
+      "sub-04/ieeg/sub-04_task-iis_acq-net6_events.tsv": {
+        "checksum": "3f14ad16a28b8c9076a4b2ddf1b788792227a8af",
+        "checksum_algorithm": "git",
+        "size": 4949
+      },
+      "sub-04/ieeg/sub-04_task-iis_acq-net6_ieeg.eeg": {
+        "checksum": "e15c7ce6b9960e14e7a36b6236c7b6c2f52236aab317296656fe86c348950e93",
+        "checksum_algorithm": "sha256",
+        "size": 28835840
+      },
+      "sub-04/ieeg/sub-04_task-iis_acq-net6_ieeg.json": {
+        "checksum": "0cd306b5d769ce9cda83b6ea1fa22e3a5f29bb76",
+        "checksum_algorithm": "git",
+        "size": 1042
+      },
+      "sub-04/ieeg/sub-04_task-iis_acq-net6_ieeg.vhdr": {
+        "checksum": "6fefd94deb14ed056a657e1a473bdb776622c2ef923d9c14b325b83bc5f3414f",
+        "checksum_algorithm": "sha256",
+        "size": 2118
+      },
+      "sub-04/ieeg/sub-04_task-iis_acq-net6_ieeg.vmrk": {
+        "checksum": "d5f3a7a6b47f4cc2b74a9a97fbdf788e16dd90c0",
+        "checksum_algorithm": "git",
+        "size": 5975
+      },
+      "sub-05/ieeg/sub-05_space-Other_coordsystem.json": {
+        "checksum": "e6a7ed55fa67921568b453b7d00644fc614fe535",
+        "checksum_algorithm": "git",
+        "size": 196
+      },
+      "sub-05/ieeg/sub-05_space-Other_electrodes.tsv": {
+        "checksum": "e9862bc8d56dea81ffdc04d92f407785f8097849",
+        "checksum_algorithm": "git",
+        "size": 2575
+      },
+      "sub-05/ieeg/sub-05_task-iis_acq-net7_channels.tsv": {
+        "checksum": "781aec3a40b93673338e35bf204faebb641e89c7",
+        "checksum_algorithm": "git",
+        "size": 10232
+      },
+      "sub-05/ieeg/sub-05_task-iis_acq-net7_events.tsv": {
+        "checksum": "e6486f7f10f6801fd4b0f1b3fc1e1bcad80ec7a1",
+        "checksum_algorithm": "git",
+        "size": 11744
+      },
+      "sub-05/ieeg/sub-05_task-iis_acq-net7_ieeg.eeg": {
+        "checksum": "71a64a9ecc88edddd7a9aacdf3daeaf6abd0a65afb68015e0f97059bf69df1bd",
+        "checksum_algorithm": "sha256",
+        "size": 85684224
+      },
+      "sub-05/ieeg/sub-05_task-iis_acq-net7_ieeg.json": {
+        "checksum": "31f7ffe3a9661a8654f574e346eb116b0418c6cb",
+        "checksum_algorithm": "git",
+        "size": 1043
+      },
+      "sub-05/ieeg/sub-05_task-iis_acq-net7_ieeg.vhdr": {
+        "checksum": "b856ce90a5f0ee7b4e7aeb3ad0d6d938c92c902e07beb7b59277e27e5af34a0c",
+        "checksum_algorithm": "sha256",
+        "size": 2666
+      },
+      "sub-05/ieeg/sub-05_task-iis_acq-net7_ieeg.vmrk": {
+        "checksum": "01505734da8ffe98984dfa405cc84a818dfa76c8",
+        "checksum_algorithm": "git",
+        "size": 14012
+      },
+      "sub-06/ieeg/sub-06_space-Other_coordsystem.json": {
+        "checksum": "e6a7ed55fa67921568b453b7d00644fc614fe535",
+        "checksum_algorithm": "git",
+        "size": 196
+      },
+      "sub-06/ieeg/sub-06_space-Other_electrodes.tsv": {
+        "checksum": "7cedc534b5934594f3bfb5d6c1b8dc1a2a125d41",
+        "checksum_algorithm": "git",
+        "size": 2628
+      },
+      "sub-06/ieeg/sub-06_task-iis_acq-net8_channels.tsv": {
+        "checksum": "b6bc9c975a13eebd5001a1aab13f13f48265cd83",
+        "checksum_algorithm": "git",
+        "size": 10321
+      },
+      "sub-06/ieeg/sub-06_task-iis_acq-net8_events.tsv": {
+        "checksum": "0829e9889db913bedf6e74adf99233bb4291a38f",
+        "checksum_algorithm": "git",
+        "size": 7784
+      },
+      "sub-06/ieeg/sub-06_task-iis_acq-net8_ieeg.eeg": {
+        "checksum": "92ae20267cd806166040b8aaafee28abfe5e13e0008441aa808d72c894b6f2cd",
+        "checksum_algorithm": "sha256",
+        "size": 57667584
+      },
+      "sub-06/ieeg/sub-06_task-iis_acq-net8_ieeg.json": {
+        "checksum": "399a071bea26062b7a7961a42aa7bfd088b9b4bb",
+        "checksum_algorithm": "git",
+        "size": 1043
+      },
+      "sub-06/ieeg/sub-06_task-iis_acq-net8_ieeg.vhdr": {
+        "checksum": "a9353eba5a5a80ea3a2ed9d1881fb8ee97b95689a5e35cd4982381ff603e336c",
+        "checksum_algorithm": "sha256",
+        "size": 2679
+      },
+      "sub-06/ieeg/sub-06_task-iis_acq-net8_ieeg.vmrk": {
+        "checksum": "4852949863c3d07be9861ba0343523faa9be90f4",
+        "checksum_algorithm": "git",
+        "size": 9332
+      },
+      "sub-07/ieeg/sub-07_space-Other_coordsystem.json": {
+        "checksum": "e6a7ed55fa67921568b453b7d00644fc614fe535",
+        "checksum_algorithm": "git",
+        "size": 196
+      },
+      "sub-07/ieeg/sub-07_space-Other_electrodes.tsv": {
+        "checksum": "c5f66fcd4f4a5c3f7ce120db0775dc26a723444d",
+        "checksum_algorithm": "git",
+        "size": 1444
+      },
+      "sub-07/ieeg/sub-07_task-iis_acq-net9_channels.tsv": {
+        "checksum": "9213cb249ea29b56ab6d9ce064b18d2933cb8996",
+        "checksum_algorithm": "git",
+        "size": 6445
+      },
+      "sub-07/ieeg/sub-07_task-iis_acq-net9_events.tsv": {
+        "checksum": "646da46e519684c29fcd242f0461be3f706f6042",
+        "checksum_algorithm": "git",
+        "size": 1438
+      },
+      "sub-07/ieeg/sub-07_task-iis_acq-net9_ieeg.eeg": {
+        "checksum": "37ea3710c68c10753e2281f7fd61841a243c497bf0dfeafbb9a1c5431ac0fbad",
+        "checksum_algorithm": "sha256",
+        "size": 7411712
+      },
+      "sub-07/ieeg/sub-07_task-iis_acq-net9_ieeg.json": {
+        "checksum": "3fab0aa8e122e1724f1281dc36d5b223b5315d2e",
+        "checksum_algorithm": "git",
+        "size": 1041
+      },
+      "sub-07/ieeg/sub-07_task-iis_acq-net9_ieeg.vhdr": {
+        "checksum": "425ba67d0969bf11f6d9712f876d9e10f27174201ec67dda2a58ff2b92697cfe",
+        "checksum_algorithm": "sha256",
+        "size": 1831
+      },
+      "sub-07/ieeg/sub-07_task-iis_acq-net9_ieeg.vmrk": {
+        "checksum": "4c1241cdd69f1af4815ed7e88021a12b8c7c6de4",
+        "checksum_algorithm": "git",
+        "size": 1785
+      }
+    },
+    "version": "1.0.1"
+  }
+}

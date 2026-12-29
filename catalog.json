@@ -55,7 +55,21 @@
       }
     ],
     "annotations": "Eight-second working memory trials. Task outcomes and artifact flags. No expert IED labels.",
-    "notes": "Blank EDF physical dimensions. Channel tables specify µV. Subject 03 JSON overcounts SEEG. Subject 12 has six additional ECoG channels excluded from the pairs."
+    "notes": "Blank EDF physical dimensions. Channel tables specify µV. Subject 03 JSON overcounts SEEG. Subject 12 has six additional ECoG channels excluded from the pairs.",
+    "validation": {
+      "subjects": [
+        "04",
+        "05",
+        "06",
+        "08",
+        "09"
+      ],
+      "epochs": 35,
+      "session": "01",
+      "run": "01",
+      "source_files": "reports/validation/inventory.json",
+      "status": "Verified five previously unused paired EDF runs, first eight trials per patient with flagged trials excluded."
+    }
   },
   {
     "id": "vep",
@@ -133,5 +147,92 @@
       "reference": "FPz",
       "annotations": "Manual peak at t0, one second centered on each intracerebral spike"
     }
+  },
+  {
+    "id": "nm000438",
+    "kind": "original_real",
+    "source": "https://nemar.org/dataset/nm000438?v=v1.0.8",
+    "doi": "10.82901/nemar.nm000438",
+    "license": "CC-BY-4.0",
+    "authors": [
+      "Nishant Sinha",
+      "Erin C. Conrad",
+      "Kathryn A. Davis",
+      "Joost B. Wagenaar",
+      "Brian Litt"
+    ],
+    "title": "PennEPI: Penn Epilepsy Center multimodal intracranial EEG (IEEG.org migration)",
+    "command": "atrix study fetch",
+    "version": "1.0.8",
+    "status": "Verified selected signals and metadata using NEMAR manifest sizes and checksums.",
+    "verified_files": 62,
+    "verified_bytes": 455589928,
+    "available_signal_runs": 2779,
+    "verified_signal_runs": 8,
+    "analyzed_runs": 7,
+    "evaluation_patients": 7,
+    "paired_evaluation_patients": 3,
+    "checksums": "reports/validation/inventory.json",
+    "exclusions": {
+      "PennEPI00138": "Insufficient adjacent usable contacts"
+    }
+  },
+  {
+    "id": "nm000454",
+    "kind": "original_real",
+    "source": "https://nemar.org/dataset/nm000454?v=v1.0.2",
+    "doi": "10.82901/nemar.nm000454",
+    "license": "CC-BY-4.0",
+    "authors": [
+      "Alfredo Lucas",
+      "Mariam Josyula",
+      "Nina Petillo",
+      "Joost Wagenaar",
+      "Joel Stein",
+      "Sandhitsu Das",
+      "Nishant Sinha",
+      "Kathryn Davis",
+      "Tamjid Imtiaz"
+    ],
+    "title": "A multimodal epilepsy dataset of paired 3-Tesla and 7-Tesla MRI and intracranial EEG (Penn 3T-7T, Pennsieve 662)",
+    "command": "atrix study fetch",
+    "version": "1.0.2",
+    "status": "Verified selected signals and metadata using NEMAR manifest sizes and checksums.",
+    "verified_files": 86,
+    "verified_bytes": 98194657,
+    "available_signal_runs": 1261,
+    "verified_signal_runs": 14,
+    "analyzed_runs": 14,
+    "evaluation_patients": 14,
+    "paired_evaluation_patients": 8,
+    "checksums": "reports/validation/inventory.json",
+    "exclusions": {}
+  },
+  {
+    "id": "nm000513",
+    "kind": "original_real",
+    "source": "https://nemar.org/dataset/nm000513?v=v1.0.1",
+    "doi": "10.82901/nemar.nm000513",
+    "license": "CC-BY-4.0",
+    "authors": [
+      "Laurent Koessler",
+      "Eric Ternisien",
+      "Thierry Cecchin",
+      "Sophie Colnat-Coulbois",
+      "Louis Maillard"
+    ],
+    "title": "Koessler-2015-catching-10.1007/s10548-014-0417-z",
+    "command": "atrix study fetch",
+    "version": "1.0.1",
+    "status": "Verified selected signals and metadata using NEMAR manifest sizes and checksums.",
+    "verified_files": 71,
+    "verified_bytes": 395438198,
+    "available_signal_runs": 9,
+    "verified_signal_runs": 9,
+    "analyzed_runs": 9,
+    "evaluation_patients": 4,
+    "paired_evaluation_patients": 4,
+    "checksums": "reports/validation/inventory.json",
+    "exclusions": {}
   }
 ]

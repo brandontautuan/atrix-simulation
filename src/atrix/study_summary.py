@@ -24,7 +24,7 @@ def summarize(report):
         for rank, (key, values) in enumerate(items, 1):
             rows.append({"dataset": dataset, "rank": rank, "metric": key, **values})
     with (report / "ranked.csv").open("w", newline="") as file:
-        writer = csv.DictWriter(file, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(file, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     fig, axes = plt.subplots(2, 2, figsize=(13, 8), layout="constrained")
