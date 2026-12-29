@@ -1,0 +1,87 @@
+{
+  "version": "1.0",
+  "date": "2026-12-29",
+  "primary": "Participant mean balanced accuracy, 3 classes, 72 historical outer folds, all labeled trials, probability ensemble",
+  "adoption": "S1 or S2 must exceed both H0 and H1 by >=2 percentage points, both paired 95% participant bootstrap intervals above zero, both gains positive on all-session and post-error-free checks. Replication only. No test-based selection or retuning.",
+  "dataset": "ds004752 v1.0.1, 14 participants, 2837 eligible trials. All exploratory. Exclude sub-10.",
+  "architecture": "Reuse Round 3 EEGNet-8,2 encoder, 200 Hz, 1 s, six-channel common average, average pooled two-window features, dropout 0.5, three-class linear head. Train for fixed steps without test-based stopping.",
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "bootstrap": {
+    "seed": 42,
+    "n": 10000
+  },
+  "labeled_fractions": [
+    0.25,
+    0.5,
+    1
+  ],
+  "budgets": "Nested stratified subsets per training fold and class. Keep full training-fold unlabeled pool for SSL; fit input scale on labeled training subset only. Use floor per-class counts with minimum 1 and log infeasible classes.",
+  "ssl": {
+    "steps": 24,
+    "batch": 24,
+    "optimizer": "Adam 0.001",
+    "target": "Reconstruct contiguous 200 ms all-channel mask with linear head, MSE over masked samples only; head discarded. Mask onset uniform 0..160 samples.",
+    "pools": [
+      480,
+      1920
+    ],
+    "mix": "S2 uses 12 real and 12 synthetic examples per step. H1 uses 24 real examples. Matched real exposure control Hhalf uses 12 real examples per update; no extra steps.",
+    "labels": "No synthetic class or event labels used.",
+    "normalization": "Training-source channel RMS only; public synthetic-only initializations shared across folds. S1/S1large/surrogate matched 576 window draws; small pool repeats, large pool subsampled."
+  },
+  "supervised": {
+    "epochs": 6,
+    "batch": 32,
+    "optimizer": "Adam 0.001",
+    "weighting": "inverse class frequency from labeled training subset",
+    "augmentation": "none",
+    "selection": "final epoch, no test tuning"
+  },
+  "arms": {
+    "H0": "random",
+    "H1": "real SSL",
+    "S1": "propagation SSL",
+    "S2": "mixed SSL",
+    "S3": "S1 frozen",
+    "S1large": "large synthetic SSL",
+    "surrogate": "independently phase randomized S1",
+    "Hhalf": "real SSL matched exposure to S2"
+  },
+  "full_budget_arms": [
+    "H0",
+    "H1",
+    "S1",
+    "S2",
+    "S3",
+    "S1large",
+    "surrogate",
+    "Hhalf"
+  ],
+  "other_budgets": [
+    "H0",
+    "H1",
+    "S1",
+    "S2"
+  ],
+  "sensitivity": [
+    "all-session holdout, reuse identical 12 people folds",
+    "remove flagged post-error train and test trials",
+    "one within-session label permutation, seed 42001, all main arms",
+    "binary 4v68,4v8,6v8,4v6 independently fine-tuned on relevant training labels at 100%",
+    "LOPO separately, no patient adaptation",
+    "slow 1-4 Hz and high 30-45 Hz removal for H0 and S1"
+  ],
+  "historical": "Saved spatial, EEGNet, eye and muscle controls as context only. Input filtering confined to 4–6s before probe. No separate evaluation of later samples.",
+  "primary_arms": [
+    "H0",
+    "H1",
+    "S1",
+    "S2"
+  ],
+  "validity": "Subjects 01–09 and 12 previously evaluated in simulator; all 14 used in decoder development. No independent human transfer cohort.",
+  "diagnostic": "Entire virtual holdout Hold1 and Hold2, seeds 61001 and 61002, reconstructed masks only. No supervised evaluation on synthetic data."
+}

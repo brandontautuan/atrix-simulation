@@ -1,0 +1,26 @@
+{
+  "decoder_commit_for_train_py": "23308e5c1d905091be00f21a7f112abeb6062d34",
+  "folds": 72,
+  "local_round3_lock_sha256": "13f194f404905541e3af2f4e7b32215ff7d68a976b78dc080d8abf7c5aa2d80a",
+  "matched_predictions": 2837,
+  "saved_model_balanced_accuracy": {
+    "base": 0.43602988430547013,
+    "eegnet": 0.41784176403466294,
+    "eegnet_11": 0.40533919486014436,
+    "eegnet_22": 0.4055509928036074,
+    "eegnet_33": 0.3901161497973754,
+    "eye": 0.44260406016311293,
+    "eye_muscle": 0.4249832201356991,
+    "in_window": 0.43544174368275407,
+    "muscle": 0.3539534212281508,
+    "no_delta": 0.40967872041795605,
+    "no_delta_lowgamma": 0.39912678889650754,
+    "no_lowgamma": 0.4249477631953599,
+    "ordinal": 0.42470795168164494,
+    "spatial": 0.43446229893001825,
+    "spatial_diag": 0.4197635083097476
+  },
+  "session_folds": 66,
+  "simulator_commit": "41e23238cb2500853dfc04eab663ca3eea53ec7e",
+  "train_git_blob": "bb2d863c80d05d3d47ec79d60872d81abf71b82c"
+}
