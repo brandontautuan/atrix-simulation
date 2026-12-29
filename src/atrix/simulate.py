@@ -236,6 +236,8 @@ def simulate(c, backend="cpu"):
         "source_hz": hz,
         "model": "MNE four-shell + local dipole",
     }
+    if not events:
+        events.append({"onset": 0.0, "duration": n / hz, "trial_type": "background"})
     pair = Pair(*signals, sorted(events, key=lambda e: e["onset"]), meta, truth)
     pair.check()
     return pair

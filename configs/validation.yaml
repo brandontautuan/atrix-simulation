@@ -1,0 +1,16 @@
+# Fixed before analysis. No fitted parameters or calibration on evaluation patients.
+base: local.yaml
+seeds: [41001, 42001, 43001]
+seconds: 32
+koessler:
+  pilot: ["07"]
+  reference: ["01", "02"]
+  evaluation: ["03", "04", "05", "06"]
+openneuro: ["04", "05", "06", "08", "09"]
+scalp: [Fz, Cz, Pz, C4, FT9, FT10, AF7, AF8, Oz, Fp2, F4, P4, O2, F8, FC6, T8, T6, P10, Fp1, F3, C3, P3, O1, F7, T3, T5, P9, FC5, F9, F5, C5, P7, F6, CP6, P8, A1, A2]
+spike:
+  duration: 0.30
+  amplitude_nam: 180
+  path: [0, 1]
+  delay_ms: 18
+  attenuation: 0.65
