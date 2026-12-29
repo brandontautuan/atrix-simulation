@@ -20,7 +20,9 @@ from .study_summary import DATASETS
 def configured(base, settings):
     c = deepcopy(base)
     ensemble = {
-        k: settings[k] for k in ("location_mm", "orientation_deg", "propagation") if k in settings
+        k: settings[k]
+        for k in ("location_mm", "orientation_deg", "propagation", "patch")
+        if k in settings
     }
     if ensemble:
         c["ensemble"] = ensemble

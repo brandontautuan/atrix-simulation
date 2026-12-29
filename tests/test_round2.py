@@ -88,6 +88,23 @@ def test_background_variant_preserves_event_projection(base):
         )
 
 
+def test_paired_patch_controls(base):
+    a = simulate(configured(base, ARMS["parallel_patch"]))
+    b = simulate(configured(base, ARMS["folded_patch"]))
+    np.testing.assert_array_equal(a.truth["source_xyz_mm"], b.truth["source_xyz_mm"])
+    np.testing.assert_array_equal(a.truth["source_nam"], b.truth["source_nam"])
+    for e in b.events:
+        i, j = e["source"], e["partner"]
+        assert np.linalg.norm(
+            b.truth["source_xyz_mm"][i] - b.truth["source_xyz_mm"][j]
+        ) == pytest.approx(8)
+        dot = b.truth["directions"][i] @ b.truth["directions"][j]
+        assert dot < -0.93
+        np.testing.assert_array_equal(b.truth["event_nam"][i], b.truth["event_nam"][j])
+    np.testing.assert_array_equal(a.truth["eeg_noise_uv"], b.truth["eeg_noise_uv"])
+    assert not np.array_equal(a.eeg.data, b.eeg.data)
+
+
 def test_invalid_placement(base):
     with pytest.raises(ValueError, match="radii"):
         simulate({**base, "ensemble": {"location_mm": [-1, 0, 0]}})

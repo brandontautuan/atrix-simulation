@@ -141,6 +141,9 @@ def neural(c, rng, n, hz, depth):
                 interval = event_slice({**event, "onset": start / hz}, hz, n)
             amplitude = event["amplitude_nam"] * event["attenuation"] ** i
             transient[index, interval] += amplitude * pulse / np.max(np.abs(pulse))
+            partner = event.get("partners", {}).get(index)
+            if partner is not None:
+                transient[partner, interval] = transient[index, interval]
             events.append(
                 {
                     "onset": interval.start / hz,
@@ -155,6 +158,7 @@ def neural(c, rng, n, hz, depth):
                         if projects
                         else {}
                     ),
+                    **({"partner": partner} if partner is not None else {}),
                     "amplitude_nam": amplitude,
                     "peak_sample": interval.start + int(np.argmax(np.abs(pulse))),
                 }

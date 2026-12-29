@@ -29,6 +29,24 @@ def orient(direction, angle, rng):
     return cosine * axis + np.sqrt(1 - cosine**2) * tangent
 
 
+def patch_partner(point, axis, contacts, radius, settings, rng):
+    """Two nearby cortical banks with the same activation and different surface normals."""
+    gap = settings["spacing_mm"]
+    sign = {"opposed": -1, "parallel": 1}[settings["normals"]]
+    if not 0 < gap <= 15:
+        raise ValueError("Invalid bank spacing")
+    direction = np.asarray(axis, float)
+    direction /= np.linalg.norm(direction)
+    for _ in range(128):
+        delta = rng.normal(size=3)
+        delta /= np.linalg.norm(delta)
+        partner = point + gap * delta
+        nearest = np.linalg.norm(contacts - partner, axis=1).min()
+        if 5 <= nearest <= 20 and np.linalg.norm(partner) < radius * 0.9:
+            return partner, orient(sign * direction, settings["normal_jitter_deg"], rng)
+    raise ValueError("No admissible patch partner")
+
+
 def expand(config, contacts):
     """Separate random streams keep placement, orientation and propagation ablations paired."""
     settings = config["ensemble"]
@@ -75,5 +93,12 @@ def expand(config, contacts):
                 direction = orient(direction, angle, orientation)
             event["path"].append(region_count + len(projects))
             projects.append((xyz, direction, region, trial))
+            if "patch" in settings:
+                rng = np.random.default_rng([config["seed"], trial, region, 109])
+                other, normal = patch_partner(
+                    xyz, direction, contacts, config["head"]["radius_mm"], settings["patch"], rng
+                )
+                event.setdefault("partners", {})[event["path"][-1]] = region_count + len(projects)
+                projects.append((other, normal, region, trial))
         events.append(event)
     return events, projects

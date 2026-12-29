@@ -26,6 +26,14 @@ experiments:
   combined_background:
     <<: *combined
     physiology: *physiology
+  parallel_patch:
+    <<: *combined
+    physiology: *physiology
+    patch: {spacing_mm: 8, normal_jitter_deg: 20, normals: parallel}
+  folded_patch:
+    <<: *combined
+    physiology: *physiology
+    patch: {spacing_mm: 8, normal_jitter_deg: 20, normals: opposed}
   gain_control:
     gain_control: true
   amplitude:
