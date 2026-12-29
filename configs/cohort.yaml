@@ -1,0 +1,8 @@
+# Each override describes a separate virtual patient.
+base: baseline.yaml
+subjects:
+  - {subject: S01, seed: 3101}
+  - {subject: S02, seed: 3102, focus_mm: [-30, -24, -17], skull_s_m: 0.008}
+  - {subject: S03, seed: 3103, focus_mm: [-36, -20, -6], skull_s_m: 0.006}
+  - {subject: S04, seed: 3104, focus_mm: [-22, -24, -10], skull_s_m: 0.004}
+  - {subject: S05, seed: 3105, focus_mm: [-32, -25, -13], skull_s_m: 0.005}

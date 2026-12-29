@@ -1,0 +1,1 @@
+Paired scalp EEG and depth recordings. Sampling rates are in the sidecars and onset times use seconds from the first sample. The two modalities share a time origin. See the adjacent NumPy bundles for full event labels, recording provenance, and simulation parameters.

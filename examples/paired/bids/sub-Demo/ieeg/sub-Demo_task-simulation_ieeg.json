@@ -1,0 +1,11 @@
+{
+  "PowerLineFrequency": 50,
+  "RecordingDuration": 4.0,
+  "RecordingType": "continuous",
+  "SEEGChannelCount": 16,
+  "SamplingFrequency": 1000,
+  "SoftwareFilters": "n/a",
+  "TaskName": "simulation",
+  "iEEGGround": "n/a",
+  "iEEGReference": "average"
+}

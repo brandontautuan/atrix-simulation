@@ -1,0 +1,137 @@
+[
+  {
+    "id": "ds004752",
+    "kind": "original_real",
+    "source": "https://openneuro.org/datasets/ds004752/versions/1.0.1",
+    "doi": "10.18112/openneuro.ds004752.v1.0.1",
+    "license": "CC0",
+    "credit": "Dimakopoulos, Stieglitz, Imbach and Sarnthein. Cite https://doi.org/10.7554/eLife.78677",
+    "revision": "234fd4c04dea66ab9b0fd5ddbf4ec51f56b6ad02",
+    "command": "atrix fetch openneuro",
+    "status": "10 EDF files verified against annex SHA256 and size. All trial boundaries checked. First eight trials per patient decoded for comparison.",
+    "checksums": "reports/openneuro-sha256.json",
+    "session": "01",
+    "run": "01",
+    "subjects": [
+      {
+        "id": "01",
+        "eeg": 19,
+        "eeg_hz": 200,
+        "seeg": 48,
+        "seeg_hz": 2000,
+        "trials": 50
+      },
+      {
+        "id": "02",
+        "eeg": 8,
+        "eeg_hz": 200,
+        "seeg": 64,
+        "seeg_hz": 2000,
+        "trials": 49
+      },
+      {
+        "id": "03",
+        "eeg": 8,
+        "eeg_hz": 200,
+        "seeg": 40,
+        "seeg_hz": 2000,
+        "trials": 47
+      },
+      {
+        "id": "07",
+        "eeg": 8,
+        "eeg_hz": 200,
+        "seeg": 64,
+        "seeg_hz": 2000,
+        "trials": 49
+      },
+      {
+        "id": "12",
+        "eeg": 20,
+        "eeg_hz": 4000,
+        "seeg": 40,
+        "seeg_hz": 4000,
+        "trials": 50
+      }
+    ],
+    "annotations": "Eight-second working memory trials. Task outcomes and artifact flags. No expert IED labels.",
+    "notes": "Blank EDF physical dimensions. Channel tables specify µV. Subject 03 JSON overcounts SEEG. Subject 12 has six additional ECoG channels excluded from the pairs."
+  },
+  {
+    "id": "vep",
+    "kind": "external_synthetic",
+    "source": "https://doi.org/10.25493/XWG2-S8X",
+    "license": "CC BY 4.0",
+    "credit": "Dollomaja, Wang and Jirsa (2024), Virtual Epileptic Patient Cohort v1.0",
+    "command": "atrix fetch vep",
+    "status": "Verified 11 files from one of 30 virtual patients. Local SHA256 pins.",
+    "checksums": "src/atrix/vep-files.json",
+    "selection": "sub-001 ses-03 simulatedinterictalspikes clinicalhypothesis run-01",
+    "seeg": {
+      "channels": 86,
+      "hz": 1000,
+      "samples": 10000,
+      "reference": "bipolar"
+    },
+    "sources": {
+      "samples": 10000,
+      "regions": 162
+    },
+    "annotations": "No BrainVision markers. Source and parameter tables present.",
+    "notes": "Header scale unusually large. Use only relative morphology. Upstream dataset description contains placeholder DOI. License from DataCite."
+  },
+  {
+    "id": "vep-code",
+    "kind": "research_code",
+    "source": "https://github.com/BalanceKey/virtual_epilepsy_patient_cohort",
+    "revision": "a99c88354015f4c961d49a92c076ed0b675c740b",
+    "license": "No license identified in checkout",
+    "command": "atrix fetch code",
+    "status": "Cloned and inspected. External checkout for reference."
+  },
+  {
+    "id": "zenodo-13913999",
+    "kind": "external_synthetic",
+    "source": "https://zenodo.org/records/13913999",
+    "license": "CC BY 4.0",
+    "credit": "Correia, Quintão, Quaresma and Vigário (2024), Simulated EEG and EMG data for Reference Phase Analysis evaluation",
+    "command": "atrix fetch zenodo",
+    "status": "Two verified MATLAB files from ZIP64 ranges. Member SHA256 pins in src/atrix/external.py",
+    "selection": "2 sources, additive noise, 0 db1.mat and 0 db10.mat",
+    "arrays": {
+      "EEG": [
+        29,
+        10001
+      ],
+      "EMG": [
+        1,
+        10001
+      ]
+    },
+    "notes": "No event arrays, sampling rate or physical units in selected members. Excluded from paired analyses."
+  },
+  {
+    "id": "mendeley-8wz3wvm9y5",
+    "kind": "original_real",
+    "source": "https://data.mendeley.com/datasets/8wz3wvm9y5/1",
+    "doi": "10.17632/8wz3wvm9y5.1",
+    "license": "CC BY 4.0",
+    "credit": "Koessler, Ternisien, Cecchin, Colnat-Coulbois and Maillard",
+    "command": "atrix fetch mendeley",
+    "status": "Metadata and file list verified. HTTP 403 challenge on both file downloads. Signals unverified.",
+    "checksums": "Publisher SHA256 pins in src/atrix/external.py",
+    "publisher_claims": {
+      "patients": 7,
+      "networks": 9,
+      "epochs": 1949,
+      "hz": 512,
+      "seconds": 1,
+      "band_hz": [
+        1.5,
+        30
+      ],
+      "reference": "FPz",
+      "annotations": "Manual peak at t0, one second centered on each intracerebral spike"
+    }
+  }
+]

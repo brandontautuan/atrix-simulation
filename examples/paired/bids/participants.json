@@ -1,0 +1,8 @@
+{
+  "origin": {
+    "Description": "Recording provenance"
+  },
+  "split": {
+    "Description": "Patient-level partition"
+  }
+}

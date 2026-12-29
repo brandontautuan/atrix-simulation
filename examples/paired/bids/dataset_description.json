@@ -1,0 +1,9 @@
+{
+  "Authors": [
+    "Atrix"
+  ],
+  "BIDSVersion": "1.10.0",
+  "DatasetType": "raw",
+  "HowToAcknowledge": "See ../manifest.json and NumPy metadata for provenance.",
+  "Name": "Atrix paired synthetic"
+}

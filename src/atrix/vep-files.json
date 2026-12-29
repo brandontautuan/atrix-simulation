@@ -1,0 +1,13 @@
+{
+  "dataset_coordsystem.json": "562e8535f8a49e5fdb83658820972c94562f42102496815a95a829fe21512e4f",
+  "dataset_description.json": "26c9b32db92cbe2c75c6cae50019ea088202eef1be68db8ca2b136cfb13b3704",
+  "derivatives/tvb/sub-001/ses-03/clinicalhypothesis/parameters/sub-001_epileptor_parameters_run-01.tsv": "343d2c75cb0ad85c227d4ddbb81b60ed37e09de1923a5c8090221f0c9498cbe2",
+  "derivatives/tvb/sub-001/ses-03/clinicalhypothesis/parameters/sub-001_simulator_parameters_run-01.tsv": "16196638566c6b6fbc66ab7507850b56d579a7f4a88d57b672015f2b0224fb3d",
+  "derivatives/tvb/sub-001/ses-03/clinicalhypothesis/sub-001_simulated_source_timeseries_run-01.npz": "3bfacd754e9fc1804136d14a6599648de725996929955ccf5a53479de0105ab5",
+  "derivatives/tvb/sub-001/ses-03/clinicalhypothesis/sub-001_simulated_source_timeseries_run-01.tsv": "7d892baf2cc2546b966a0fa6808c8c85959ae8d337592cd2a942a139405732c6",
+  "sub-001/ses-03/ieeg/sub-001_ses-03_task-simulatedinterictalspikes_acq-clinicalhypothesis_run-01_ieeg.eeg": "09c7388d61a1824594091bad7fea53cb1702d2d310140f81ecca3e491c21e35a",
+  "sub-001/ses-03/ieeg/sub-001_ses-03_task-simulatedinterictalspikes_acq-clinicalhypothesis_run-01_ieeg.vhdr": "dd2b5202724f7216b537dae8bb9a1942fb2de434fbbcc625fae63d98c458288f",
+  "sub-001/ses-03/ieeg/sub-001_ses-03_task-simulatedinterictalspikes_acq-clinicalhypothesis_run-01_ieeg.vmrk": "f5c172a13d0185858ea1c8f568660faee0fe9d1e2b754d0e613ad6280099c826",
+  "sub-001/ses-03/ieeg/sub-001_ses-03_task-simulatedinterictalspikes_run-01_channels.tsv": "b4e48cbc999de64a3a0cfffc5f4097481e7fb3cc585c9983758be8470abd39b6",
+  "sub-001/sub-001_electrodes.tsv": "be34a4a643d431841e06634c55a4727a76c6aebafe29203102bfd1763051936e"
+}

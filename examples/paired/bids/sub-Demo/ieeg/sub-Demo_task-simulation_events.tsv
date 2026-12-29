@@ -1,0 +1,4 @@
+onset	duration	trial_type	source	peak_sample	amplitude_nam
+1.2	0.3	spike	0	1260	160.0
+1.218	0.3	spike	1	1278	104.0
+2.6	0.4	blink	n/a	n/a	n/a

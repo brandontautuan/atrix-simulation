@@ -1,0 +1,26 @@
+base: baseline.yaml
+subjects:
+  - subject: S01
+    seed: 3101
+    spike_width_fraction: &width 0.06
+    background: &background
+      count: 24
+      radius_mm: 69
+      rms_nam: 22
+      exponent: 1.5
+      alpha_hz: 10
+      alpha_fraction: 0.25
+      shared_fraction: 0.1
+    local_sources: &local
+      - {xyz_mm: [-25, -8, -11], direction: [0, -1, 0], rms_nam: 10}
+      - {xyz_mm: [-36, -7, -14], direction: [0, -1, 0], rms_nam: 9}
+      - {xyz_mm: [-50, -9, -14], direction: [0, -1, 0], rms_nam: 8}
+      - {xyz_mm: [-61, -8, -13], direction: [0, -1, 0], rms_nam: 7}
+      - {xyz_mm: [25, -8, -11], direction: [0, -1, 0], rms_nam: 10}
+      - {xyz_mm: [36, -7, -14], direction: [0, -1, 0], rms_nam: 9}
+      - {xyz_mm: [50, -9, -14], direction: [0, -1, 0], rms_nam: 8}
+      - {xyz_mm: [61, -8, -13], direction: [0, -1, 0], rms_nam: 7}
+  - {subject: S02, seed: 3102, focus_mm: [-30, -24, -17], skull_s_m: 0.008, spike_width_fraction: *width, background: *background, local_sources: *local}
+  - {subject: S03, seed: 3103, focus_mm: [-36, -20, -6], skull_s_m: 0.006, spike_width_fraction: *width, background: *background, local_sources: *local}
+  - {subject: S04, seed: 3104, focus_mm: [-22, -24, -10], skull_s_m: 0.004, spike_width_fraction: *width, background: *background, local_sources: *local}
+  - {subject: S05, seed: 3105, focus_mm: [-32, -25, -13], skull_s_m: 0.005, spike_width_fraction: *width, background: *background, local_sources: *local}

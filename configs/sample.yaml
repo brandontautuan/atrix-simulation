@@ -1,0 +1,9 @@
+base: baseline.yaml
+subjects:
+  - subject: Demo
+    seed: 1234
+    seconds: 4
+    events:
+      - {kind: spike, onset: 1.2, duration: 0.30, amplitude_nam: 160, path: [0, 1], delay_ms: 18, attenuation: 0.65}
+    artifacts:
+      - {kind: blink, onset: 2.6, duration: 0.4, amplitude_uv: 75}

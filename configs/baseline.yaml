@@ -1,0 +1,61 @@
+seed: 3101
+subject: S01
+seconds: 64
+source_hz: 1000
+eeg_hz: 200
+seeg_hz: 1000
+head:
+  radius_mm: 90
+  conductivity_s_m: [0.33, 1.0, 0.004, 0.33]
+  montage: colin27_1020
+  scalp: [F3, F4, C3, C4, P3, P4, O1, O2, F7, F8, T3, T4, T5, T6, Fz, Cz, Pz, A1, A2]
+  jitter_mm: 0.6
+  eeg_reference: average
+  seeg_reference: average
+  contacts_mm:
+    L1: [-22, -15, -12]
+    L2: [-28, -15, -12]
+    L3: [-34, -15, -12]
+    L4: [-40, -15, -12]
+    L5: [-46, -15, -12]
+    L6: [-52, -15, -12]
+    L7: [-58, -15, -12]
+    L8: [-64, -15, -12]
+    R1: [22, -15, -12]
+    R2: [28, -15, -12]
+    R3: [34, -15, -12]
+    R4: [40, -15, -12]
+    R5: [46, -15, -12]
+    R6: [52, -15, -12]
+    R7: [58, -15, -12]
+    R8: [64, -15, -12]
+sources:
+  - {xyz_mm: [-26, -23, -10], direction: [0, 1, 0.3], rms_nam: 12}
+  - {xyz_mm: [-44, -23, -12], direction: [0, 1, 0], rms_nam: 12}
+  - {xyz_mm: [31, -23, -11], direction: [0, 1, -0.2], rms_nam: 12}
+background:
+  count: 24
+  radius_mm: 69
+  rms_nam: 85
+  exponent: 1.5
+  alpha_hz: 10
+  alpha_fraction: 0.25
+  shared_fraction: 0.1
+events:
+  - {kind: spike, onset: 1.2, duration: 0.30, amplitude_nam: 160, path: [0, 1], delay_ms: 18, attenuation: 0.65}
+  - {kind: spike, onset: 9.5, duration: 0.36, amplitude_nam: -220, path: [2], delay_ms: 0, attenuation: 1}
+  - {kind: spike, onset: 17.0, duration: 0.28, amplitude_nam: 180, path: [0, 1, 2], delay_ms: 25, attenuation: 0.6}
+  - {kind: spike, onset: 26.4, duration: 0.32, amplitude_nam: 200, path: [0, 1], delay_ms: 18, attenuation: 0.65}
+  - {kind: spike, onset: 34.2, duration: 0.30, amplitude_nam: 180, path: [2], delay_ms: 0, attenuation: 1}
+  - {kind: spike, onset: 42.8, duration: 0.32, amplitude_nam: 140, path: [0, 1], delay_ms: 20, attenuation: 0.7}
+  - {kind: spike, onset: 51.0, duration: 0.36, amplitude_nam: 200, path: [1, 0], delay_ms: 30, attenuation: 0.6}
+  - {kind: spike, onset: 59.3, duration: 0.32, amplitude_nam: 190, path: [0, 1], delay_ms: 18, attenuation: 0.65}
+noise:
+  eeg_uv: 1.5
+  seeg_uv: 2
+  line_hz: 50
+  line_uv: 0.5
+artifacts:
+  - {kind: blink, onset: 5.3, duration: 0.4, amplitude_uv: 75}
+  - {kind: muscle, onset: 21.1, duration: 0.7, amplitude_uv: 15}
+  - {kind: movement, onset: 45.2, duration: 1.2, amplitude_uv: 40}

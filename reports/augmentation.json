@@ -1,0 +1,77 @@
+[
+  {
+    "gain": 1.03,
+    "noise_fraction": 0.02,
+    "parent_metadata_sha256": "c353b754c937907d7b7b25d6bcf4f560cc29b016dbebeb2e9e9591df4bc5b83d",
+    "parent_sha256": "ae5d622d3d40815eaac399720bb0180dbc459fb615dab468276e0a2faa24aa0a",
+    "patient": "ds004752:01",
+    "quality": {
+      "eeg": {
+        "min_correlation": 0.9998116221075062,
+        "rms_ratio_range": [
+          1.0294222193580653,
+          1.0303114692491577
+        ]
+      },
+      "seeg": {
+        "min_correlation": 0.9998115385547852,
+        "rms_ratio_range": [
+          1.0291088324473996,
+          1.0313985295111205
+        ]
+      }
+    },
+    "seed": 6401,
+    "split": "train"
+  },
+  {
+    "gain": 1.03,
+    "noise_fraction": 0.02,
+    "parent_metadata_sha256": "2956fda07c5223e10eb79bf311387cd186692cf066d5e51136fe76f197fab56d",
+    "parent_sha256": "db3f1a6ba30ce81e763529dc9b927cbf4b65f46b6c51e6411dc7af634f3440db",
+    "patient": "ds004752:02",
+    "quality": {
+      "eeg": {
+        "min_correlation": 0.9998124351862484,
+        "rms_ratio_range": [
+          1.029365743929471,
+          1.0309849307516104
+        ]
+      },
+      "seeg": {
+        "min_correlation": 0.999811551819855,
+        "rms_ratio_range": [
+          1.0290551360863494,
+          1.0312735148269385
+        ]
+      }
+    },
+    "seed": 6402,
+    "split": "train"
+  },
+  {
+    "gain": 1.03,
+    "noise_fraction": 0.02,
+    "parent_metadata_sha256": "42c15780074688df6f05d83969186ddb1f3ebafbaf6d40a03439fe9f76cbf1a5",
+    "parent_sha256": "113b03ff8cb6047f4e5bc3a42a433b73500253322a695cc80090aee21276ba94",
+    "patient": "ds004752:03",
+    "quality": {
+      "eeg": {
+        "min_correlation": 0.9998117087914519,
+        "rms_ratio_range": [
+          1.029593868849968,
+          1.0304930655469273
+        ]
+      },
+      "seeg": {
+        "min_correlation": 0.9998115554698067,
+        "rms_ratio_range": [
+          1.0292006946899732,
+          1.031067896369368
+        ]
+      }
+    },
+    "seed": 6403,
+    "split": "train"
+  }
+]

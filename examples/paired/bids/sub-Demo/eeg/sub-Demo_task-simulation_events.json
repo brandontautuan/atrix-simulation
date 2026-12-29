@@ -1,0 +1,14 @@
+{
+  "amplitude_nam": {
+    "Description": "Signed dipole moment in nA m"
+  },
+  "peak_sample": {
+    "Description": "Peak on zero-based source clock at 1000 Hz"
+  },
+  "source": {
+    "Description": "Zero-based dipole index"
+  },
+  "trial_type": {
+    "Description": "Neural event, artifact or task trial"
+  }
+}

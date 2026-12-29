@@ -1,0 +1,11 @@
+{
+  "EEGChannelCount": 19,
+  "EEGPlacementScheme": "10-20",
+  "EEGReference": "average",
+  "PowerLineFrequency": 50,
+  "RecordingDuration": 4.0,
+  "RecordingType": "continuous",
+  "SamplingFrequency": 200,
+  "SoftwareFilters": "n/a",
+  "TaskName": "simulation"
+}
