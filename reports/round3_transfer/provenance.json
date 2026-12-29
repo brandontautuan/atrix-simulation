@@ -1,0 +1,521 @@
+{
+  "cohort_usage": {
+    "decoder_development": "All eligible participants including the LOPO subjects. sub-10 excluded from this experiment.",
+    "prior_simulator_inspection": [
+      "01",
+      "02",
+      "03",
+      "07",
+      "12"
+    ],
+    "simulator_background": [
+      "04",
+      "05",
+      "06",
+      "08",
+      "09"
+    ]
+  },
+  "decoder_local_cache_hashes": {
+    "sub-01.npz": "b4096a1e2c6be6ae9606f947a0505ca5c4a6f7f3e6bf8987bd9a40f5171a6588",
+    "sub-02.npz": "69a0c4faaef2a8c5ed61028ab16cb56bf635623a906d4528dfb135aef4e0f3f5",
+    "sub-03.npz": "16a2d04e2ea1a72091740ebcf4fd39666f53d3bb0f839228b988a3c7f819d5fb",
+    "sub-04.npz": "ef3886323645810f35fb251f5e9b37905af289e39837a2231d8a3d7b1d3ff161",
+    "sub-05.npz": "714bf8034a4722b71b8ceeaa93087591fc32ff5781863d974efd5319b1395a5c",
+    "sub-06.npz": "83ad0dfb3769b22e34ffe9b2a691b6b75b0eef961178bd0219fffcc940073a49",
+    "sub-07.npz": "8fd97d56867b88bb3465e386eaaea4df2f4932e5f78986df0fe1d624dd94ea2f",
+    "sub-08.npz": "01b6321d57fd24685ce47b006ebf6f439924dcf58c5493882eea175ac2c6f6cb",
+    "sub-09.npz": "b98f5e511de62a60f19683574ca3fef9cd4c69b49513e35c84d94f7f6876a5a7",
+    "sub-10.npz": "803a42b8d06865b838ffebdca31658e2d4ac1134f85b4a0291973ddf2147a134",
+    "sub-11.npz": "49692fcfbd263e5aecd3d40cd0286474d13da14dcf5a909659fcfe4838a40103",
+    "sub-12.npz": "9982a6f8cc769acf1701bdcf24e8288628d7c781fa1c47ab447675a271f4e4a6",
+    "sub-13.npz": "f2a49f9a5275724a936e655ea753e7ef5cca09ba7a3a353c48e08c8ee93d6e9b",
+    "sub-14.npz": "b1f79ea47311f3dae6970480c753751dec31950c030897277df32f5c38beac18",
+    "sub-15.npz": "89317261c9496b200d5e00f1d900e02f4f5073bdeb7696b6c69564c0d10c1f50"
+  },
+  "decoder_local_git": "Local working tree without .git. No commit attribution for the local Round 3 files.",
+  "decoder_local_round3_hashes": {
+    "../train.py": "fedcfc5bffe72a483df7b3b9e399e349b5478ccca79783bbc2f6639a1d3ab063",
+    "../tuning/features.py": "82f76e0993cdfad52ca9f8fe1c5efbe2760379a1b56cc7eeab0eaf17932f7db9",
+    "../tuning/tune.py": "e87a3652a397df803edead2868bb70b7c891b0c89a90b8823f9549659b649e7e",
+    "PLAN.md": "ed9585bde87334941cd8176262bc45b3494c4d4ee1ab0e9c9287172a894d5a2c",
+    "eegnet.py": "5f7789ba61483dcb343ddc56cc20034f32a99d7fa4ff8659e261ddcd9e6d1a50",
+    "folds.csv": "a18193077ed2b0d33a282130c69e4b92743a6a3f6176bfb81a86767de202524e",
+    "linear.py": "182bc7f1203b8bd18319a1fc3f543295d650db342a07a80a08d669efdb75ed73",
+    "manifest.json": "680d751bca85a3d08959047688ed37ee2f856b7b05f9a37922e8d1a9335675dd",
+    "requirements-round3.txt": "b3a2bcc92014a79775828638813e783851f79cbbd468635e59bf8664866b8eee",
+    "round3.py": "412f14dfcf98f67dc4d3b978e8f8be14bf0e6f5e7993735a4cf37a4ea1470c72",
+    "signals.py": "0ed2da045c6b0e43b4532d66ed2a02041ef1d8f747c660e1935e6b86cce5de1e",
+    "summarise.py": "7fddaecd09c8a18b396958d7aadc5d3ce6e450e18b383ec5a5be85299b94a4fd",
+    "test_round3.py": "a2563b0258ad37b592652ef77ed499cd20fe5e9b00cda9a6ac569ae655e74cac"
+  },
+  "decoder_saved_score_hashes": {
+    "eye_followup.csv": "f3f734d67aa8473b61713f34e200a1892ad22dfab4959aeed61aae5ea104b653",
+    "predictions_checks.csv": "3c07efcb1b9a18dc8ecfbdc880327acda8b67319987aa918d05517521fa10060",
+    "predictions_eegnet.csv": "93609cbc4a77f2c4846638bc461eb4fde72aea0430922365e3bc40ccaf59e7c7",
+    "predictions_ordinal.csv": "beb4f2a75faad59e3a4cf76b8eed29117d3ef9c6f9cccf430067a9343ae8758b",
+    "predictions_spatial.csv": "d486b039f039b38a0faaae45c17c39d60753a8bcf169da5cedd5798676e88305"
+  },
+  "decoder_train_commit": "23308e5c1d905091be00f21a7f112abeb6062d34",
+  "decoder_train_git_blob": "bb2d863c80d05d3d47ec79d60872d81abf71b82c",
+  "decoder_train_license": "MIT at the matched upstream revision. Local Round 3 scripts have no separate license declaration.",
+  "eligibility": {
+    "excluded: artifact": 151,
+    "excluded: placeholder row": 17,
+    "excluded: wrong answer": 271,
+    "used": 2837
+  },
+  "machine": "arm64",
+  "os": "Darwin",
+  "packages": "ff8eb96fdcd906e99a12210913b71739bb6b3e1ee682a534a3e2aec6bffbd28f",
+  "prior_artifact_checks": [
+    {
+      "compared_with": "chance",
+      "difference": 10.927,
+      "high": 14.711,
+      "low": 7.103,
+      "model": "eye",
+      "model_mean": 44.26,
+      "reference_mean": 33.333
+    },
+    {
+      "compared_with": "chance",
+      "difference": 4.486,
+      "high": 6.863,
+      "low": 1.638,
+      "model": "posterior",
+      "model_mean": 37.819,
+      "reference_mean": 33.333
+    },
+    {
+      "compared_with": "posterior",
+      "difference": 6.442,
+      "high": 10.932,
+      "low": 1.942,
+      "model": "eye",
+      "model_mean": 44.26,
+      "reference_mean": 37.819
+    },
+    {
+      "compared_with": "base",
+      "difference": -3.034,
+      "high": -0.525,
+      "low": -5.64,
+      "model": "no_frontal",
+      "model_mean": 40.569,
+      "reference_mean": 43.603
+    },
+    {
+      "compared_with": "chance",
+      "difference": 7.236,
+      "high": 10.217,
+      "low": 4.572,
+      "model": "no_frontal",
+      "model_mean": 40.569,
+      "reference_mean": 33.333
+    },
+    {
+      "compared_with": "base",
+      "difference": -4.853,
+      "high": -1.383,
+      "low": -8.031,
+      "model": "minus_eye",
+      "model_mean": 38.75,
+      "reference_mean": 43.603
+    },
+    {
+      "compared_with": "chance",
+      "difference": 5.417,
+      "high": 7.752,
+      "low": 3.143,
+      "model": "minus_eye",
+      "model_mean": 38.75,
+      "reference_mean": 33.333
+    }
+  ],
+  "python": "3.12.12",
+  "simulator_commit": "41e23238cb2500853dfc04eab663ca3eea53ec7e",
+  "simulator_license": "No repository-wide license file at the base revision",
+  "simulator_validation": {
+    "analyzed_epochs": 1945,
+    "analyzed_runs": 9,
+    "authors": [
+      "Laurent Koessler",
+      "Eric Ternisien",
+      "Thierry Cecchin",
+      "Sophie Colnat-Coulbois",
+      "Louis Maillard"
+    ],
+    "available_bytes": 761155034,
+    "available_files": 103,
+    "doi": "10.82901/nemar.nm000513",
+    "evaluation_patients": 4,
+    "license": "CC-BY-4.0",
+    "paired_evaluation_patients": 4,
+    "title": "Koessler-2015-catching-10.1007/s10548-014-0417-z",
+    "verified_files": {
+      "README.md": {
+        "checksum": "b960656c778464714a46856e7da1f6b4dd64e310",
+        "checksum_algorithm": "git",
+        "size": 3016
+      },
+      "dataset_description.json": {
+        "checksum": "a10376c5c8a042a5197df1a5ccfbcce6dafa4f4e",
+        "checksum_algorithm": "git",
+        "size": 1236
+      },
+      "participants.tsv": {
+        "checksum": "1aeb245fc4e5723e89bf7a58afab939da09f46ff",
+        "checksum_algorithm": "git",
+        "size": 222
+      },
+      "sub-01/ieeg/sub-01_space-Other_coordsystem.json": {
+        "checksum": "e6a7ed55fa67921568b453b7d00644fc614fe535",
+        "checksum_algorithm": "git",
+        "size": 196
+      },
+      "sub-01/ieeg/sub-01_space-Other_electrodes.tsv": {
+        "checksum": "e10f5481ccabd1bb24a34e9d682a96189b5ffd6f",
+        "checksum_algorithm": "git",
+        "size": 2089
+      },
+      "sub-01/ieeg/sub-01_task-iis_acq-net1_channels.tsv": {
+        "checksum": "45ce804ecff3f3b30671506399bf166c99b89b18",
+        "checksum_algorithm": "git",
+        "size": 7756
+      },
+      "sub-01/ieeg/sub-01_task-iis_acq-net1_events.tsv": {
+        "checksum": "fee5abed995bc777beb83273b6e6ecb4611627ff",
+        "checksum_algorithm": "git",
+        "size": 8642
+      },
+      "sub-01/ieeg/sub-01_task-iis_acq-net1_ieeg.eeg": {
+        "checksum": "3486c765f260a911fa7ab46c1a69ef0b3c52aeb27a2b00b63325060cc81832bf",
+        "checksum_algorithm": "sha256",
+        "size": 48082944
+      },
+      "sub-01/ieeg/sub-01_task-iis_acq-net1_ieeg.json": {
+        "checksum": "92629a22f882e084d9db2114ceae548bf3b0b341",
+        "checksum_algorithm": "git",
+        "size": 1041
+      },
+      "sub-01/ieeg/sub-01_task-iis_acq-net1_ieeg.vhdr": {
+        "checksum": "0ed4a8826b7e81dd179b62782e79d988e6c22e5815846b53f6c3e9e22b8b1dbc",
+        "checksum_algorithm": "sha256",
+        "size": 2043
+      },
+      "sub-01/ieeg/sub-01_task-iis_acq-net1_ieeg.vmrk": {
+        "checksum": "febad05262c6551df971e6c59a4222a9608f6d97",
+        "checksum_algorithm": "git",
+        "size": 10346
+      },
+      "sub-01/ieeg/sub-01_task-iis_acq-net2_channels.tsv": {
+        "checksum": "45ce804ecff3f3b30671506399bf166c99b89b18",
+        "checksum_algorithm": "git",
+        "size": 7756
+      },
+      "sub-01/ieeg/sub-01_task-iis_acq-net2_events.tsv": {
+        "checksum": "f56ba6e487d029794a8cb04fbe2f9c74dea0ba90",
+        "checksum_algorithm": "git",
+        "size": 4597
+      },
+      "sub-01/ieeg/sub-01_task-iis_acq-net2_ieeg.eeg": {
+        "checksum": "b385e5e3d6fd9468b7d7b928538e9f7c0b40fc8565c641897a775409c90f1031",
+        "checksum_algorithm": "sha256",
+        "size": 26243072
+      },
+      "sub-01/ieeg/sub-01_task-iis_acq-net2_ieeg.json": {
+        "checksum": "a98c0d7edcdf2fa482b79867de5724838156d9a2",
+        "checksum_algorithm": "git",
+        "size": 1041
+      },
+      "sub-01/ieeg/sub-01_task-iis_acq-net2_ieeg.vhdr": {
+        "checksum": "48cca5e36f18852b9ccb4cf07d6e34493f88b247c6a9ee5db341e04b71d3913f",
+        "checksum_algorithm": "sha256",
+        "size": 2043
+      },
+      "sub-01/ieeg/sub-01_task-iis_acq-net2_ieeg.vmrk": {
+        "checksum": "afc3ded35b2826898a5cffddf2f49629bb90cdd7",
+        "checksum_algorithm": "git",
+        "size": 5557
+      },
+      "sub-02/ieeg/sub-02_space-Other_coordsystem.json": {
+        "checksum": "e6a7ed55fa67921568b453b7d00644fc614fe535",
+        "checksum_algorithm": "git",
+        "size": 196
+      },
+      "sub-02/ieeg/sub-02_space-Other_electrodes.tsv": {
+        "checksum": "47235ef13ad4291a06491d0dac4cc247b4fb199e",
+        "checksum_algorithm": "git",
+        "size": 1769
+      },
+      "sub-02/ieeg/sub-02_task-iis_acq-net3_channels.tsv": {
+        "checksum": "51675ecc7bf543f13cb0c8a5a6cd4b0d27b839de",
+        "checksum_algorithm": "git",
+        "size": 7995
+      },
+      "sub-02/ieeg/sub-02_task-iis_acq-net3_events.tsv": {
+        "checksum": "84d78394d888ab3c1ca5a75a9c11f1cc4ca05edb",
+        "checksum_algorithm": "git",
+        "size": 14120
+      },
+      "sub-02/ieeg/sub-02_task-iis_acq-net3_ieeg.eeg": {
+        "checksum": "19cfa743facefd8cea3b8c5125bb1f25bb060c10a7a1040c31be53e95a89a3d0",
+        "checksum_algorithm": "sha256",
+        "size": 86310912
+      },
+      "sub-02/ieeg/sub-02_task-iis_acq-net3_ieeg.json": {
+        "checksum": "542ba46379052aa6ee20998e9f094bed68b99c31",
+        "checksum_algorithm": "git",
+        "size": 1042
+      },
+      "sub-02/ieeg/sub-02_task-iis_acq-net3_ieeg.vhdr": {
+        "checksum": "5c21cf137c05fd86ae8f01d4664c1d04da1ab52744af1d909c44d4cf9a719652",
+        "checksum_algorithm": "sha256",
+        "size": 2190
+      },
+      "sub-02/ieeg/sub-02_task-iis_acq-net3_ieeg.vmrk": {
+        "checksum": "21eefac4e6683c9ed7cf233349399ea63e7ece62",
+        "checksum_algorithm": "git",
+        "size": 16820
+      },
+      "sub-03/ieeg/sub-03_space-Other_coordsystem.json": {
+        "checksum": "e6a7ed55fa67921568b453b7d00644fc614fe535",
+        "checksum_algorithm": "git",
+        "size": 196
+      },
+      "sub-03/ieeg/sub-03_space-Other_electrodes.tsv": {
+        "checksum": "a34c86f3d940f7c7afafe9f69605fd9fb1add32e",
+        "checksum_algorithm": "git",
+        "size": 2459
+      },
+      "sub-03/ieeg/sub-03_task-iis_acq-net4_channels.tsv": {
+        "checksum": "6dae6cfc150dca0ed7b6c91a0d9d3ac679f5ce1d",
+        "checksum_algorithm": "git",
+        "size": 9155
+      },
+      "sub-03/ieeg/sub-03_task-iis_acq-net4_events.tsv": {
+        "checksum": "c9be0058ca5b8718ee7dd9e0dd469759ec6a9171",
+        "checksum_algorithm": "git",
+        "size": 5269
+      },
+      "sub-03/ieeg/sub-03_task-iis_acq-net4_ieeg.eeg": {
+        "checksum": "27d3dfb6867a3bd14474bce64335a030a45d347b6125315151fa75103ccc67a8",
+        "checksum_algorithm": "sha256",
+        "size": 35512320
+      },
+      "sub-03/ieeg/sub-03_task-iis_acq-net4_ieeg.json": {
+        "checksum": "8f41fee82e68c605b364f8bdf60671bd9123c38b",
+        "checksum_algorithm": "git",
+        "size": 1042
+      },
+      "sub-03/ieeg/sub-03_task-iis_acq-net4_ieeg.vhdr": {
+        "checksum": "3b3275dd9e15f918b596b3769496fc6a7d8ea6e3665d2309e7e48103b53f4b4f",
+        "checksum_algorithm": "sha256",
+        "size": 2417
+      },
+      "sub-03/ieeg/sub-03_task-iis_acq-net4_ieeg.vmrk": {
+        "checksum": "119e79ffcd0ae8e45f9308466ce5c0f45f556c0d",
+        "checksum_algorithm": "git",
+        "size": 6355
+      },
+      "sub-03/ieeg/sub-03_task-iis_acq-net5_channels.tsv": {
+        "checksum": "6dae6cfc150dca0ed7b6c91a0d9d3ac679f5ce1d",
+        "checksum_algorithm": "git",
+        "size": 9155
+      },
+      "sub-03/ieeg/sub-03_task-iis_acq-net5_events.tsv": {
+        "checksum": "ef17922874ca47d5b0e595b84a83d56b25fd1617",
+        "checksum_algorithm": "git",
+        "size": 2818
+      },
+      "sub-03/ieeg/sub-03_task-iis_acq-net5_ieeg.eeg": {
+        "checksum": "5dcaca1a4caf343879870807224759c304b9bf8ef8955126e09fef27bc2000b9",
+        "checksum_algorithm": "sha256",
+        "size": 19427328
+      },
+      "sub-03/ieeg/sub-03_task-iis_acq-net5_ieeg.json": {
+        "checksum": "8b56e3ec6adb8326a9ecf2707aa110e0a27fea39",
+        "checksum_algorithm": "git",
+        "size": 1041
+      },
+      "sub-03/ieeg/sub-03_task-iis_acq-net5_ieeg.vhdr": {
+        "checksum": "f1ca6178de1e4bd4d5e16cd49928bf375c7a2f679f7cf07a12a8857d1f8e605f",
+        "checksum_algorithm": "sha256",
+        "size": 2417
+      },
+      "sub-03/ieeg/sub-03_task-iis_acq-net5_ieeg.vmrk": {
+        "checksum": "69e09030e327383509971290266103d55d3343ac",
+        "checksum_algorithm": "git",
+        "size": 3441
+      },
+      "sub-04/ieeg/sub-04_space-Other_coordsystem.json": {
+        "checksum": "e6a7ed55fa67921568b453b7d00644fc614fe535",
+        "checksum_algorithm": "git",
+        "size": 196
+      },
+      "sub-04/ieeg/sub-04_space-Other_electrodes.tsv": {
+        "checksum": "04495e4ffb4eb74374ecf64baff6e011f8b661c5",
+        "checksum_algorithm": "git",
+        "size": 2035
+      },
+      "sub-04/ieeg/sub-04_task-iis_acq-net6_channels.tsv": {
+        "checksum": "08f86cfe4b1c4c30ec4ab869919911163a05076f",
+        "checksum_algorithm": "git",
+        "size": 7838
+      },
+      "sub-04/ieeg/sub-04_task-iis_acq-net6_events.tsv": {
+        "checksum": "3f14ad16a28b8c9076a4b2ddf1b788792227a8af",
+        "checksum_algorithm": "git",
+        "size": 4949
+      },
+      "sub-04/ieeg/sub-04_task-iis_acq-net6_ieeg.eeg": {
+        "checksum": "e15c7ce6b9960e14e7a36b6236c7b6c2f52236aab317296656fe86c348950e93",
+        "checksum_algorithm": "sha256",
+        "size": 28835840
+      },
+      "sub-04/ieeg/sub-04_task-iis_acq-net6_ieeg.json": {
+        "checksum": "0cd306b5d769ce9cda83b6ea1fa22e3a5f29bb76",
+        "checksum_algorithm": "git",
+        "size": 1042
+      },
+      "sub-04/ieeg/sub-04_task-iis_acq-net6_ieeg.vhdr": {
+        "checksum": "6fefd94deb14ed056a657e1a473bdb776622c2ef923d9c14b325b83bc5f3414f",
+        "checksum_algorithm": "sha256",
+        "size": 2118
+      },
+      "sub-04/ieeg/sub-04_task-iis_acq-net6_ieeg.vmrk": {
+        "checksum": "d5f3a7a6b47f4cc2b74a9a97fbdf788e16dd90c0",
+        "checksum_algorithm": "git",
+        "size": 5975
+      },
+      "sub-05/ieeg/sub-05_space-Other_coordsystem.json": {
+        "checksum": "e6a7ed55fa67921568b453b7d00644fc614fe535",
+        "checksum_algorithm": "git",
+        "size": 196
+      },
+      "sub-05/ieeg/sub-05_space-Other_electrodes.tsv": {
+        "checksum": "e9862bc8d56dea81ffdc04d92f407785f8097849",
+        "checksum_algorithm": "git",
+        "size": 2575
+      },
+      "sub-05/ieeg/sub-05_task-iis_acq-net7_channels.tsv": {
+        "checksum": "781aec3a40b93673338e35bf204faebb641e89c7",
+        "checksum_algorithm": "git",
+        "size": 10232
+      },
+      "sub-05/ieeg/sub-05_task-iis_acq-net7_events.tsv": {
+        "checksum": "e6486f7f10f6801fd4b0f1b3fc1e1bcad80ec7a1",
+        "checksum_algorithm": "git",
+        "size": 11744
+      },
+      "sub-05/ieeg/sub-05_task-iis_acq-net7_ieeg.eeg": {
+        "checksum": "71a64a9ecc88edddd7a9aacdf3daeaf6abd0a65afb68015e0f97059bf69df1bd",
+        "checksum_algorithm": "sha256",
+        "size": 85684224
+      },
+      "sub-05/ieeg/sub-05_task-iis_acq-net7_ieeg.json": {
+        "checksum": "31f7ffe3a9661a8654f574e346eb116b0418c6cb",
+        "checksum_algorithm": "git",
+        "size": 1043
+      },
+      "sub-05/ieeg/sub-05_task-iis_acq-net7_ieeg.vhdr": {
+        "checksum": "b856ce90a5f0ee7b4e7aeb3ad0d6d938c92c902e07beb7b59277e27e5af34a0c",
+        "checksum_algorithm": "sha256",
+        "size": 2666
+      },
+      "sub-05/ieeg/sub-05_task-iis_acq-net7_ieeg.vmrk": {
+        "checksum": "01505734da8ffe98984dfa405cc84a818dfa76c8",
+        "checksum_algorithm": "git",
+        "size": 14012
+      },
+      "sub-06/ieeg/sub-06_space-Other_coordsystem.json": {
+        "checksum": "e6a7ed55fa67921568b453b7d00644fc614fe535",
+        "checksum_algorithm": "git",
+        "size": 196
+      },
+      "sub-06/ieeg/sub-06_space-Other_electrodes.tsv": {
+        "checksum": "7cedc534b5934594f3bfb5d6c1b8dc1a2a125d41",
+        "checksum_algorithm": "git",
+        "size": 2628
+      },
+      "sub-06/ieeg/sub-06_task-iis_acq-net8_channels.tsv": {
+        "checksum": "b6bc9c975a13eebd5001a1aab13f13f48265cd83",
+        "checksum_algorithm": "git",
+        "size": 10321
+      },
+      "sub-06/ieeg/sub-06_task-iis_acq-net8_events.tsv": {
+        "checksum": "0829e9889db913bedf6e74adf99233bb4291a38f",
+        "checksum_algorithm": "git",
+        "size": 7784
+      },
+      "sub-06/ieeg/sub-06_task-iis_acq-net8_ieeg.eeg": {
+        "checksum": "92ae20267cd806166040b8aaafee28abfe5e13e0008441aa808d72c894b6f2cd",
+        "checksum_algorithm": "sha256",
+        "size": 57667584
+      },
+      "sub-06/ieeg/sub-06_task-iis_acq-net8_ieeg.json": {
+        "checksum": "399a071bea26062b7a7961a42aa7bfd088b9b4bb",
+        "checksum_algorithm": "git",
+        "size": 1043
+      },
+      "sub-06/ieeg/sub-06_task-iis_acq-net8_ieeg.vhdr": {
+        "checksum": "a9353eba5a5a80ea3a2ed9d1881fb8ee97b95689a5e35cd4982381ff603e336c",
+        "checksum_algorithm": "sha256",
+        "size": 2679
+      },
+      "sub-06/ieeg/sub-06_task-iis_acq-net8_ieeg.vmrk": {
+        "checksum": "4852949863c3d07be9861ba0343523faa9be90f4",
+        "checksum_algorithm": "git",
+        "size": 9332
+      },
+      "sub-07/ieeg/sub-07_space-Other_coordsystem.json": {
+        "checksum": "e6a7ed55fa67921568b453b7d00644fc614fe535",
+        "checksum_algorithm": "git",
+        "size": 196
+      },
+      "sub-07/ieeg/sub-07_space-Other_electrodes.tsv": {
+        "checksum": "c5f66fcd4f4a5c3f7ce120db0775dc26a723444d",
+        "checksum_algorithm": "git",
+        "size": 1444
+      },
+      "sub-07/ieeg/sub-07_task-iis_acq-net9_channels.tsv": {
+        "checksum": "9213cb249ea29b56ab6d9ce064b18d2933cb8996",
+        "checksum_algorithm": "git",
+        "size": 6445
+      },
+      "sub-07/ieeg/sub-07_task-iis_acq-net9_events.tsv": {
+        "checksum": "646da46e519684c29fcd242f0461be3f706f6042",
+        "checksum_algorithm": "git",
+        "size": 1438
+      },
+      "sub-07/ieeg/sub-07_task-iis_acq-net9_ieeg.eeg": {
+        "checksum": "37ea3710c68c10753e2281f7fd61841a243c497bf0dfeafbb9a1c5431ac0fbad",
+        "checksum_algorithm": "sha256",
+        "size": 7411712
+      },
+      "sub-07/ieeg/sub-07_task-iis_acq-net9_ieeg.json": {
+        "checksum": "3fab0aa8e122e1724f1281dc36d5b223b5315d2e",
+        "checksum_algorithm": "git",
+        "size": 1041
+      },
+      "sub-07/ieeg/sub-07_task-iis_acq-net9_ieeg.vhdr": {
+        "checksum": "425ba67d0969bf11f6d9712f876d9e10f27174201ec67dda2a58ff2b92697cfe",
+        "checksum_algorithm": "sha256",
+        "size": 1831
+      },
+      "sub-07/ieeg/sub-07_task-iis_acq-net9_ieeg.vmrk": {
+        "checksum": "4c1241cdd69f1af4815ed7e88021a12b8c7c6de4",
+        "checksum_algorithm": "git",
+        "size": 1785
+      }
+    },
+    "version": "1.0.1"
+  },
+  "source_licensing": {
+    "ds004752/v1.0.1": "CC0",
+    "nm000444/v1.0.7": "CC BY-NC-SA 4.0 metadata screen only",
+    "nm000456/v1.0.1": "CC BY-NC-SA 4.0 potential alternative, not used",
+    "nm000513/v1.0.1": "CC BY 4.0"
+  }
+}
