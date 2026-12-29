@@ -1,0 +1,297 @@
+{
+  "authors": [
+    "William Stacey",
+    "Stephen Gliske"
+  ],
+  "license": "CC-BY-NC-SA-4.0",
+  "manifest_sha256": "f4093aace6a862bb98100ee0d23e4f2626ea8a7501ce77871a02357207faa904",
+  "scope": "Research only. One recording per subject, metadata only. No signals or notes.",
+  "source": "https://data.nemar.org/nm000444/v1.0.7/",
+  "subjects": {
+    "sub-UMHS0018": {
+      "all_six": true,
+      "columns": [
+        "onset",
+        "duration",
+        "sample",
+        "trial_type",
+        "event_source"
+      ],
+      "common_header_hz": 4096.0,
+      "event_counts": {
+        "other_spike_terms": 2,
+        "xlspike": 2769
+      },
+      "event_definitions": {
+        "duration": {
+          "Description": "Persyst comment duration (.lay [Comments] field 2)",
+          "Units": "s"
+        },
+        "event_source": {
+          "Description": "persyst_comment or persyst_sampletimes",
+          "Levels": {
+            "persyst_comment": ".lay [Comments] entry",
+            "persyst_sampletimes": "gap > 1 s between consecutive .lay [SampleTimes] anchors"
+          }
+        },
+        "onset": {
+          "Description": "Persyst comment time (seconds from the first sample of this file; .lay [Comments] field 1), or the sample of a recording discontinuity",
+          "Units": "s"
+        },
+        "sample": {
+          "Description": "onset x SamplingFrequency, rounded (0-based sample index)"
+        },
+        "trial_type": {
+          "Description": "Verbatim Persyst comment text (clinical/technician annotations and automatic detector labels such as XLSpike, XLEvent, @SeizureDetected(Persyst), sleep-stage tags W/1/2/3/REM), scrubbed: staff names -> [staff], reviewer initials -> [initials], room numbers -> [room], dates -> year-month-01; or a recording_discontinuity derived from the .lay [SampleTimes] wall-clock map"
+        }
+      },
+      "events": 3558,
+      "file": "sub-UMHS0018/ses-0001/ieeg/sub-UMHS0018_ses-0001_task-ltm_acq-day01_",
+      "git_blobs": {
+        "channels.tsv": "f7695e4b1d169f14e3adddb49f37c448b27071ac",
+        "events.json": "ba410fe172e90340a336e667bc19509327f87c52",
+        "events.tsv": "2a1fa44f8c669b6379627977f9c2f538b811e863",
+        "ieeg.json": "07dbfce79bab3377bd01e739706517384c0dd50e",
+        "ieeg.vhdr": "7e7bdccd72758e7a1498eacbba8407885277b438"
+      },
+      "reference": "Referential recording: every Persyst channel is named '<contact>-Ref' (common reference); the reference electrode is not described in the source",
+      "scalp": [
+        "Fp1",
+        "F7",
+        "T3",
+        "T5",
+        "O1",
+        "F3",
+        "C3",
+        "P3",
+        "Fz",
+        "Cz",
+        "Pz",
+        "Fp2",
+        "F8",
+        "T4",
+        "T6",
+        "O2",
+        "F4",
+        "C4",
+        "P4"
+      ],
+      "seeg": 40,
+      "sidecar_hz": 4096.0,
+      "timing": "Common file clock only. No signal-level confirmation."
+    },
+    "sub-UMHS0019": {
+      "reason": "No SEEG in screened file"
+    },
+    "sub-UMHS0022": {
+      "all_six": true,
+      "columns": [
+        "onset",
+        "duration",
+        "sample",
+        "trial_type",
+        "event_source"
+      ],
+      "common_header_hz": 4096.0,
+      "event_counts": {},
+      "event_definitions": {
+        "duration": {
+          "Description": "Persyst comment duration (.lay [Comments] field 2)",
+          "Units": "s"
+        },
+        "event_source": {
+          "Description": "persyst_comment or persyst_sampletimes",
+          "Levels": {
+            "persyst_comment": ".lay [Comments] entry",
+            "persyst_sampletimes": "gap > 1 s between consecutive .lay [SampleTimes] anchors"
+          }
+        },
+        "onset": {
+          "Description": "Persyst comment time (seconds from the first sample of this file; .lay [Comments] field 1), or the sample of a recording discontinuity",
+          "Units": "s"
+        },
+        "sample": {
+          "Description": "onset x SamplingFrequency, rounded (0-based sample index)"
+        },
+        "trial_type": {
+          "Description": "Verbatim Persyst comment text (clinical/technician annotations and automatic detector labels such as XLSpike, XLEvent, @SeizureDetected(Persyst), sleep-stage tags W/1/2/3/REM), scrubbed: staff names -> [staff], reviewer initials -> [initials], room numbers -> [room], dates -> year-month-01; or a recording_discontinuity derived from the .lay [SampleTimes] wall-clock map"
+        }
+      },
+      "events": 50,
+      "file": "sub-UMHS0022/ses-0001/ieeg/sub-UMHS0022_ses-0001_task-ltm_acq-day01_",
+      "git_blobs": {
+        "channels.tsv": "a7b913570a7370f253a000c9cf3a00c714c88447",
+        "events.json": "ba410fe172e90340a336e667bc19509327f87c52",
+        "events.tsv": "dd052c1e71c5165e79c68e52bf0c1dbc25bf814a",
+        "ieeg.json": "fea6eb294f9d1601e433ddb1add2c5cc97ecc171",
+        "ieeg.vhdr": "50b18985a0bb9c14eb8dedbc9ee97d1c3f5dd90f"
+      },
+      "reference": "Referential recording: every Persyst channel is named '<contact>-Ref' (common reference); the reference electrode is not described in the source",
+      "scalp": [
+        "FP1",
+        "F7",
+        "T3",
+        "T5",
+        "O1",
+        "F3",
+        "C3",
+        "P3",
+        "Fz",
+        "Cz",
+        "Pz",
+        "Fp2",
+        "F8",
+        "T4",
+        "T6",
+        "O2",
+        "F4",
+        "C4",
+        "P4"
+      ],
+      "seeg": 44,
+      "sidecar_hz": 4096.0,
+      "timing": "Common file clock only. No signal-level confirmation."
+    },
+    "sub-UMHS0023": {
+      "all_six": true,
+      "columns": [
+        "onset",
+        "duration",
+        "sample",
+        "trial_type",
+        "event_source"
+      ],
+      "common_header_hz": 4096.0,
+      "event_counts": {},
+      "event_definitions": {
+        "duration": {
+          "Description": "Persyst comment duration (.lay [Comments] field 2)",
+          "Units": "s"
+        },
+        "event_source": {
+          "Description": "persyst_comment or persyst_sampletimes",
+          "Levels": {
+            "persyst_comment": ".lay [Comments] entry",
+            "persyst_sampletimes": "gap > 1 s between consecutive .lay [SampleTimes] anchors"
+          }
+        },
+        "onset": {
+          "Description": "Persyst comment time (seconds from the first sample of this file; .lay [Comments] field 1), or the sample of a recording discontinuity",
+          "Units": "s"
+        },
+        "sample": {
+          "Description": "onset x SamplingFrequency, rounded (0-based sample index)"
+        },
+        "trial_type": {
+          "Description": "Verbatim Persyst comment text (clinical/technician annotations and automatic detector labels such as XLSpike, XLEvent, @SeizureDetected(Persyst), sleep-stage tags W/1/2/3/REM), scrubbed: staff names -> [staff], reviewer initials -> [initials], room numbers -> [room], dates -> year-month-01; or a recording_discontinuity derived from the .lay [SampleTimes] wall-clock map"
+        }
+      },
+      "events": 668,
+      "file": "sub-UMHS0023/ses-0001/ieeg/sub-UMHS0023_ses-0001_task-ltm_acq-day01_",
+      "git_blobs": {
+        "channels.tsv": "c51e15caff91d08057de5fb51620fc5e40a84a03",
+        "events.json": "ba410fe172e90340a336e667bc19509327f87c52",
+        "events.tsv": "1d80a7e2768cfa7c476b113e5454a535ca2690d2",
+        "ieeg.json": "d071d2dc641330b3fe8f6208925e7cdebde6f7fe",
+        "ieeg.vhdr": "9c4b9360c416390f52f129dd7dae49a8244779b8"
+      },
+      "reference": "Referential recording: every Persyst channel is named '<contact>-Ref' (common reference); the reference electrode is not described in the source",
+      "scalp": [
+        "Fp1",
+        "F7",
+        "T3",
+        "T5",
+        "O1",
+        "F3",
+        "C3",
+        "P3",
+        "Fz",
+        "Cz",
+        "Pz",
+        "Fp2",
+        "F8",
+        "T4",
+        "T6",
+        "O2",
+        "F4",
+        "C4",
+        "P4"
+      ],
+      "seeg": 28,
+      "sidecar_hz": 4096.0,
+      "timing": "Common file clock only. No signal-level confirmation."
+    },
+    "sub-UMHS0028": {
+      "all_six": true,
+      "columns": [
+        "onset",
+        "duration",
+        "sample",
+        "trial_type",
+        "event_source"
+      ],
+      "common_header_hz": 4096.0,
+      "event_counts": {
+        "other_spike_terms": 1,
+        "xlspike": 2380
+      },
+      "event_definitions": {
+        "duration": {
+          "Description": "Persyst comment duration (.lay [Comments] field 2)",
+          "Units": "s"
+        },
+        "event_source": {
+          "Description": "persyst_comment or persyst_sampletimes",
+          "Levels": {
+            "persyst_comment": ".lay [Comments] entry",
+            "persyst_sampletimes": "gap > 1 s between consecutive .lay [SampleTimes] anchors"
+          }
+        },
+        "onset": {
+          "Description": "Persyst comment time (seconds from the first sample of this file; .lay [Comments] field 1), or the sample of a recording discontinuity",
+          "Units": "s"
+        },
+        "sample": {
+          "Description": "onset x SamplingFrequency, rounded (0-based sample index)"
+        },
+        "trial_type": {
+          "Description": "Verbatim Persyst comment text (clinical/technician annotations and automatic detector labels such as XLSpike, XLEvent, @SeizureDetected(Persyst), sleep-stage tags W/1/2/3/REM), scrubbed: staff names -> [staff], reviewer initials -> [initials], room numbers -> [room], dates -> year-month-01; or a recording_discontinuity derived from the .lay [SampleTimes] wall-clock map"
+        }
+      },
+      "events": 2632,
+      "file": "sub-UMHS0028/ses-0002/ieeg/sub-UMHS0028_ses-0002_task-ltm_acq-day05_",
+      "git_blobs": {
+        "channels.tsv": "a3a060f2b52dd71088ae02dfc4292408147338d7",
+        "events.json": "ba410fe172e90340a336e667bc19509327f87c52",
+        "events.tsv": "8b43d6093c7823df8c06c53a5824371bf5f19bdb",
+        "ieeg.json": "7bf2d1af40e48b673589f6cb925c6f2a76e204d8",
+        "ieeg.vhdr": "135f12414d3511070fd40e6d702a21043729d397"
+      },
+      "reference": "Referential recording: every Persyst channel is named '<contact>-Ref' (common reference); the reference electrode is not described in the source",
+      "scalp": [
+        "FP1",
+        "F7",
+        "T3",
+        "T5",
+        "O1",
+        "F3",
+        "C3",
+        "P3",
+        "FZ",
+        "CZ",
+        "PZ",
+        "FP2",
+        "F8",
+        "T4",
+        "T6",
+        "O2",
+        "F4",
+        "C4",
+        "P4"
+      ],
+      "seeg": 6,
+      "sidecar_hz": 4096.0,
+      "timing": "Common file clock only. No signal-level confirmation."
+    }
+  }
+}
