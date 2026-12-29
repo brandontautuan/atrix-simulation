@@ -8,6 +8,7 @@ export PYTHONDONTWRITEBYTECODE=1
 python -B -c 'from results import verify_lock;verify_lock()'
 python -B run.py prepare
 python -B -m pytest -q -p no:cacheprovider test_transfer.py
+python -B provenance.py
 python -B diagnose.py
 python -B coupling.py
 python -B gate.py
@@ -18,3 +19,4 @@ do
 done
 python -B results.py
 python -B plots.py
+python -B report.py
