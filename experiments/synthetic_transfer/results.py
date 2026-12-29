@@ -254,6 +254,27 @@ def metrics(df):
     return people, pd.DataFrame(overall), pd.DataFrame(paired)
 
 
+def control_agreement(df):
+    # Compare probability vectors on identical trials without conditioning on correctness.
+    x = df.query('task=="primary" and fraction==1')
+    prob = x.groupby(["subject", "trial", "arm"], as_index=False)[PROBS].mean()
+    matrix = prob.pivot(index=["subject", "trial"], columns="arm", values=PROBS)
+    rows = []
+    for a, b in [("S1", "H0"), ("S1", "H1"), ("S1", "surrogate"), ("S1", "S1large"), ("S2", "H1")]:
+        first = matrix.xs(a, axis=1, level=1).to_numpy()
+        second = matrix.xs(b, axis=1, level=1).to_numpy()
+        assert first.shape == second.shape == (2837, 3)
+        rows.append(
+            {
+                "arm": a,
+                "control": b,
+                "agreement": float((first.argmax(1) == second.argmax(1)).mean()),
+                "mean_absolute_probability_difference": float(np.abs(first - second).mean()),
+            }
+        )
+    return rows
+
+
 def export(stages, dest):
     start = time.perf_counter()
     df, curves, times = collect(stages)
@@ -288,6 +309,7 @@ def export(stages, dest):
             adoption[arm] = {"tests": tests, "replication": all(tests.values())}
         write(dest / "adoption.json", adoption)
     if "primary" in stages:
+        write(dest / "control_agreement.json", control_agreement(df))
         training = [i for i in curves if i["stage"] == "primary" and "loss" in i]
         series = []
         for arm in ALL:

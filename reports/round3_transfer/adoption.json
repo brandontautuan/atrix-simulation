@@ -1,0 +1,24 @@
+{
+  "S1": {
+    "replication": false,
+    "tests": {
+      "posterror_H0": true,
+      "posterror_H1": false,
+      "primary_H0": false,
+      "primary_H1": false,
+      "session_H0": true,
+      "session_H1": true
+    }
+  },
+  "S2": {
+    "replication": false,
+    "tests": {
+      "posterror_H0": true,
+      "posterror_H1": false,
+      "primary_H0": false,
+      "primary_H1": false,
+      "session_H0": false,
+      "session_H1": false
+    }
+  }
+}

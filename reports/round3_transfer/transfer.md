@@ -2,7 +2,7 @@
 
 ## Primary outcome
 
-Both synthetic arms missed the primary threshold. The historical folds and complete-session holdouts are scored. The remaining controls are running.
+**Neither synthetic pretraining arm met the replication criterion.** Keep the existing decoder. The paired simulator also failed its development gate.
 
 The primary outcome is equally weighted participant-mean balanced accuracy across 2,837 held-out trials. The three-class chance level is 33.33%. The ensemble averages probabilities from seeds 11, 22 and 33. The prespecified rule requires at least two percentage points over both H0 and H1, positive lower bounds on both paired 95% intervals and positive differences in both sensitivity checks. The threshold is a research decision criterion.
 
@@ -53,12 +53,25 @@ The 25% subset is inside the 50% subset. Labels are stratified inside each train
 | Evaluation | Trials | H0 | H1 | S1 | S2 |
 | --- | --- | --- | --- | --- | --- |
 | Complete sessions | 2837 | 35.82 | 35.86 | 36.50 | 35.76 |
+| Post-error removed | 2572 | 36.27 | 37.06 | 36.48 | 36.49 |
+| Within-session shuffle | 2837 | 34.38 | 32.74 | 33.35 | 33.72 |
+| Without 1–4 Hz | 2837 | 34.64 | — | 35.29 | — |
+| Without 30–45 Hz | 2837 | 35.59 | — | 36.38 | — |
+| 4 vs 6 or 8 | 2837 | 52.75 | 53.07 | 52.44 | 52.72 |
+| 4 vs 8 | 1994 | 55.29 | 53.66 | 54.46 | 53.89 |
+| 6 vs 8 | 1675 | 50.30 | 50.99 | 49.38 | 50.99 |
+| 4 vs 6 | 2005 | 53.16 | 51.86 | 52.40 | 51.71 |
+| Held-out person | 2837 | 37.04 | 36.72 | 36.60 | 36.16 |
 
-The complete-session check uses 66 held-out sessions. Only sub-04 and sub-09 required new folds. All participants had previously informed decoder development. 
+The complete-session check uses 66 held-out sessions. Only sub-04 and sub-09 required new folds. All participants had previously informed decoder development.
+
+The binary tasks have 50% chance and use separately trained heads. The held-out-person test fits on the other 13 participants with no target-person calibration. The post-error check removes 265 historically flagged trials before SSL, fitting and scoring. One within-session shuffle (42001) checks the pipeline and is insufficient for a permutation p-value. Band removal is a sensitivity analysis. It cannot establish that a signal came from eyes or muscle.
 
 | Task | S1 − H0 | S1 − H1 | S2 − H0 | S2 − H1 |
 | --- | --- | --- | --- | --- |
 | session | +0.68 [-0.56, 1.98] | +0.64 [-0.35, 1.77] | -0.06 [-1.19, 0.97] | -0.10 [-0.84, 0.66] |
+| posterror | +0.20 [-1.04, 1.56] | -0.58 [-1.56, 0.46] | +0.22 [-1.23, 1.54] | -0.57 [-1.57, 0.35] |
+| lopo | -0.44 [-1.15, 0.31] | -0.11 [-1.15, 0.87] | -0.88 [-1.69, -0.13] | -0.56 [-1.33, 0.20] |
 
 ## Per-participant results
 
@@ -112,9 +125,33 @@ The [Boran study](https://pmc.ncbi.nlm.nih.gov/articles/PMC6436923/) motivates t
 
 | Stage | Jobs | Summed worker hours |
 | --- | --- | --- |
+| lopo | 42 | 2.66 |
 | primary | 216 | 3.40 |
+| sensitivity | 216 | 4.16 |
 | session | 12 | 0.02 |
 
-All 170,220 per-seed trial predictions passed key, label, probability and overlap checks. The run logged 3,504 supervised fits, with 0 infeasible subsets. Summed worker time includes contention. It is not wall-clock duration. The CPU host used Python 3.12.12, PyTorch 2.16.0, MNE 1.13.2 and scikit-learn 1.10.0. The original simulator passed 25 tests, the separate decoder passed 41 and the transfer suite passed 8.
+All 405,348 per-seed trial predictions passed key, label, probability and overlap checks. The run logged 9,720 supervised fits, with 0 infeasible subsets. Summed worker time includes contention. It is not wall-clock duration. The CPU host used Python 3.12.12, PyTorch 2.16.0, MNE 1.13.2 and scikit-learn 1.10.0. The original simulator passed 25 tests, the separate decoder passed 41 and the transfer suite passed 8.
 
-The [protocol](../../experiments/synthetic_transfer/plan.json) and [simulator report](physiology.md) document the fixed design. These primary results are preserved in the first results commit.
+See the [reproduction guide](../../experiments/synthetic_transfer/README.md), [locked plan](../../experiments/synthetic_transfer/plan.json), [source hashes](plan_lock.json), [data lineage](provenance.json), [trial probabilities](predictions.csv.gz), [learning curves](learning_curves.jsonl.gz), [scores](scores.csv), [paired intervals](paired.csv), [participant metrics](per_participant.csv), [session metrics](per_session.csv), and [simulator report](physiology.md).
+
+## Interpretation and next experiment
+
+S1 and the phase control assigned the same class on 92.63% of trials. Their mean absolute difference in class probabilities was 0.0045. The phase control scored 37.35% against 37.00% for S1. This leaves little evidence that the simulator’s multichannel timing drove the observed gain. Larger synthetic pools lowered masked reconstruction error while leaving downstream performance essentially unchanged. The fixed number of updates limits what this says about larger training budgets.
+
+Of 843 six-letter trials, S1 predicted six on 197, four on 389 and eight on 257. All trainable encoders ended near 1.07 cross-entropy, close to 1.10 for uniform predictions. The weak six-letter recall and the gap to the earlier EEGNet make an undertrained or weak downstream representation plausible. The contrast and spectral differences also support a domain mismatch. The current experiment cannot isolate one cause.
+
+**One next experiment.** On a fresh human cohort with the same task, repeat H0, H1, S1 and the phase control with the same six-channel input and an identical longer fine-tuning budget selected exclusively in inner training sessions. Use the earlier EEGNet’s 100-epoch cap and patience of 12 for all arms. Freeze the simulation and SSL settings. This tests whether stronger real-only learning exposes a reproducible synthetic advantage or removes it.
+
+## Completion status
+
+| Activity | Status |
+| --- | --- |
+| Original and Round 3 audit | Complete. Original predictions reproduced. Saved Round 3 results verified. |
+| Primary, budgets, session, post-error, shuffles, band checks, binary and held-out-person tasks | Complete. |
+| Propagation, pulse, regional activity, weak cases and contact geometry | Complete. Regional candidate failed the joint gate. |
+| Seven-contact minimum in geometry pilot | Failed count matching. Repeated with at least eight contacts per shaft. |
+| Independent human physiology | Deferred. Metadata only. No reviewed compatible event set established. |
+| Supervised paired predictions and regression baselines | Gated. No models fitted. |
+| Patient-specific calibration, contrastive objectives, synthetic workload classification | Unrun. No target-person adaptation and no synthetic workload labels. |
+
+The simulator base is `41e23238cb2500853dfc04eab663ca3eea53ec7e`. The locked design is in `deb7cd9`, the physiology decision in `977826e` and the primary and session snapshot in `7262d90`. The separate decoder’s train.py matches `23308e5c1d905091be00f21a7f112abeb6062d34`. Local Round 3 scripts have no Git revision, so their exact hashes are recorded in provenance. The six-epoch pilot and six common channels were fixed before scoring. No post-score changes were made to the training code or the original simulator.

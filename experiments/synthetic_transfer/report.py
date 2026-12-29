@@ -307,7 +307,68 @@ def document(folder=REPORT):
         paragraphs.append(
             "The [protocol](../../experiments/synthetic_transfer/plan.json) and [simulator report](physiology.md) document the fixed design. These primary results are preserved in the first results commit."
         )
-    (folder / "transfer.md").write_text("\n\n".join(paragraphs) + "\n")
+    if complete:
+        agreement = json.loads((folder / "control_agreement.json").read_text())
+        phase = next(r for r in agreement if r["control"] == "surrogate")
+        phase_score = primary.loc["surrogate", "balanced_accuracy"]
+        s1 = primary.loc["S1", "balanced_accuracy"]
+        cm = np.array(ast.literal_eval(primary.loc["S1", "cm"]))
+        paragraphs.extend(
+            [
+                "## Interpretation and next experiment",
+                (f"S1 and the phase control assigned the same class on {pc(phase['agreement'])}% of trials. "
+                f"Their mean absolute difference in class probabilities was {phase['mean_absolute_probability_difference']:.4f}. "
+                f"The phase control scored {pc(phase_score)}% against {pc(s1)}% for S1. "
+                "This leaves little evidence that the simulator’s multichannel timing drove the observed gain. "
+                "Larger synthetic pools lowered masked reconstruction error while leaving downstream performance essentially unchanged. "
+                "The fixed number of updates limits what this says about larger training budgets."),
+                (f"Of {cm[1].sum():,} six-letter trials, S1 predicted six on {cm[1, 1]}, four on {cm[1, 0]} and eight on {cm[1, 2]}. "
+                "All trainable encoders ended near 1.07 cross-entropy, close to 1.10 for uniform predictions. "
+                "The weak six-letter recall and the gap to the earlier EEGNet make an undertrained or weak downstream representation plausible. "
+                "The contrast and spectral differences also support a domain mismatch. The current experiment cannot isolate one cause."),
+                ("**One next experiment.** On a fresh human cohort with the same task, repeat H0, H1, S1 and the phase control with the same six-channel input and an identical longer fine-tuning budget selected exclusively in inner training sessions. "
+                "Use the earlier EEGNet’s 100-epoch cap and patience of 12 for all arms. Freeze the simulation and SSL settings. "
+                "This tests whether stronger real-only learning exposes a reproducible synthetic advantage or removes it."),
+                "## Completion status",
+                table(
+                    ["Activity", "Status"],
+                    [
+                        [
+                            "Original and Round 3 audit",
+                            "Complete. Original predictions reproduced. Saved Round 3 results verified.",
+                        ],
+                        [
+                            "Primary, budgets, session, post-error, shuffles, band checks, binary and held-out-person tasks",
+                            "Complete.",
+                        ],
+                        [
+                            "Propagation, pulse, regional activity, weak cases and contact geometry",
+                            "Complete. Regional candidate failed the joint gate.",
+                        ],
+                        [
+                            "Seven-contact minimum in geometry pilot",
+                            "Failed count matching. Repeated with at least eight contacts per shaft.",
+                        ],
+                        [
+                            "Independent human physiology",
+                            "Deferred. Metadata only. No reviewed compatible event set established.",
+                        ],
+                        [
+                            "Supervised paired predictions and regression baselines",
+                            "Gated. No models fitted.",
+                        ],
+                        [
+                            "Patient-specific calibration, contrastive objectives, synthetic workload classification",
+                            "Unrun. No target-person adaptation and no synthetic workload labels.",
+                        ],
+                    ],
+                ),
+                ("The simulator base is `41e23238cb2500853dfc04eab663ca3eea53ec7e`. The locked design is in `deb7cd9`, the physiology decision in `977826e` and the primary and session snapshot in `7262d90`. "
+                "The separate decoder’s train.py matches `23308e5c1d905091be00f21a7f112abeb6062d34`. Local Round 3 scripts have no Git revision, so their exact hashes are recorded in provenance. "
+                "The six-epoch pilot and six common channels were fixed before scoring. No post-score changes were made to the training code or the original simulator."),
+            ]
+        )
+    (folder / "transfer.md").write_text("\n\n".join(s.strip() for s in paragraphs) + "\n")
 
 
 if __name__ == "__main__":

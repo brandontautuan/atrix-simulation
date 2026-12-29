@@ -6,23 +6,31 @@
     "unit": "participant"
   },
   "infeasible": 0,
-  "n_curves": 3732,
-  "n_predictions": 170220,
-  "n_ssl_fits": 681,
-  "n_supervised_fits": 3504,
+  "n_curves": 10206,
+  "n_predictions": 405348,
+  "n_ssl_fits": 2493,
+  "n_supervised_fits": 9720,
   "note": "Reused session scores for 12 identical historical holdouts. CPU only. Times are elapsed across workers, including contention.",
   "overlap": 0,
   "seed_0": "Ensemble mean probability",
   "stages": {
+    "lopo": {
+      "jobs": 42,
+      "summed_worker_seconds": 9579.052486962006
+    },
     "primary": {
       "jobs": 216,
       "summed_worker_seconds": 12244.597809255021
+    },
+    "sensitivity": {
+      "jobs": 216,
+      "summed_worker_seconds": 14987.492564423948
     },
     "session": {
       "jobs": 12,
       "summed_worker_seconds": 59.45926033300202
     }
   },
-  "summary_seconds": 6.042495042005612,
+  "summary_seconds": 8.823476625002513,
   "test_pretraining_overlap": "No human test indices in training or SSL manifests. No synthetic labels."
 }

@@ -2,7 +2,13 @@
 
 Atrix Simulation generates paired scalp EEG and stereo-EEG (SEEG) from a shared set of current dipoles. It also imports human recordings, augments training patients, measures differences between cohorts, and exports portable datasets. It runs independently on a CPU with Python and a local filesystem.
 
-The research question is how much intracranial activity can be inferred from the scalp. This repository provides controlled inputs and a way to measure their resemblance to real signals. It contains no trained inference model or evidence that synthetic training improves prediction.
+The research question is how much intracranial activity can be inferred from the scalp. This repository provides controlled inputs and a way to measure their resemblance to real signals. The isolated transfer experiment uses the separate working-memory project for decoder training.
+
+## Synthetic transfer and paired physiology
+
+The [scalp transfer report](reports/round3_transfer/transfer.md) compares matched EEGNet arms on 2,837 human working-memory trials. Synthetic pretraining scored 37.00% balanced accuracy, against 35.61% from scratch and 36.72% with real-only pretraining. Neither synthetic arm met the prespecified criterion for replication. All 14 participants were previously used in development.
+
+The [physiology report](reports/round3_transfer/physiology.md) tests trial-specific coupling and template removal. Shared regional activity improved pairing specificity, but the candidate failed the joint realism gate. Supervised paired training remains gated. The [reproduction guide](experiments/synthetic_transfer/README.md) lists the external working-memory inputs, frozen protocol, commands and machine-readable predictions.
 
 ## Round 2 experiments
 

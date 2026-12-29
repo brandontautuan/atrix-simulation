@@ -1,0 +1,32 @@
+[
+  {
+    "agreement": 0.8262248854423687,
+    "arm": "S1",
+    "control": "H0",
+    "mean_absolute_probability_difference": 0.01128641229391481
+  },
+  {
+    "agreement": 0.898836799436024,
+    "arm": "S1",
+    "control": "H1",
+    "mean_absolute_probability_difference": 0.005392500909441241
+  },
+  {
+    "agreement": 0.9263306309481847,
+    "arm": "S1",
+    "control": "surrogate",
+    "mean_absolute_probability_difference": 0.004470423452233109
+  },
+  {
+    "agreement": 0.9287980260838914,
+    "arm": "S1",
+    "control": "S1large",
+    "mean_absolute_probability_difference": 0.004478520112816794
+  },
+  {
+    "agreement": 0.9157560803665844,
+    "arm": "S2",
+    "control": "H1",
+    "mean_absolute_probability_difference": 0.004514676380095842
+  }
+]
