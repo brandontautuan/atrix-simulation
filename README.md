@@ -4,6 +4,10 @@ Atrix Simulation generates paired scalp EEG and stereo-EEG (SEEG) from a shared 
 
 The research question is how much intracranial activity can be inferred from the scalp. This repository provides controlled inputs and a way to measure their resemblance to real signals. It contains no trained inference model or evidence that synthetic training improves prediction.
 
+## Round 2 experiments
+
+The [Round 2 report](reports/round2/README.md) compares event location, orientation, recruitment, background, cortical patch geometry and amplitude controls. It preserves the original validation results and documents where the simulated signals still diverge from the human recordings.
+
 ## Independent validation
 
 The [validation report](reports/validation/README.md) compares the fixed simulator with 30 evaluation subjects across four datasets. It includes the complete nine-network Koessler release, selected Penn recordings and five previously unused OpenNeuro subjects. The [ranked results](reports/validation/ranked.csv) and [verified file inventory](reports/validation/inventory.json) accompany the per-patient measurements. The original comparison below used a separate exploratory cohort.
