@@ -237,7 +237,7 @@ def group(rows, stage):
             ) / np.linalg.norm(base["psd"])
         result[family] = entry
     for key in ["BG2", "BG2-flat", "BG2-local", "BG2-noburst"]:
-        if key in result:
+        if key in result and "BG1" in result:
             result[key]["vs_BG1"] = {
                 k: estimate(np.array(result[key][k]["values"]) - result["BG1"][k]["values"])
                 for k in ["variation", "rank", "occupancy", "energy_cv", "mean_coherence"]
