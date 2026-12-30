@@ -1,0 +1,10 @@
+{
+  "selected": "BG2",
+  "development": "BG2",
+  "validation": "BG2",
+  "config": "c3936c58ee457c55ab739982ad6f006407fc8b1c96d0de2dbb4cf6f5d9f751fe",
+  "development_hash": "5fb7e96e078d4a5fcdef5e1c8f1bafd92206967ff6594cb8b006551e3bb4856c",
+  "validation_hash": "e89e74f74477c7e6091874979de12a820adeb6df06766287c227084b2c1ed4dd",
+  "scope": "engineering only",
+  "test": "350\u2013399, parent 0, fixed before scoring"
+}

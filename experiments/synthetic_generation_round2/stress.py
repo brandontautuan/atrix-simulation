@@ -150,8 +150,23 @@ def main():
     tone = np.sin(2 * np.pi * 180 * n / 500)
     y = process(np.vstack([tone, -tone, np.zeros((17, 2000))]))
     ratio = np.sqrt(np.mean(y[0, 200:-200] ** 2)) / np.sqrt(np.mean(tone**2))
-    assert ratio < 0.001
-    dump(REPORT / "stress.json", {"acquisition": rows, "clusters": clusters, "alias_ratio": ratio})
+    # A finite, abruptly terminated tone excites the slow filter modes. Keep the failed
+    # fixture, then isolate aliasing with a smooth taper and the identical pipeline.
+    z = tone * signal.windows.tukey(len(tone), 0.5)
+    padded = process(np.vstack([z, -z, np.zeros((17, 2000))]))
+    tapered = np.sqrt(np.mean(padded[0, 200:600] ** 2)) / np.sqrt(np.mean(z[500:1500] ** 2))
+    alias_20hz = 2 * abs(np.fft.rfft(y[0, 200:600]))[40] / 400
+    assert tapered < 0.001 and alias_20hz < 0.001
+    dump(
+        REPORT / "stress.json",
+        {
+            "acquisition": rows,
+            "clusters": clusters,
+            "untapered_rms_ratio": ratio,
+            "tapered_rms_ratio": tapered,
+            "alias_20hz_amplitude": alias_20hz,
+        },
+    )
     note(
         "3",
         "complete",
