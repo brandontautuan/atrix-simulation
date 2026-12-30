@@ -75,14 +75,15 @@ def main():
                 diff,
                 marker=marker,
                 color=COLORS[ARMS.index(arm)],
-                s=65,
+                s=120 if mode == "native" else 55,
                 facecolors="none" if mode == "native" else COLORS[ARMS.index(arm)],
                 label=f"{mode} {arm}",
             )
     ax.axhline(0, color="#999999", ls="--")
-    ax.axvspan(-10, 10, color="#d8ece0", alpha=0.75, label="±10% center power")
+    ax.axvspan(-10, 10, color="#d8ece0", alpha=0.75, zorder=0, label="±10% center power")
     ax.set_xlabel("Depth background power change vs 00 (%)")
     ax.set_ylabel("Paired residual change vs 00")
+    ax.set_xlim(-15, 156)
     ax.legend(bbox_to_anchor=(1, 1), loc="upper left", fontsize=8)
     fig.savefig(OUT / "power.png", dpi=165)
     plt.close(fig)

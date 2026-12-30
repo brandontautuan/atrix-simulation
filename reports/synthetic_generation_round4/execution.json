@@ -1,0 +1,7 @@
+{
+  "n": 20,
+  "checkpoint_seconds": 548.4845545850694,
+  "permutation_seconds": 133.12045904199476,
+  "corpus_seconds": 136.29464274999918,
+  "verification": "All 20 exact endpoints. Reproduced gate decisions and estimates including corrected seed 713."
+}

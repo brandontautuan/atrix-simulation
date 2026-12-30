@@ -17,6 +17,8 @@ sg4 analysis/clusters
 sg4 analysis/projection
 sg4 analysis/collect
 sg4 analysis/figures
+sg4 analysis/summary
+sg4 analysis/release
 uv run pytest -q tests experiments/synthetic_generation experiments/synthetic_generation_round2 experiments/synthetic_generation_round3 experiments/synthetic_generation_round4
 uv run ruff check src tests experiments/synthetic_generation experiments/synthetic_generation_round2 experiments/synthetic_generation_round3 experiments/synthetic_generation_round4
 ```
