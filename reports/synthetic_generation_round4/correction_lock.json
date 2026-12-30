@@ -1,0 +1,5 @@
+{
+  "parent": "75d6aaf89784334493d8d271a95998a3239d6832ba8c1f0e3c580302de7bbef2",
+  "code": "0cb7d1983533c5f9fc08de84fe19bac5ce92c05ab947007edac1dd8058314392",
+  "reason": "Original checkpoint runner resets 713 on every head. Restore the same continuous stream as Round 3. Reuse record moments invariant to permutation, checking first draw of each montage with native_stats. Recompute trial-order dependent comparisons for all draws. Preserve the first run as an audit only."
+}
