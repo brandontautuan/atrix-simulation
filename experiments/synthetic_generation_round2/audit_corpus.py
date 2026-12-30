@@ -6,7 +6,7 @@ from collections import Counter
 from pathlib import Path
 
 import numpy as np
-from base import CONFIG, REPORT, RUN, SEED, check, dump, note, partition, series, table
+from base import CONFIG, REPORT, SEED, check, dump, note, partition, series, table
 from corpus import read_manifest, replay
 from metrics import estimate
 
@@ -38,7 +38,7 @@ def audit(manifest, report=REPORT):
     replay_ids = []
     for row in m["anatomies"]:
         a = row["anatomy"]
-        path = RUN / "corpus" / row["path"]
+        path = Path(manifest).parent / "corpus" / row["path"]
         size += path.stat().st_size + path.with_suffix(".sha256").stat().st_size
         d = json.loads(path.read_text())
         assert d["geometry"] not in geometry

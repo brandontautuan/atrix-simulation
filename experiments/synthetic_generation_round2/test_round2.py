@@ -29,6 +29,13 @@ def test_paired_replay():
     )
 
 
+def test_orientation_replay():
+    for p in [3, 4]:
+        x = build(2, p, ["BG2"])
+        y = build(2, p, ["BG2"])
+        assert fingerprint(x["data"]["BG2"]["arrays"]) == fingerprint(y["data"]["BG2"]["arrays"])
+
+
 def test_cache():
     head, lead, _, _ = anatomy(27)
     h, sites, _, depth, xyz, axes = head

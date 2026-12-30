@@ -235,7 +235,7 @@ def produce(resume=True):
 
 def read_manifest(path):
     path = Path(path).resolve()
-    if path != RUN / "manifest.json":
+    if path not in (RUN / "manifest.json", RUN / "export/manifest/manifest.json"):
         raise PermissionError("Only the generated synthetic manifest is supported")
     d = json.loads(path.read_text())
     assert d["config"] == CONFIG and d["generator"] == engine_hash()
@@ -243,14 +243,14 @@ def read_manifest(path):
     for row in d["anatomies"]:
         a = row["anatomy"]
         assert row["path"] == f"V{a:03d}.json"
-        assert accept(RUN / "corpus" / row["path"], a, d["family"]) == row["sha256"]
+        assert accept(path.parent / "corpus" / row["path"], a, d["family"]) == row["sha256"]
     return d
 
 
 def replay(manifest, a, p):
     m = read_manifest(manifest)
     row = next(r for r in m["anatomies"] if r["anatomy"] == a)
-    shard_data = json.loads((RUN / "corpus" / row["path"]).read_text())
+    shard_data = json.loads((Path(manifest).parent / "corpus" / row["path"]).read_text())
     record = shard_data["parents"][p]
     result = build(a, p, [m["family"]])
     check_ = integrity(result)

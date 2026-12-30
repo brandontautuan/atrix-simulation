@@ -9,7 +9,7 @@ import numpy as np
 from audit_corpus import audit
 from backgrounds import FAMILIES
 from base import CONFIG, HERE, REPORT, RUN, P, check, dump, partition, series, sha
-from corpus import produce, read_manifest, replay
+from corpus import produce, read_manifest, replay, shard
 from engine import build, integrity
 from storage import io_test
 
@@ -96,9 +96,21 @@ def main():
         config(args.config)
     elif args.command == "generate":
         if args.anatomy_id is None:
-            if args.background != "BG2" or args.split != "all":
-                raise ValueError("Use --anatomy-id for a specific split or comparison background")
-            produce(args.resume)
+            if args.background != "BG2":
+                raise ValueError("Use --anatomy-id for a comparison background")
+            if args.split == "all":
+                produce(args.resume)
+            else:
+                subset = [a for a in range(400) if partition(a) == args.split]
+                for a in subset:
+                    if not args.resume and (RUN / "corpus" / f"V{a:03d}.json").exists():
+                        raise FileExistsError("Use --resume")
+                    shard((a, args.background))
+                print(
+                    "Verified",
+                    len(subset),
+                    "shards. Use all --resume to finalize the shared manifest.",
+                )
         else:
             a, p = args.anatomy_id, args.parent_id
             if args.split not in ("all", partition(a)):
@@ -158,10 +170,13 @@ def main():
         elif args.format == "manifest":
             m = read_manifest(args.manifest)
             dest = RUN / "export" / "manifest"
-            dest.mkdir(parents=True, exist_ok=True)
+            (dest / "corpus").mkdir(parents=True, exist_ok=True)
             for row in m["anatomies"]:
-                shutil.copyfile(RUN / "corpus" / row["path"], dest / row["path"])
-                assert sha(dest / row["path"]) == row["sha256"]
+                src = RUN / "corpus" / row["path"]
+                dst = dest / "corpus" / row["path"]
+                shutil.copyfile(src, dst)
+                shutil.copyfile(src.with_suffix(".sha256"), dst.with_suffix(".sha256"))
+                assert sha(dst) == row["sha256"]
             dump(dest / "manifest.json", m)
             print(dest)
         else:

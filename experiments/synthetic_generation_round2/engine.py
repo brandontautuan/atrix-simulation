@@ -1,6 +1,7 @@
 """Round 2 engine. Explicit latent, native and processed components, no external data readers."""
 
 import hashlib
+import math
 import time
 from collections import Counter
 from functools import lru_cache
@@ -69,6 +70,19 @@ def slices(x, starts):
     )
 
 
+def local_field(depth, xyz, axis, sigma):
+    """Evaluate the pinned homogeneous local dipole expression in a fixed scalar order."""
+    out = np.empty((len(depth), len(xyz)), dtype=float)
+    for i, contact in enumerate(depth):
+        for j, (source, vector) in enumerate(zip(xyz, axis, strict=True)):
+            delta = [(float(a) - float(b)) * 0.001 for a, b in zip(contact, source, strict=True)]
+            distance = math.sqrt(sum(k * k for k in delta))
+            assert distance >= 0.005
+            numerator = sum(k * float(v) for k, v in zip(delta, vector, strict=True))
+            out[i, j] = numerator / (4 * math.pi * sigma * distance**3) * 0.001
+    return out
+
+
 def event_bank(a, p, head, blocks):
     h, sites, _, depth, xyz, axes = head
     data = []
@@ -80,6 +94,10 @@ def event_bank(a, p, head, blocks):
             loc, axis, wave, detail = event(
                 rng(a, p, 10 + j, k), center, xyz, axes, depth, h["radius_mm"], "regional"
             )
+            # Canonicalize only floating-point orientation roundoff, not the physical draw.
+            # Both forward operators consume the same representation.
+            axis = np.round(axis, 10)
+            assert np.max(abs(np.linalg.norm(axis, axis=1) - 1)) < 1e-9
             template, meta = analytic(rng(a, p, 20 + j, k), sites, center)
             assert cdist(loc, depth).min() >= 5
             parts.append(
@@ -107,11 +125,19 @@ def event_bank(a, p, head, blocks):
         np.vstack([e["axis"] for e in parts]),
         h["conductivity_s_m"],
     )
+    local = local_field(
+        depth,
+        np.vstack([e["loc"] for e in parts]),
+        np.vstack([e["axis"] for e in parts]),
+        h["conductivity_s_m"][0],
+    )
+    assert np.allclose(d, local, atol=1e-12, rtol=1e-12)
     index = 0
     for e in parts:
         end = index + len(e["wave"])
         e["C"] = car(s[:, index:end] @ e["wave"])
-        e["depth"] = car(d[:, index:end] @ e["wave"])
+        # Explicit ordered contraction avoids alignment-dependent BLAS kernels on small depth blocks.
+        e["depth"] = car(np.einsum("ij,jt->it", local[:, index:end], e["wave"], optimize=False))
         index = end
     for slot in data:
         for key in ["C", "template", "depth"]:

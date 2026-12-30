@@ -21,11 +21,17 @@ from stress import main as stress
 
 def completed():
     rows = [json.loads(line) for line in (REPORT / "run_index.jsonl").read_text().splitlines()]
+    repaired = False
     for row in rows:
+        if row["stage"] == "6-remediation":
+            repaired = True
         if row["status"] != "complete":
             continue
         for path, expected in row["outputs"].items():
-            if sha(ROOT / path) != expected:
+            file = ROOT / path
+            if not repaired and row["stage"] == "6-shard" and (RUN / "failed-replay-v1").exists():
+                file = RUN / "failed-replay-v1/corpus" / file.name
+            if sha(file) != expected:
                 raise ValueError(f"Changed checkpoint {path}")
     return {row["stage"] for row in rows if row["status"] == "complete"}
 
