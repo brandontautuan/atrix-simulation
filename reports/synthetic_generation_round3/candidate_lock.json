@@ -1,0 +1,35 @@
+{
+  "sha256": {
+    "experiments/synthetic_generation_round3/shared.py": "9b21f559cccb9ffd3873d6b8aa7af18de3ed9230f94ba9822a73ff7981cdf70b",
+    "experiments/synthetic_generation_round3/legacy.py": "73f5341a3126e19e2bf7d71aa24210a3e1d564b800d760adb18d53f1038e4f0c",
+    "experiments/synthetic_generation_round3/estimators.py": "3553971bdca2f93a2ecd697172462735a42d237023db28cd0d72f3e45e337a1e",
+    "experiments/synthetic_generation_round3/candidate.py": "4356f807485838ce802b1c263fac27af97b89445d7d0135f8020983eeffb5637",
+    "experiments/synthetic_generation_round3/candidate_plan.json": "6572787faa855a877945cd3628bfd4f74926262a4a56f50fe652b65fa6f5f165",
+    "reports/synthetic_generation_round3/legacy.json": "34a432bc1d4b0cde84eae1016c18916a0d0a6ab269344c4f4c43f38cd646469b",
+    "reports/synthetic_generation_round3/input_lock.json": "6e14e995667b37c0dffe5a93bc633b23ef9a85ded61c442dfb0189c4d0c8cfd2"
+  },
+  "new_seeds": [
+    8730100,
+    8730101,
+    8730102,
+    8730103,
+    8730104,
+    8730105,
+    8730106,
+    8730107,
+    8730108,
+    8730109,
+    8730110,
+    8730111,
+    8730112,
+    8730113,
+    8730114,
+    8730115,
+    8730116,
+    8730117,
+    8730118,
+    8730119
+  ],
+  "n": 20,
+  "prior": "62a4125"
+}
