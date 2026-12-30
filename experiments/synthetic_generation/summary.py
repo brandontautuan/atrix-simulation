@@ -69,7 +69,7 @@ def main():
                     "arm": arm,
                     "metric": metric,
                     "eligibility": {
-                        "stepped composition": "mock only",
+                        "component recombination": "mock only",
                         "human realism": "blocked",
                         "paired physiology": "inapplicable",
                     }[metric],
