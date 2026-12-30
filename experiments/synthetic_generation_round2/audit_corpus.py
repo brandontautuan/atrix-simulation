@@ -34,6 +34,13 @@ def audit(manifest, report=REPORT):
     artifacts = Counter()
     state = Counter()
     max_error = max_ref = 0.0
+    peak_times = []
+    onset_margins = []
+    event_amplitudes = []
+    sigma_ms = []
+    cluster_ms = []
+    intervals = []
+    timings = Counter()
     size = Path(manifest).stat().st_size
     replay_ids = []
     for row in m["anatomies"]:
@@ -72,11 +79,13 @@ def audit(manifest, report=REPORT):
             parents.add(record["id"])
             signals.add(record["signal"])
             counts[d["split"] + "_parents"] += 1
+            timings.update(record["timing"])
             info = record["summary"]
             max_error = max(max_error, info["max_error_uv"])
             max_ref = max(max_ref, info["max_reference_uv"])
             assert len(record["windows"]) == 8
             assert sum(w["label"] for w in record["windows"]) == 4
+            nominal = []
             for i, w in enumerate(record["windows"]):
                 assert w["id"] == record["id"] + f"-B{i}"
                 assert w["id"] not in seen
@@ -99,6 +108,16 @@ def audit(manifest, report=REPORT):
                     sub["weak"] += int(w["weak"])
                     sub["clusters"] += int(len(w["events"]) == 2)
                     peak_uv.append(w["peak_uv"])
+                    peak_times.append(w["peak"]["C"] / 200)
+                    onset_margins.append(
+                        min(w["support"][0] - w["start"], w["start"] + 1000 - w["support"][1]) / 500
+                    )
+                    event_amplitudes.extend(w["amplitude_nam"])
+                    sigma_ms.extend(w["sigma_ms"])
+                    nominal.append(i * 2000 + w["center"])
+                    if w["gap"]:
+                        cluster_ms.append(w["gap"] * 2)
+                        nominal.append(nominal[-1] + w["gap"])
                     contrast.append(w["contrast_db"])
                     channel[w["channel"]] += 1
                     peak[str(w["polarity"])] += 1
@@ -113,6 +132,7 @@ def audit(manifest, report=REPORT):
                     if h in signals:
                         raise ValueError("Unexpected exact duplicate")
                     signals.add(h)
+            intervals.extend(np.diff(nominal) / 500)
             for slot in range(4):
                 pair = [w for w in record["windows"] if w["slot"] == slot]
                 assert len(pair) == 2 and pair[0]["label"] != pair[1]["label"]
@@ -168,6 +188,33 @@ def audit(manifest, report=REPORT):
         "max_channel": channel,
         "polarity": peak,
         "actual_peak_bins": time_bins,
+        "peak_time_s": np.quantile(peak_times, [0, 0.05, 0.25, 0.5, 0.75, 0.95, 1]),
+        "outside_peak_target": sum(not 0.2 <= x <= 1.8 for x in peak_times),
+        "native_support_margin_s": np.quantile(onset_margins, [0, 0.05, 0.5, 0.95, 1]),
+        "event_amplitude_nam": np.quantile(event_amplitudes, [0, 0.05, 0.5, 0.95, 1]),
+        "event_sigma_ms": np.quantile(sigma_ms, [0, 0.05, 0.5, 0.95, 1]),
+        "cluster_intervals_ms": np.quantile(cluster_ms, [0, 0.05, 0.5, 0.95, 1]),
+        "inter_event_s": np.quantile(intervals, [0, 0.05, 0.5, 0.95, 1]),
+        "worker_seconds": timings,
+        "geometry_bounds": {
+            key: [min(r[key] for r in coverage), max(r[key] for r in coverage)]
+            for key in ["radius_mm", "skull_s_m", "radial_fraction", "contacts"]
+        },
+        "hemispheres": Counter(r["side"] for r in coverage),
+        "weak_count": sum(r["weak"] for r in coverage),
+        "clusters": len(cluster_ms),
+        "tolerances": {
+            "max_error_uv": 1e-9,
+            "max_reference_uv": 1e-9,
+            "negative_projection_uv": 0.0,
+            "near_abs_r": 0.9999,
+        },
+        "prior_failures": [
+            "Burst duration indexing fixed before scoring",
+            "Untapered 180 Hz ringing retained as stress failure",
+            "Single-arm aggregation recovered from checkpoints",
+            "Earlier 62 shards quarantined after depth replay mismatch",
+        ],
         "width_bins": durations,
         "geometry_rejections": geometry_reject,
         "max_recombine_uv": max_error,

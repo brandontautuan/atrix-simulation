@@ -1,0 +1,18 @@
+{
+  "A": {
+    "windows": 3200,
+    "pairs": 5107200,
+    "cross_split_pairs": 2080000,
+    "max_abs_r": 0.4650516211986542,
+    "max_cross_split_r": 0.4371008574962616,
+    "near_pairs": 0
+  },
+  "C": {
+    "windows": 3200,
+    "pairs": 5107200,
+    "cross_split_pairs": 2080000,
+    "max_abs_r": 0.4702700078487396,
+    "max_cross_split_r": 0.43929579854011536,
+    "near_pairs": 0
+  }
+}
