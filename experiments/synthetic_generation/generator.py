@@ -1,6 +1,7 @@
 """Block-aware, paired synthetic recording and matched scalp controls."""
 
 import json
+import resource
 import time
 from collections import Counter
 from copy import deepcopy
@@ -269,7 +270,9 @@ def controls(bg, ev, component, start, rng):
     return results
 
 
-def generate(row, variant, mass=None):
+def generate(row, variant, mass=None, timings=None):
+    timers = Counter()
+    clock = time.perf_counter()
     seed = row["seed"]
     errors = Counter()
     random = lambda stream: np.random.default_rng([seed, stream])
@@ -305,19 +308,25 @@ def generate(row, variant, mass=None):
     arrays.update(
         source_nam=source, packets_nam=packets, noise_uv=noise, depth_noise_uv=depth_noise
     )
+    timers["shared_background_s"] = time.perf_counter() - clock
     bank = {}
     projections = []
     for block in blocks:
         j = block["slot"]
         if j not in bank:
+            t = time.perf_counter()
             loc, axis, pulses, details = event(
                 random(10 + j), block["center"], xyz, axes, depth, radius, variant
             )
+            timers["C_event_s"] += time.perf_counter() - t
+            t = time.perf_counter()
             a, info = analytic(random(20 + j), sites, block["center"])
+            timers["A_event_s"] += time.perf_counter() - t
             start = crop(random(30 + j), block["center"], block["center"] - 45, details[-1]["stop"])
             bank[j] = (a, info, start, details, loc, axis, pulses)
             projections.append((loc, axis))
     # Batch identical geometry projections, keep separate orientations for each event.
+    t = time.perf_counter()
     gain, deep = gains(
         list(NAMES),
         sites,
@@ -332,6 +341,7 @@ def generate(row, variant, mass=None):
         end = cursor + len(pulses)
         event_data[key] = (car(gain[:, cursor:end] @ pulses), car(deep[:, cursor:end] @ pulses))
         cursor = end
+    timers["C_event_s"] += time.perf_counter() - t
     continuous = np.zeros((19, 8 * BLOCK))
     for i, block in enumerate(blocks):
         j = block["slot"]
@@ -396,6 +406,7 @@ def generate(row, variant, mass=None):
         arrays[f"depth_event_{i}"] = window(process(dep if on else np.zeros_like(dep)), start)
         continuous[:, seg] = physical if on else 0
         for arm, ev in [("A", a), ("C", physical)]:
+            t = time.perf_counter()
             if not on:
                 ev = np.zeros_like(ev)
             part = window(process(ev), start)
@@ -420,8 +431,11 @@ def generate(row, variant, mass=None):
                 "peak_uv": abs(part).max(),
                 "peak_s": int(np.argmax(abs(part)) % 400) / 200 if on else None,
             }
+            timers[arm + "_processing_s"] += time.perf_counter() - t
             if on:
+                t = time.perf_counter()
                 block[arm]["mock"] = controls(bg, ev, part, start, random(70 + i))
+                timers[arm + "_controls_s"] += time.perf_counter() - t
         assert abs(block["A"]["peak_uv"] - block["C"]["peak_uv"]) < TOL["peak_uv"]
         if mass is not None and on and i == next(k for k, v in enumerate(blocks) if v["target"]):
             alternative = car(s[:, :3] @ mass) + regional + art + sharp + noise[:, seg]
@@ -441,6 +455,8 @@ def generate(row, variant, mass=None):
         abs(window(cross, b["start_sample"])).max() for b in blocks if not b["target"]
     )
     meta["rejected"] = errors
+    if timings is not None:
+        timings.update(timers)
     return meta, arrays
 
 
@@ -459,8 +475,12 @@ def main():
     durations = []
     for i, row in enumerate(rows):
         clock = time.perf_counter()
+        timings = {}
         meta, arrays = generate(
-            row, result["selected"], mass[3 * i : 3 * i + 3] if mass is not None and i < 4 else None
+            row,
+            result["selected"],
+            mass[3 * i : 3 * i + 3] if mass is not None and i < 4 else None,
+            timings,
         )
         generation = time.perf_counter() - clock
         if i in (0, 12, 18):
@@ -480,6 +500,8 @@ def main():
             {
                 "id": row["id"],
                 "generation_s": generation,
+                "peak_memory_bytes": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+                **timings,
                 "io_s": time.perf_counter() - clock,
                 "bytes": path.stat().st_size,
             }
