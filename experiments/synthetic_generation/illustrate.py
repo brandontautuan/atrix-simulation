@@ -82,9 +82,7 @@ def figures(scores, physiology, manifest):
             color=color,
             label=arm,
         )
-        contrast = [
-            g["contrast_db"]["mean"] for k, g in r["strata"].items() if k.startswith("peak_s-")
-        ]
+        contrast = [r["strata"][f"peak_s-{i}"]["contrast_db"]["mean"] for i in range(4)]
         ax[1, 1].plot(range(len(contrast)), contrast, color=color, label=arm, marker="o")
         means = [r["distances"][key]["mean"] for key in ["within", "between", "nearest"]]
         ax[1, 2].bar(
@@ -136,7 +134,8 @@ def figures(scores, physiology, manifest):
             "bank90",
             "bank90_half",
         ]:
-            a.annotate(arm, (x, y), xytext=(3, 4), textcoords="offset points", fontsize=8)
+            offset = (-44, 5) if arm == "original" else (3, 4)
+            a.annotate(arm, (x, y), xytext=offset, textcoords="offset points", fontsize=8)
     a.scatter(
         row["spike.scalp_contrast_db"]["human"],
         row["cross.residual_excess"]["human"],

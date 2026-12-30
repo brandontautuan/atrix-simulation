@@ -19,6 +19,7 @@ uv run python -B experiments/synthetic_generation/frequency.py
 uv run python -B experiments/synthetic_generation/generator.py
 uv run python -B experiments/synthetic_generation/score.py
 uv run python -B experiments/synthetic_generation/illustrate.py
+uv run python -B experiments/synthetic_generation/summary.py
 ```
 
 The historical assay reads verified synthetic bundles from the sibling `atrix-simulation/runs/round2` if present. Otherwise it regenerates the controls from pinned settings. The assay checks synthetic statistics against saved values at absolute tolerance 1e-7. The current checkout used the bundles. The script uses the historical numerical helpers with a local audit stub that denies historical writes. It never calls the historical human reader or gate runner. The generator needs its selection result and refuses to replace an existing pilot folder.

@@ -357,7 +357,7 @@ def main():
         },
     )
     with (REPORT / "paired.csv").open("w") as fp:
-        writer = csv.DictWriter(fp, fieldnames=table[0])
+        writer = csv.DictWriter(fp, fieldnames=table[0], lineterminator="\n")
         writer.writeheader()
         writer.writerows(table)
 

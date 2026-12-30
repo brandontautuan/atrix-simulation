@@ -190,7 +190,7 @@ def group_report(rows):
     result = rollup(rows, fields)
     for k in fields:
         result[k]["quantiles"] = np.quantile(
-            [r[k] for r in rows], [0, 0.05, 0.25, 0.5, 0.75, 0.95, 1]
+            [float(r[k]) for r in rows], [0, 0.05, 0.25, 0.5, 0.75, 0.95, 1]
         )
     result["n"] = len(rows)
     result["channel_counts"] = Counter(r["channel"] for r in rows)
@@ -416,7 +416,7 @@ def analysis():
             for k in next(r for r in rows if r["target"])
             if k not in ["bands", "trace", "normalized", "full_trace", "spatial"]
         ]
-        writer = csv.DictWriter(fd, fieldnames=fields, extrasaction="ignore")
+        writer = csv.DictWriter(fd, fieldnames=fields, extrasaction="ignore", lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     print("Checked", len(rows), "windows", dupe)
