@@ -1,0 +1,70 @@
+{
+  "scorecard_rows": 195,
+  "raw_runs": 60,
+  "medians": {
+    "R": 3.5558197729033885,
+    "BG2": 2.2774419334493348,
+    "delta": -1.7134988127275042,
+    "pre": 2.6837351072589133,
+    "center": 0.8794084606802142,
+    "log_ratio": -1.625358221473827,
+    "difference_of_medians": -1.2783778394540537
+  },
+  "corpus": {
+    "cross.residual_excess": {
+      "n": 24,
+      "estimate": -0.02267516363798767,
+      "ci95": [
+        -0.026184248812506108,
+        -0.01938782431112701
+      ]
+    },
+    "swap.depth_only.cross.residual_excess": {
+      "n": 24,
+      "estimate": -0.0031304331552639646,
+      "ci95": [
+        -0.004841288485932479,
+        -0.001367822877740431
+      ]
+    },
+    "relative_shrinkage": 0.8619444073153433
+  },
+  "parents": [
+    {
+      "id": "V000-P03",
+      "weak": 1,
+      "clusters": 1,
+      "max_error_uv": 2.1753487899900392e-11,
+      "max_reference_uv": 2.1266766125904724e-11,
+      "positive": 4,
+      "negative": 4
+    },
+    {
+      "id": "V002-P04",
+      "weak": 3,
+      "clusters": 0,
+      "max_error_uv": 2.559374934207881e-11,
+      "max_reference_uv": 3.1736391292724875e-11,
+      "positive": 4,
+      "negative": 4
+    },
+    {
+      "id": "V019-P41",
+      "weak": 4,
+      "clusters": 0,
+      "max_error_uv": 3.5427660804998595e-11,
+      "max_reference_uv": 5.224976007411897e-11,
+      "positive": 4,
+      "negative": 4
+    },
+    {
+      "id": "V061-P39",
+      "weak": 2,
+      "clusters": 1,
+      "max_error_uv": 2.2239987629291136e-11,
+      "max_reference_uv": 4.5066617104794204e-11,
+      "positive": 4,
+      "negative": 4
+    }
+  ]
+}
