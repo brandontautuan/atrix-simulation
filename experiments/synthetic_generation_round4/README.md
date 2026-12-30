@@ -14,6 +14,7 @@ sg4 corpus4
 sg4 analysis/permutations
 sg4 analysis/clock11
 sg4 analysis/clusters
+sg4 analysis/projection
 sg4 analysis/collect
 sg4 analysis/figures
 uv run pytest -q tests experiments/synthetic_generation experiments/synthetic_generation_round2 experiments/synthetic_generation_round3 experiments/synthetic_generation_round4
