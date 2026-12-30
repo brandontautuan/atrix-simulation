@@ -1,0 +1,43 @@
+{
+  "original": "75d6aaf89784334493d8d271a95998a3239d6832ba8c1f0e3c580302de7bbef2",
+  "code": "ae350e4fa9783a106bcdcf555166b34603d4ff057b48910b151e43a5a1c3cd21",
+  "reason": "P00 through P07 supply two clusters per head, 48 total, below the planned minimum of four. The plan incorrectly listed 96. Extend only the omitted cluster stratum to all 8 cluster-bearing parents in P00\u201331. No change to the other 768 trials or minimum.",
+  "parents": [
+    3,
+    7,
+    11,
+    15,
+    19,
+    23,
+    27,
+    31
+  ],
+  "heads": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "n": 192,
+  "controls": "Same eight native and energy conditions, on/off and matched sham, seed 42, 10000 paired draws. No additional candidate."
+}
