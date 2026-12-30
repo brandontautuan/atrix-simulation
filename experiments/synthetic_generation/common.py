@@ -3,6 +3,7 @@
 import hashlib
 import json
 from pathlib import Path
+
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
@@ -61,6 +62,9 @@ def check():
 def bootstrap(v):
     x = np.asarray(v)
     draws = np.random.default_rng(42).integers(len(x), size=(10000, len(x)))
-    return dict(
-        n=len(x), mean=x.mean(), ci95=np.quantile(x[draws].mean(1), [0.025, 0.975]), values=x
-    )
+    return {
+        "n": len(x),
+        "mean": x.mean(),
+        "ci95": np.quantile(x[draws].mean(1), [0.025, 0.975]),
+        "values": x,
+    }

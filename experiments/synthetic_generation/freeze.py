@@ -4,7 +4,8 @@ import ast
 import importlib.metadata
 import platform
 import sys
-from common import HERE, ROOT, OLD, REPORT, PLAN, LOCK, NAMES, sha, write
+
+from common import HERE, LOCK, NAMES, OLD, PLAN, REPORT, ROOT, sha, write
 
 
 def main():
@@ -47,19 +48,19 @@ def main():
     hashes["reports/synthetic_generation/splits.json"] = sha(REPORT / "splits.json")
     write(
         REPORT / "inputs.json",
-        dict(
-            branch="research/synthetic-generation",
-            base=PLAN["base"],
-            status="Clean at checkout. Original research/vepiset-spike-feasibility at fff537c. Separate worktree. No existing visibility or spike_pretraining runs. Historic synthetic round2 baseline and experiments available.",
-            python=sys.version,
-            platform=platform.platform(),
-            packages={
+        {
+            "branch": "research/synthetic-generation",
+            "base": PLAN["base"],
+            "status": "Clean at checkout. Original research/vepiset-spike-feasibility at fff537c. Separate worktree. No existing visibility or spike_pretraining runs. Historic synthetic round2 baseline and experiments available.",
+            "python": sys.version,
+            "platform": platform.platform(),
+            "packages": {
                 name: importlib.metadata.version(name)
                 for name in ["numpy", "scipy", "mne", "matplotlib", "pytest", "ruff"]
             },
-            channels=names,
-            sha256=hashes,
-        ),
+            "channels": names,
+            "sha256": hashes,
+        },
     )
     assert len(PLAN["visibility"]["prior"]) + len(PLAN["visibility"]["new"]) == 12
 
