@@ -1,0 +1,188 @@
+{
+  "cold_warm": [
+    {
+      "anatomy": 25,
+      "parent": 0,
+      "audit_s": 0.052908833997207694,
+      "digest_s": 0.0024829169997246936,
+      "geometry_s": 0.12660449999384582,
+      "events_s": 0.025889166005072184,
+      "background_s": 0.09959979199629743,
+      "preprocessing_s": 0.07072733300446998,
+      "generation_s": 0.3228207909996854
+    },
+    {
+      "anatomy": 25,
+      "parent": 1,
+      "audit_s": 0.06387774999893736,
+      "digest_s": 0.0044533749896800146,
+      "geometry_s": 1.5409896150231361e-06,
+      "events_s": 0.028186292009195313,
+      "background_s": 0.10044054199534003,
+      "preprocessing_s": 0.07759124999574851,
+      "generation_s": 0.20621962498989888
+    },
+    {
+      "anatomy": 25,
+      "parent": 2,
+      "audit_s": 0.057967750006355345,
+      "digest_s": 0.006382041989127174,
+      "geometry_s": 1.2090022210031748e-06,
+      "events_s": 0.04013454100640956,
+      "background_s": 0.09316612499242183,
+      "preprocessing_s": 0.08252854199963622,
+      "generation_s": 0.2158304170006886
+    },
+    {
+      "anatomy": 26,
+      "parent": 0,
+      "audit_s": 0.06528804199479055,
+      "digest_s": 0.005262833001324907,
+      "geometry_s": 0.13080333299876656,
+      "events_s": 0.032611333997920156,
+      "background_s": 0.09135966599569656,
+      "preprocessing_s": 0.0953816670080414,
+      "generation_s": 0.3501560000004247
+    }
+  ],
+  "throughput": [
+    {
+      "method": "serial",
+      "workers": 1,
+      "chunk": 1,
+      "seconds": 2.6189346659957664,
+      "parents": 8,
+      "windows_per_second": 24.43741756179551,
+      "peak_rss": 435437568
+    },
+    {
+      "method": "serial",
+      "workers": 1,
+      "chunk": 4,
+      "seconds": 1.651084166005603,
+      "parents": 8,
+      "windows_per_second": 38.76240915981433,
+      "peak_rss": 435437568
+    },
+    {
+      "method": "thread",
+      "workers": 2,
+      "chunk": 1,
+      "seconds": 1.423660458996892,
+      "parents": 8,
+      "windows_per_second": 44.95453926218774,
+      "peak_rss": 531316736
+    },
+    {
+      "method": "process",
+      "workers": 2,
+      "chunk": 2,
+      "seconds": 2.2435641670017503,
+      "parents": 8,
+      "windows_per_second": 28.52603947830393,
+      "peak_rss": 531316736
+    }
+  ],
+  "io": [
+    {
+      "format": "npy",
+      "dtype": "float64",
+      "parents": 8,
+      "windows": 64,
+      "bytes": 11674624,
+      "bytes_per_parent": 1459328.0,
+      "bytes_per_window": 182416.0,
+      "compression": 0.9999122883957547,
+      "write_s": 0.008924333000322804,
+      "read_s": 0.02270404199953191,
+      "random_64_s": 0.014324875010061078,
+      "cast_error_uv": 0.0,
+      "mix_error_uv": 1.341982081015658e-14,
+      "write_MB_s": 1308.1788857024626
+    },
+    {
+      "format": "npz",
+      "dtype": "float64",
+      "parents": 8,
+      "windows": 64,
+      "bytes": 11675696,
+      "bytes_per_parent": 1459462.0,
+      "bytes_per_window": 182432.75,
+      "compression": 0.9998204817939761,
+      "write_s": 0.00843979199999012,
+      "read_s": 0.003859209013171494,
+      "random_64_s": 0.021070834001875482,
+      "cast_error_uv": 0.0,
+      "mix_error_uv": 1.341982081015658e-14,
+      "write_MB_s": 1383.4103968455227
+    },
+    {
+      "format": "compressed",
+      "dtype": "float64",
+      "parents": 8,
+      "windows": 64,
+      "bytes": 7504375,
+      "bytes_per_parent": 938046.875,
+      "bytes_per_window": 117255.859375,
+      "compression": 1.555572582660115,
+      "write_s": 0.21225449998746626,
+      "read_s": 0.025036250008270144,
+      "random_64_s": 0.23250525000912603,
+      "cast_error_uv": 0.0,
+      "mix_error_uv": 1.341982081015658e-14,
+      "write_MB_s": 35.35555194562724
+    },
+    {
+      "format": "npy",
+      "dtype": "float32",
+      "parents": 8,
+      "windows": 64,
+      "bytes": 5837824,
+      "bytes_per_parent": 729728.0,
+      "bytes_per_window": 91216.0,
+      "compression": 0.9998245921768111,
+      "write_s": 0.0038918750069569796,
+      "read_s": 0.006595333004952408,
+      "random_64_s": 0.007465916991350241,
+      "cast_error_uv": 6.536489962627456e-06,
+      "mix_error_uv": 1.344758223889575e-05,
+      "write_MB_s": 1500.0029521925833
+    },
+    {
+      "format": "npz",
+      "dtype": "float32",
+      "parents": 8,
+      "windows": 64,
+      "bytes": 5838896,
+      "bytes_per_parent": 729862.0,
+      "bytes_per_window": 91232.75,
+      "compression": 0.9996410280299564,
+      "write_s": 0.004842334004933946,
+      "read_s": 0.0020397919870447367,
+      "random_64_s": 0.009989124999265186,
+      "cast_error_uv": 6.536489962627456e-06,
+      "mix_error_uv": 1.344758223889575e-05,
+      "write_MB_s": 1205.8019942553813
+    },
+    {
+      "format": "compressed",
+      "dtype": "float32",
+      "parents": 8,
+      "windows": 64,
+      "bytes": 3636115,
+      "bytes_per_parent": 454514.375,
+      "bytes_per_window": 56814.296875,
+      "compression": 1.6052297575846748,
+      "write_s": 0.12086162500781938,
+      "read_s": 0.01127758300572168,
+      "random_64_s": 0.09135166701162234,
+      "cast_error_uv": 6.536489962627456e-06,
+      "mix_error_uv": 1.344758223889575e-05,
+      "write_MB_s": 30.084942178832648
+    }
+  ],
+  "disk_free": 4284039168,
+  "memory": 704299008,
+  "cache": "CacheInfo(hits=2, misses=34, maxsize=2, currsize=2)",
+  "note": "Warm local reads, no OS cache flushing. Three scalp components only. All payloads local."
+}
