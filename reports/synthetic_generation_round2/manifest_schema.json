@@ -1,0 +1,65 @@
+{
+  "schema": "sg2.1",
+  "scope": "virtual parent records, no patient data",
+  "root": {
+    "schema": "sg2.1",
+    "config": "sha256 plan",
+    "generator": "SHA256 implementation bundle",
+    "anatomies": "ordered shard paths with sha256 and split"
+  },
+  "shard": {
+    "anatomy": "integer 0\u2013399",
+    "split": "development, validation, test",
+    "geometry": "sha256 of all geometry parameters",
+    "parents": "unique parent records, 8 blocks each"
+  },
+  "parent": {
+    "id": "Vddd-Pdd",
+    "seed": "root, anatomy, parent, stream, slot",
+    "signal": "sha256 named float64 arrays, ordered",
+    "windows": "ordered block metadata and target IDs",
+    "summary": "parent-level counts, signal descriptors, tolerances"
+  },
+  "array_contract": {
+    "names": [
+      "Fp1",
+      "Fp2",
+      "F3",
+      "F4",
+      "C3",
+      "C4",
+      "P3",
+      "P4",
+      "O1",
+      "O2",
+      "F7",
+      "F8",
+      "T3",
+      "T4",
+      "T5",
+      "T6",
+      "Fz",
+      "Cz",
+      "Pz"
+    ],
+    "units": "uV",
+    "reference": "average",
+    "native_hz": 500,
+    "hz": 200,
+    "block_s": 4,
+    "blocks": 8,
+    "size": [
+      19,
+      400
+    ],
+    "band_hz": [
+      0.5,
+      45
+    ],
+    "order": 4,
+    "filter": "zero phase SOS, CAR and polyphase 2/5, then crop on 10 ms grid. Continuous latent parent; independently padded blocks keep target tails apart.",
+    "dtype": "float64"
+  },
+  "event_definitions": "C latent physical projection, A analytic peak matched, A_native unit analytic, zero in sham blocks. BG is shared. All streams derived from seed lineage.",
+  "storage": "Only example arrays are materialized locally. Replay each parent from its IDs and config, then verify hash. Do not store arrays in Git."
+}
