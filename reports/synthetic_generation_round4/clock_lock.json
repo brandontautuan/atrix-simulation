@@ -1,0 +1,5 @@
+{
+  "code": "abe1463d2534b3a9befdd5a0853c4d6f4f63820873bbfc8bfccd8c57ac0334a5",
+  "prior": "51270663c4272db58988435b07e4ef9bcc0b01a4656362482e4c25e45aef5e6a",
+  "reason": "The corrected seed runner omits clock11 from its supplementary permutation output. Unlike energy11 this arm is not identical to native11. Generate the missing row under the same 713 stream and 40 draws."
+}

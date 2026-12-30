@@ -36,6 +36,7 @@ def collect():
     weak = np.median(groups["weak"][X])
     assert weak == previous["BG2"]["full"]["weak_contrast"]
     corrected = read(OUT / "permutations.json")["gates"]
+    corrected["clock11"] = read(OUT / "clock11.json")
     gates = {}
     raw = []
     for mode in MODES:
@@ -224,6 +225,7 @@ def main():
     scorecard(gates, raw)
     effects(raw, "matched")
     effects(rows(OUT / "corpus_anatomies.csv"), "corpus")
+    effects(rows(OUT / "clusters.csv"), "clusters")
 
 
 if __name__ == "__main__":
